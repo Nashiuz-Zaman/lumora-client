@@ -4,7 +4,7 @@ import { DashboardPageHeading } from "@shared/DashboardPageHeading";
 import { InnerContainer } from "@containers/InnerContainer";
 import { Metadata } from "next";
 
-import { IProductCollectionsByPage } from "@/types";
+import type { IProductCollectionsByPage } from "@/entities/product-collection";
 import { fetchAllProductCollections } from "@/server-functions/fetchAllProductCollections";
 
 export const metadata: Metadata = {

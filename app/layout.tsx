@@ -1,8 +1,8 @@
-import "./globals.css";
+import "@/_app/styles/globals.css";
 import { Inter } from "next/font/google";
 import type { Metadata } from "next";
 
-import { AppProviders } from "@/providers/AppProviders";
+import { AppProviders } from "@/_app";
 import { fetchCategoryTree } from "@/server-functions/fetchCategoryTree";
 
 const inter = Inter({

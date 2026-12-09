@@ -3,26 +3,21 @@
 import { InnerContainer } from "@containers/InnerContainer";
 import { LinkBtn } from "@buttons/LinkBtn";
 import { fetchProductForAdmin } from "@/server-functions/fetchProductForAdmin";
-import { IProduct } from "@/types";
-import { stripIdsAndResetSku } from "@/utils/product/stripIdsAndResetSku";
-
+import type { IProduct } from "@/entities/product";
 import type { Metadata } from "next";
-import { CloneProductMain } from "@page-specific/admin/products/clone-product/CloneProductMain";
+import { EditProductMain } from "@page-specific/admin/products/edit-product/EditProductMain";
 
 export const metadata: Metadata = {
-  title: "Clone A Product | Admin Panel",
+  title: "Edit Product | Admin Panel",
 };
 
-const CloneProductPage = async ({
-  searchParams,
+const EditProductPage = async ({
+  params,
 }: {
-  searchParams: Promise<{ productId?: string }>;
+  params: Promise<{ productId: string }>;
 }) => {
-  const { productId } = await searchParams;
-
-  let product: IProduct | undefined;
-
-  const response = await fetchProductForAdmin(productId!);
+  const { productId } = await params;
+  const response = await fetchProductForAdmin(productId);
 
   if ("isError" in response || !response) {
     return (
@@ -39,11 +34,9 @@ const CloneProductPage = async ({
     );
   }
 
-  if (response?.success) {
-    product = stripIdsAndResetSku(response.data as IProduct);
-  }
+  const product = response.data as IProduct;
 
-  return <CloneProductMain product={product} />;
+  return <EditProductMain product={product} />;
 };
 
-export default CloneProductPage;
+export default EditProductPage;

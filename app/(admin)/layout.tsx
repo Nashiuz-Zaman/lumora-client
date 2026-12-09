@@ -1,6 +1,6 @@
 import { AdminLayoutMain } from "@layout-specific/admin/AdminLayoutMain";
-import { UserRoles } from "@/constants/user";
-import { ProtectedRouteProvider } from "@/providers";
+import { UserRoles } from "@/entities/user";
+import { ProtectedRouteProvider } from "@/_app";
 import { Suspense } from "react";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
