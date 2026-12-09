@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-2xs: 360px;
+  --breakpoint-xs: 480px;
+  --breakpoint-2md: 850px;
+  --breakpoint-2lg: 1100px;
+  --breakpoint-3xl: 1700px;
+  --breakpoint-4xl: 1920px;
+
+  --text-2xs: 0.625rem;
+  --text-3xs: 0.5rem;
+
+  --color-primary: #ad46ff;
+  --color-primary-dark: #8a38cc;
+  --color-primary-dark-2: #6e2da3;
+  --color-primary-dark-3: #12081c;
+  --color-primary-dark-4: #0a0410;
+  --color-primary-light: #bd6bff;
+  --color-primary-light-2: #ca89ff;
+  --color-secondary: #f6339a;
+  --color-secondary-dark: #e60076;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+@utility padded {
+  @apply px-4 lg:px-8;
+}
+
+@utility padded-left {
+  @apply pl-4 lg:pl-8;
+}
+
+@utility padded-right {
+  @apply pr-4 lg:pr-8;
+}
+
+/* Button & UI Utilities */
+@utility primary-classes {
+  @apply bg-primary border border-primary text-zinc-50
+         active:bg-primary-dark active:border-primary-dark
+         lg:hover:bg-primary-dark lg:hover:border-primary-dark;
+}
+
+@utility primary-outlined-classes {
+  @apply bg-transparent border border-primary-light text-primary-light
+         active:bg-primary-light active:text-white
+         lg:hover:bg-primary-light lg:hover:text-white lg:hover:border-primary-light;
+}
+
+@utility primary-light-classes {
+  @apply bg-primary-light border border-primary-light text-zinc-50
+         active:bg-primary active:border-primary
+         lg:hover:bg-primary lg:hover:border-primary;
+}
+
+@utility secondary-classes {
+  @apply bg-secondary border border-secondary text-zinc-50
+         active:bg-secondary-dark active:border-secondary-dark
+         lg:hover:bg-secondary-dark lg:hover:border-secondary-dark;
+}
+
+@utility danger-classes {
+  @apply bg-red-600 border border-red-600 text-zinc-50
+         hover:bg-red-500 hover:border-red-500;
+}
+
+@utility success-classes {
+  @apply bg-green-600 border border-green-600 text-zinc-50
+         hover:bg-green-500 hover:border-green-500;
+}
+
+@utility system-classes {
+  @apply bg-zinc-100 border border-zinc-200 text-zinc-800
+         hover:bg-zinc-200 hover:border-zinc-300;
+}
+
+@utility white-gray-classes {
+  @apply bg-white border border-zinc-200 hover:bg-zinc-100;
+}
+
+@utility black-classes {
+  @apply bg-zinc-900 border border-zinc-900 text-zinc-50
+         hover:bg-zinc-800 hover:border-zinc-800;
+}
+
+@utility link-classes {
+  @apply text-blue-500 hover:text-blue-700 hover:underline transition-colors;
+}
+
+/* Graphic & Layout Utilities */
+@utility xy-center {
+  @apply absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2;
+}
+
+@utility x-center {
+  @apply absolute left-1/2 -translate-x-1/2;
+}
+
+@utility y-center {
+  @apply absolute top-1/2 -translate-y-1/2;
+}
+
+@utility bg-center-cover {
+  @apply bg-cover bg-center bg-no-repeat;
+}
+
+@utility no-shaking {
+  backface-visibility: hidden;
+  -moz-backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@utility no-arrow {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scroll-padding-top: 150px !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-zinc-800;
+  }
+
+  img {
+    @apply no-shaking;
+  }
+
+  button,
+  [role="button"] {
+    @apply cursor-pointer transition-all duration-200 ease-in-out
+           disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  /* Responsive Base Font Scaling */
+  @media (min-width: 640px) {
+    html {
+      font-size: 81.25%;
+    }
+  }
+  @media (min-width: 850px) {
+    html {
+      font-size: 87.5%;
+    }
+  }
+  @media (min-width: 1536px) {
+    html {
+      font-size: 93.75%;
+    }
+  }
+  @media (min-width: 1700px) {
+    html {
+      font-size: 100%;
+    }
+  }
+}
