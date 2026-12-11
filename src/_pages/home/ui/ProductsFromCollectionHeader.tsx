@@ -6,7 +6,7 @@ import { CaretRightIcon } from "@icons/CaretRightIcon";
 import { SectionHeading } from "@shared/SectionHeading";
 import { SectionTagline } from "@shared/SectionTagline";
 import type { TCustomSwiperProps } from "@shared/CustomSwiper";
-import { useProductSearchParamsManagement } from "@/hooks/useProductSearchParamsManagement";
+import { useProductSearchParamsManagement } from "@/features/product-search";
 import type { ICategoryTreeItem } from "@/entities/category";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import { ButtonBtn } from "@buttons/ButtonBtn";

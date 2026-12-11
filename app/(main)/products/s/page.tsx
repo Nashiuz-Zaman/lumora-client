@@ -1,15 +1,15 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
-import { SearchProductsMain } from "@page-specific/main/products/search-products/SearchProductsMain";
+import { ProductSearchPage } from "@/_pages/product-search";
 
 export const metadata: Metadata = {
   title: "Search Products - Lumora.com",
 };
 
-const ProductsSearchPage = async () => {
+const ProductsSearchPage = () => {
   return (
     <Suspense>
-      <SearchProductsMain />
+      <ProductSearchPage />
     </Suspense>
   );
 };
