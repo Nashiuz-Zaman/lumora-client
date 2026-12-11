@@ -1,7 +1,7 @@
 import type { IApiResponse, IQueryMeta } from "@/shared";
 import type { TPopulatedProductInCollectionWithReviewStats } from "@/entities/product-collection";
 import { catchAsyncServer } from "@/shared/lib/utils";
-import { getBaseApiUrl } from "@/shared/lib/utils";
+import { getBaseApiUrl } from "@/shared/api/getBaseApiUrl";
 
 export const fetchCollectionProducts = catchAsyncServer(
   async (collectionSlug: string) => {

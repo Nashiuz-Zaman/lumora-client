@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 
 import { OrderTrackingForm } from "./OrderTrackingForm";
 import { OrderTrackingPanel } from "./OrderTrackingPanel";
-import { useTrackOrderQuery } from "@/entities/order/client";
+import { useTrackOrderQuery } from "@/features/order-tracking";
 
 export const OrderTrackingFormAndPanel = () => {
   const searchParams = useSearchParams();
