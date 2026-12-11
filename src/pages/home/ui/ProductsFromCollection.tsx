@@ -1,0 +1,75 @@
+import { CenterContainer } from "@containers/CenterContainer";
+import { InnerContainer } from "@containers/InnerContainer";
+import type { TCustomSwiperProps } from "@shared/CustomSwiper";
+import { ProductSwiper } from "@shared/ProductSwiper";
+import { fetchCollectionProducts } from "../api/fetchCollectionProducts";
+import type { TProductWithMinimalReviewStats } from "@/entities/product";
+import type { TPopulatedProductInCollectionWithReviewStats } from "@/entities/product-collection";
+import { ProductsFromCollectionHeader } from "./ProductsFromCollectionHeader";
+import { fetchCategoryTree } from "@/server-functions/fetchCategoryTree";
+
+interface IProductsFromCollectionProps {
+  id?: string;
+  collectionSlug: string;
+  title: string;
+  tagline?: string;
+  className?: string;
+  parentCategorySlug?: string;
+  navigation: TCustomSwiperProps<TProductWithMinimalReviewStats>["navigation"];
+}
+
+export const ProductsFromCollection = async ({
+  collectionSlug,
+  title,
+  tagline,
+  className = "",
+  parentCategorySlug,
+  navigation,
+  id,
+}: IProductsFromCollectionProps) => {
+  if (!collectionSlug) return null;
+
+  // These two requests start in parallel!
+  const [productResult, categoryResult] = await Promise.all([
+    fetchCollectionProducts(collectionSlug),
+    parentCategorySlug ? fetchCategoryTree() : Promise.resolve(undefined),
+  ]);
+
+  if (!productResult || "isError" in productResult) {
+    return (
+      <InnerContainer className="h-48 flex items-center justify-center">
+        <p className="text-sm text-gray-500">Products currently unavailable</p>
+      </InnerContainer>
+    );
+  }
+
+  const products = productResult.data?.products || [];
+  const categoryTree =
+    parentCategorySlug &&
+    categoryResult !== undefined &&
+    !("isError" in categoryResult)
+      ? categoryResult.categoryTree
+      : [];
+
+  const mergedProducts: TProductWithMinimalReviewStats[] =
+    products.map((p: TPopulatedProductInCollectionWithReviewStats) => ({
+      ...p.product,
+      ...p.reviewStats,
+    }));
+
+  return (
+    <CenterContainer id={id}>
+      <section className={`w-full ${className}`}>
+        <ProductsFromCollectionHeader
+          title={title}
+          tagline={tagline}
+          navigation={navigation}
+          parentCategorySlug={parentCategorySlug}
+          categoryTree={categoryTree} // Now populated locally
+        />
+        
+        <ProductSwiper navigation={navigation} products={mergedProducts} />
+      </section>
+    </CenterContainer>
+  );
+};
