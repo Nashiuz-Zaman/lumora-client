@@ -117,26 +117,6 @@ npm run typecheck # Run TypeScript type checking
 npm run build     # Create a production build
 npm start         # Start the production build
 ```
-
-## Server Setup
-
-The Lumora server is maintained in a separate repository:
-
-```bash
-git clone https://github.com/Nashiuz-Zaman/lumora-server.git
-cd lumora-server
-npm install
-npm run dev
-```
-
-The server environment should provide the API URL, MongoDB connection,
-JWT secrets, SMTP credentials, Cloudinary configuration, and SSLCommerz
-credentials described in the server repository.
-
-In development, superadmin and demo admin accounts may be seeded
-automatically. Additional seed data is available through the server's
-provided seed scripts.
-
 ## Author
 
 Developed by **Nashiuz Zaman**
