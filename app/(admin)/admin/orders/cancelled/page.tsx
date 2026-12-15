@@ -1,4 +1,4 @@
-import { CancelledOrdersMain } from "@page-specific/admin/orders/cancelled/CancelledOrderMain";
+import { CancelledOrdersMain } from "@/features/manage-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

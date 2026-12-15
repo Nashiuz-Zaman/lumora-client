@@ -1,4 +1,4 @@
-import { BlockedCustomersMain } from "@page-specific/admin/users/customers/blocked/BlockedCustomersMain";
+import { BlockedCustomersMain } from "@/features/manage-customers";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

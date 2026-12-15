@@ -1,4 +1,4 @@
-import { ApprovedRequestsMain } from "@page-specific/admin/returns/approved/ApprovedRequestsMain";
+import { ApprovedRequestsMain } from "@/features/manage-return-requests";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

@@ -1,4 +1,4 @@
-import { ArchivedOrdersMain } from "@page-specific/admin/orders/archived/ArchivedOrdersMain";
+import { ArchivedOrdersMain } from "@/features/manage-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

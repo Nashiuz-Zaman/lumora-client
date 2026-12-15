@@ -1,4 +1,4 @@
-import { AnalyticsOverviewMain } from "@page-specific/admin/analytics/overview/AnalyticsOverviewMain";
+import { AnalyticsOverviewMain } from "@/features/view-admin-analytics";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

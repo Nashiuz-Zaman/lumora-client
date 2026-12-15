@@ -1,10 +1,10 @@
-import { CartPageMain } from "@page-specific/main/cart/CartPageMain";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { CartPage } from "@/_pages/cart";
 
 export const metadata: Metadata = {
   title: "Your Cart - Lumora.com",
 };
 
-const CartPage = () => <CartPageMain />;
+const CartRoute = () => <CartPage />;
 
-export default CartPage;
+export default CartRoute;

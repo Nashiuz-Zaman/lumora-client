@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { SignupPageMain } from "@/components/page-specific/auth/SignupPageMain";
+import { SignupPageMain } from "@/features/authentication";
 
 export const metadata: Metadata = {
   title: "Sign Up | Lumora",

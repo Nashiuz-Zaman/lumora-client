@@ -1,11 +1,11 @@
 // THIS IS A PAGE
-import { CollectionCard } from "@page-specific/admin/products/CollectionCard";
-import { DashboardPageHeading } from "@shared/DashboardPageHeading";
-import { InnerContainer } from "@containers/InnerContainer";
+import { CollectionCard } from "@/features/manage-products";
+import { DashboardPageHeading } from "@/shared/ui/DashboardPageHeading";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { Metadata } from "next";
 
 import type { IProductCollectionsByPage } from "@/entities/product-collection";
-import { fetchAllProductCollections } from "@/server-functions/fetchAllProductCollections";
+import { fetchAllProductCollections } from "@/entities/product-collection/index.server";
 
 export const metadata: Metadata = {
   title: "Central Products Management | Admin Panel",

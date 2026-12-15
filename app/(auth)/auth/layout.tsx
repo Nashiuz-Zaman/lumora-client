@@ -1,4 +1,4 @@
-import { AuthLayoutMain } from "@layout-specific/auth/AuthLayoutMain";
+import { AuthLayoutMain } from "@/_app/layouts/auth/AuthLayoutMain";
 
 const Layout = ({ children }: { children: React.ReactNode }) => (
   <AuthLayoutMain>{children}</AuthLayoutMain>

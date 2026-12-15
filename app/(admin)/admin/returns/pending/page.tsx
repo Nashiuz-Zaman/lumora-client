@@ -1,4 +1,4 @@
-import { PendingRequestsMain } from "@page-specific/admin/returns/pending/PendingRequestsMain";
+import { PendingRequestsMain } from "@/features/manage-return-requests";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

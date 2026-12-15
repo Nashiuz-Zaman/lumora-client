@@ -1,4 +1,4 @@
-import ConfirmedOrdersMain from "@page-specific/admin/orders/confirmed/ConfirmedOrderMain";
+import { ConfirmedOrdersMain } from "@/features/manage-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

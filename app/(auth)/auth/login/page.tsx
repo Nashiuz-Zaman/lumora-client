@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { LoginPageMain } from "@/components/page-specific/auth/LoginPageMain";
+import { LoginPageMain } from "@/features/authentication";
 
 export const metadata: Metadata = {
   title: "Login | Lumora",

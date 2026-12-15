@@ -1,4 +1,4 @@
-import { AllProductsMain } from "@page-specific/admin/products/all-products/AllProductsMain";
+import { AllProductsMain } from "@/features/manage-products";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

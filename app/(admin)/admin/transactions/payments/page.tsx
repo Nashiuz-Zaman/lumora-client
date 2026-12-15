@@ -1,4 +1,4 @@
-import { PaymentsMain } from "@page-specific/admin/transactions/payments/PaymentsMain";
+import { PaymentsMain } from "@/features/manage-transactions";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

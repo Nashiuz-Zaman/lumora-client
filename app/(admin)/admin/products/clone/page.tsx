@@ -1,13 +1,13 @@
 // THIS IS A PAGE
 
-import { InnerContainer } from "@containers/InnerContainer";
-import { LinkBtn } from "@buttons/LinkBtn";
-import { fetchProductForAdmin } from "@/server-functions/fetchProductForAdmin";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
+import { fetchProductForAdmin } from "@/features/manage-products/index.server";
 import type { IProduct } from "@/entities/product";
-import { stripIdsAndResetSku } from "@/utils/product/stripIdsAndResetSku";
+import { stripIdsAndResetSku } from "@/entities/product/lib/strip-ids-and-reset-sku";
 
 import type { Metadata } from "next";
-import { CloneProductMain } from "@page-specific/admin/products/clone-product/CloneProductMain";
+import { CloneProductMain } from "@/features/manage-products";
 
 export const metadata: Metadata = {
   title: "Clone A Product | Admin Panel",

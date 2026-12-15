@@ -1,4 +1,4 @@
-import { RefundsMain } from "@page-specific/admin/transactions/refunds/RefundsMain";
+import { RefundsMain } from "@/features/manage-transactions";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

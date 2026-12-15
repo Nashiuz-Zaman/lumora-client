@@ -1,4 +1,4 @@
-import { RejectedRequestsMain } from "@page-specific/admin/returns/rejected/RejectedRequestsMain";
+import { RejectedRequestsMain } from "@/features/manage-return-requests";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

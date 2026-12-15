@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonBtn } from "@buttons/ButtonBtn";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 
 export default function GlobalError({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars

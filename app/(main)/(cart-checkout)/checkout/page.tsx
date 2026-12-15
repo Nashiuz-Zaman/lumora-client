@@ -1,12 +1,12 @@
-import { CheckoutPageMain } from "@page-specific/main/checkout/CheckoutPageMain";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { CheckoutPage } from "@/_pages/checkout";
 
 export const metadata: Metadata = {
   title: "Checkout - Lumora.com",
 };
 
-const CheckoutPage = () => {
-  return <CheckoutPageMain />;
+const CheckoutRoute = () => {
+  return <CheckoutPage />;
 };
 
-export default CheckoutPage;
+export default CheckoutRoute;

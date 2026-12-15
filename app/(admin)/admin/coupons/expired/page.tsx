@@ -1,4 +1,4 @@
-import { ExpiredCouponsMain } from "@page-specific/admin/coupons/expired/ExpiredCouponsMain";
+import { ExpiredCouponsMain } from "@/features/manage-coupons";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

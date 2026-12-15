@@ -1,4 +1,4 @@
-import { CustomerOrdersMain } from "@page-specific/customer/orders/CustomerOrdersMain";
+import { CustomerOrdersMain } from "@/features/manage-customer-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

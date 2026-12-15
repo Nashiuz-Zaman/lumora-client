@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { AdminProductsLayoutMain } from "@layout-specific/admin/products/AdminProductsLayoutMain";
+import { AdminProductsLayoutMain } from "@/_app/layouts/admin/products/AdminProductsLayoutMain";
 
 const Layout = ({ children }: { children: ReactNode }) => (
   <AdminProductsLayoutMain>{children}</AdminProductsLayoutMain>

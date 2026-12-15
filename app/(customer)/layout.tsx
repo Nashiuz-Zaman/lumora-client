@@ -1,4 +1,4 @@
-import { CustomerLayoutMain } from "@layout-specific/customer/CustomerLayoutMain";
+import { CustomerLayoutMain } from "@/_app/layouts/customer/CustomerLayoutMain";
 import { UserRoles } from "@/entities/user";
 import {ProtectedRouteProvider} from "@/_app";
 import { Suspense } from "react";

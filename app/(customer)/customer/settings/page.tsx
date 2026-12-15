@@ -1,4 +1,4 @@
-import { SettingsMain } from "@page-specific/customer/settings/SettingsMain";
+import { SettingsMain } from "@/features/manage-customer-settings";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

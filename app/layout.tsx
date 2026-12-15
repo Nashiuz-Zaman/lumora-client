@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import type { Metadata } from "next";
 
 import { AppProviders } from "@/_app";
-import { fetchCategoryTree } from "@/server-functions/fetchCategoryTree";
+import { fetchCategoryTree } from "@/entities/category/index.server";
 
 const inter = Inter({
   subsets: ["latin"],

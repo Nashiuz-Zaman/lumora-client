@@ -1,4 +1,4 @@
-import { ActiveCouponsMain } from "@page-specific/admin/coupons/active/ActiveCouponsMain";
+import { ActiveCouponsMain } from "@/features/manage-coupons";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

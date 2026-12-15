@@ -1,17 +1,17 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PaymentResultPageMain } from "@page-specific/main/payment-result/PaymentResultPageMain";
+import { PaymentResultPage } from "@/_pages/payment-result";
 
 export const metadata: Metadata = {
   title: "Payment Result",
 };
 
-const PaymentResultPage = () => {
+const PaymentResultRoute = () => {
   return (
     <Suspense>
-      <PaymentResultPageMain />
+      <PaymentResultPage />
     </Suspense>
   );
 };
 
-export default PaymentResultPage;
+export default PaymentResultRoute;

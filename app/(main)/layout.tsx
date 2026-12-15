@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
-import Footer from "@layout-specific/main/Footer/Footer";
 import { Header, HeaderClientWrapper } from "@/widgets/header";
+import { Footer } from "@/widgets/footer";
 
 const MainLayout = ({ children }: { children: ReactNode }) => {
   return (

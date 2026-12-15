@@ -1,4 +1,4 @@
-import { DeliveredOrdersMain } from "@page-specific/admin/orders/delivered/DeliveredOrdersMain";
+import { DeliveredOrdersMain } from "@/features/manage-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

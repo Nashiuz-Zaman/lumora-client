@@ -1,11 +1,11 @@
 // THIS IS A PAGE
 
-import { InnerContainer } from "@containers/InnerContainer";
-import { LinkBtn } from "@buttons/LinkBtn";
-import { fetchProductForAdmin } from "@/server-functions/fetchProductForAdmin";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
+import { fetchProductForAdmin } from "@/features/manage-products/index.server";
 import type { IProduct } from "@/entities/product";
 import type { Metadata } from "next";
-import { EditProductMain } from "@page-specific/admin/products/edit-product/EditProductMain";
+import { EditProductMain } from "@/features/manage-products";
 
 export const metadata: Metadata = {
   title: "Edit Product | Admin Panel",

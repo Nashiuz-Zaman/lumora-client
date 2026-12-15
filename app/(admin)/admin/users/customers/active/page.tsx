@@ -1,4 +1,4 @@
-import { ActiveCustomersMain } from "@page-specific/admin/users/customers/active/ActiveCustomersMain";
+import { ActiveCustomersMain } from "@/features/manage-customers";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

@@ -2,7 +2,7 @@
 
 
 
-import { CreateProductMain } from "@page-specific/admin/products/create-product/CreateProductMain";
+import { CreateProductMain } from "@/features/manage-products";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
