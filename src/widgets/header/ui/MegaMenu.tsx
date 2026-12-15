@@ -1,18 +1,18 @@
 "use client";
 
 // Components - Shared
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { InnerContainer } from "@containers/InnerContainer";
-import { GridCard } from "@shared/GridCard";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { GridCard } from "@/shared/ui/GridCard";
 
 // Components - Local
 import { FeaturedProductCard } from "./FeaturedProductCard";
 import { IMegaMenuProps } from "../model/types";
 
 // Hooks
-import { useProductSearchParamsManagement } from "@/hooks/useProductSearchParamsManagement";
-import { CaretRightIcon } from "@/components/shared/icons/CaretRightIcon";
+import { useProductSearchParamsManagement } from "@/features/product-search";
+import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
 
 export const MegaMenu = ({ categories }: IMegaMenuProps) => {
   const { handleCategoryClick } = useProductSearchParamsManagement();

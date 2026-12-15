@@ -1,7 +1,7 @@
 import { MegaMenu } from "./MegaMenu";
 import { TMegaMenuItem } from "../model/types";
-import { NoData } from "@/components/shared/NoData";
-import { fetchMegaMenuData } from "@/server-functions/fetchMegaMenuData";
+import { NoData } from "@/shared/ui/NoData";
+import { fetchMegaMenuData } from "@/widgets/header/index.server";
 import { MobileMegaMenu } from "./MobileMegaMenu";
 
 const MegaMenuServerWrapper = async () => {

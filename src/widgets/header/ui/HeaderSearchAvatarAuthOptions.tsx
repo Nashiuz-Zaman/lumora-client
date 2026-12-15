@@ -2,19 +2,19 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { HeaderProductsSearchbar } from "@/components/shared/HeaderProductsSearchbar";
-import { ExpandableSearchPortal } from "@/components/shared/ExpandableSearchPortal";
-import { CartBtn } from "@/components/shared/buttons/CartBtn";
-import { UserMenuWithoutAvatar } from "@/components/shared/UserMenuWithoutAvatar";
-import { UserMenuWithAvatar } from "@/components/shared/UserMenuWithAvatar";
-import { SearchbarProductCard } from "@/components/shared/SearchbarProductCard";
+import { HeaderProductsSearchbar } from "@/shared/ui/HeaderProductsSearchbar";
+import { ExpandableSearchPortal } from "@/shared/ui/ExpandableSearchPortal";
+import { CartBtn } from "@/shared/ui/buttons/CartBtn";
+import { UserMenuWithoutAvatar } from "@/shared/ui/UserMenuWithoutAvatar";
+import { UserMenuWithAvatar } from "@/shared/ui/UserMenuWithAvatar";
+import { SearchbarProductCard } from "@/shared/ui/SearchbarProductCard";
 import { BREAKPOINTS, useMediaQuery } from "@/shared/lib";
-import { useAuthMethods } from "@/hooks/useAuthMethods";
-import { useAuthState } from "@/hooks/useAuthState";
+import { useAuthMethods } from "@/features/authentication";
+import { useAuthState } from "@/features/authentication";
 import type { ISearchbarResultProduct } from "@/entities/product";
-import { useLazySearchInSearchbarQuery } from "@apiSlices/product.api.slice";
+import { useLazySearchInSearchbarQuery } from "@/features/manage-products";
 import { UserRoles } from "@/entities/user";
-import { useCartState } from "@/hooks/useCartState";
+import { useCartState } from "@/entities/cart/client";
 
 export const HeaderSearchAvatarAuthOptions = () => {
   const { logout } = useAuthMethods();

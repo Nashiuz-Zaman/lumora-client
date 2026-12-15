@@ -3,13 +3,13 @@
 import { useState, useEffect } from "react";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import { FeaturedProductCard } from "./FeaturedProductCard";
-import { AccordionVertical } from "@shared/AccordionVertical";
-import { InnerContainer } from "@containers/InnerContainer";
-import { CloseBtn } from "@buttons/CloseBtn";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { MobileMenuBtn } from "@buttons/MobileMenuBtn";
+import { AccordionVertical } from "@/shared/ui/AccordionVertical";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { CloseBtn } from "@/shared/ui/buttons/CloseBtn";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { MobileMenuBtn } from "@/shared/ui/buttons/MobileMenuBtn";
 
-import { useProductSearchParamsManagement } from "@/hooks/useProductSearchParamsManagement";
+import { useProductSearchParamsManagement } from "@/features/product-search";
 import { IMegaMenuProps } from "../model/types";
 
 export const MobileMegaMenu = ({ categories }: IMegaMenuProps) => {
