@@ -1,0 +1,17 @@
+import { AdminLayoutMain } from "@/_app/layouts/admin/AdminLayoutMain";
+import { UserRoles } from "@/entities/user";
+import { ProtectedRouteProvider } from "@/_app";
+import { Suspense } from "react";
+
+const Layout = ({ children }: { children: React.ReactNode }) => {
+  const { admin, superAdmin } = UserRoles;
+  return (
+    <Suspense>
+      <ProtectedRouteProvider allowedRoles={[admin, superAdmin]}>
+        <AdminLayoutMain>{children}</AdminLayoutMain>
+      </ProtectedRouteProvider>
+    </Suspense>
+  );
+};
+
+export default Layout;
