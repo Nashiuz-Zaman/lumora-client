@@ -22,24 +22,3 @@ export interface IPayment extends IUserBasic {
   createdAt?: string;
   updatedAt?: string;
 }
-
-// ---------------------------------------------------------
-// REFUND PAYMENT ARGUMENTS
-// Used when initiating a refund request for a payment
-// ---------------------------------------------------------
-export interface IRefundPaymentArgs {
-  _id: string;
-  reason: NonNullable<IPayment["refundReason"]>;
-}
-
-// ---------------------------------------------------------
-// REFUND OPTIONS
-// Details required to process a refund
-// ---------------------------------------------------------
-export interface IRefundOptions {
-  refundAmount: number;
-  refundReason: IPayment["refundReason"];
-  bankTranId: string;
-  refundTransId: string;
-  refeId: string;
-}

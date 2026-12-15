@@ -58,51 +58,12 @@ export interface IProduct {
 }
 
 // ---------------------------------------------------------
-// PRODUCT WITH MINIMAL REVIEW STATS
-// Includes average rating and total review count
-// ---------------------------------------------------------
-export type TProductWithMinimalReviewStats = IProduct & {
-  averageRating?: number;
-  totalReviews?: number;
-};
-
-// ---------------------------------------------------------
-// SEARCHBAR RESULT PRODUCT
-// Minimal product info for search dropdowns
-// ---------------------------------------------------------
-export interface ISearchbarResultProduct {
-  title: IProduct["title"];
-  defaultImage: IProduct["defaultImage"];
-  slug: IProduct["slug"];
-}
-
-// ---------------------------------------------------------
 // PRODUCT FORM PROPS
 // Props for create/edit product forms
 // ---------------------------------------------------------
 export interface IProductFormProps {
   mode?: "create" | "edit";
   product?: IProduct;
-}
-
-// ---------------------------------------------------------
-// UPDATE PRODUCT ARGUMENTS
-// Used when updating an existing product
-// ---------------------------------------------------------
-export interface IUpdateProductArgs {
-  id: string;
-  data: Partial<IProduct>;
-}
-
-// ---------------------------------------------------------
-// GET PRODUCTS PARAMETERS
-// Optional query parameters for product listing API
-// ---------------------------------------------------------
-export interface IGetProductsParams {
-  page?: number;
-  limit?: number;
-  sort?: string;
-  [key: string]: unknown;
 }
 
 export interface ISearchProductQueriesForm {
@@ -113,12 +74,4 @@ export interface ISearchProductQueriesForm {
   brand: Record<string, boolean>;
   priceMin: number;
   priceMax: number;
-}
-
-export interface IDecompressedParams {
-  subCategory?: string;
-  brand?: string;
-  sort?: string;
-  priceMin?: number;
-  priceMax?: number;
 }

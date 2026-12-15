@@ -1,4 +1,3 @@
-import { TQueryDataWithQueryMeta } from "@/shared";
 import { IUserBasic, IUser } from "@/entities/user";
 
 // ---------------------------------------------------------
@@ -48,16 +47,3 @@ declare module "@/entities/user" {
     customerDetails?: ICustomer;
   }
 }
-
-// ---------------------------------------------------------
-// CUSTOMER LIST WITH PAGINATION
-// Full customer list with pagination
-// ---------------------------------------------------------
-export interface IPaginatedCustomer extends ICustomerUserBase {
-  _id: string;
-  userId: IUser["_id"];
-}
-
-export type TPaginatedCustomers = TQueryDataWithQueryMeta<{
-  customers: IPaginatedCustomer[];
-}>;

@@ -49,36 +49,6 @@ export interface IOrder extends IUserBasic {
 }
 
 // ---------------------------------------------------------
-// MARK ORDER SHIPPED
-// ---------------------------------------------------------
-export type IMarkOrderShippedArgs = {
-  shippingTrackingNumber: NonNullable<IOrder["shippingTrackingNumber"]>;
-  shippingCarrier: NonNullable<IOrder["shippingCarrier"]>;
-  estimatedDelivery: NonNullable<IOrder["estimatedDelivery"]>;
-  _id: NonNullable<IOrder["_id"]>;
-};
-
-// ---------------------------------------------------------
-// CANCEL ORDERS (ADMIN)
-// ---------------------------------------------------------
-export interface ICancelOrdersAdminArgs {
-  _ids: NonNullable<IOrder["_id"]>[];
-  reason?: IOrder["cancellationReason"];
-}
-
-// ---------------------------------------------------------
-// CANCEL ORDERS (Customer)
-// ---------------------------------------------------------
-export interface ICancelOrdersCustomerArgs {
-  _ids: NonNullable<IOrder["_id"]>[];
-}
-
-// ---------------------------------------------------------
-// TRACK ORDER RESPONSE
-// ---------------------------------------------------------
-export type TTrackOrderData = IOrder & { billingAddress: string };
-
-// ---------------------------------------------------------
 // ORDER CHECKOUT FORM'S CUSTOMER INFO
 // Values used in order checkout
 // ---------------------------------------------------------
