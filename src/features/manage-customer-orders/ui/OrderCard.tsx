@@ -1,14 +1,14 @@
 import type { IOrder } from "@/entities/order";
 import { formatDateTime } from "@/shared/lib/utils";
 import { formatPrice } from "@/shared/lib/utils";
-import { getOrderStatusLabel, getOrderStatusTextColor } from "@/utils/common/helpers/statusUtils";
+import { getOrderStatusLabel, getOrderStatusTextColor } from "@/entities/order/lib/status-utils";
 
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { GoToIcon } from "@icons/GoToIcon";
-import { LinkBtn } from "@buttons/LinkBtn";
-import { LinkBtnTrans } from "@buttons/LinkBtnTrans";
-import { LocationIcon } from "@icons/LocationIcon";
-import { WarningIcon } from "@icons/WarningIcon";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { GoToIcon } from "@/shared/ui/icons/GoToIcon";
+import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
+import { LinkBtnTrans } from "@/shared/ui/buttons/LinkBtnTrans";
+import { LocationIcon } from "@/shared/ui/icons/LocationIcon";
+import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
 import { OrderStatus } from "@/entities/order";
 import { OrderItemCard } from "./OrderItemCard";
 

@@ -2,7 +2,7 @@
 
 import { JSX, useRef } from "react";
 import { gsap } from "gsap";
-import { GridCard, IGridCardImage } from "@shared/GridCard";
+import { GridCard, IGridCardImage } from "@/shared/ui/GridCard";
 import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 gsap.registerPlugin(useGSAP);

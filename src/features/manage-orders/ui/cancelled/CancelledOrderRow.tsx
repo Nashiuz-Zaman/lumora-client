@@ -1,7 +1,7 @@
 "use client";
 
 // components
-import { InputCheckbox } from "@shared/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui/InputCheckbox";
 import type { IOrder } from "@/entities/order";
 
 // utils

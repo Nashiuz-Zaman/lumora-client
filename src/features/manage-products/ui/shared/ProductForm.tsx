@@ -12,15 +12,15 @@ import SpecsCreator from "./SpecsCreator";
 import SEOManager from "./SEOManager";
 import { ProductStatus } from "@/entities/product";
 import { ProductOptionsAndBrandVendor } from "./ProductOptionsAndBrandVendor";
-import { useLazyGetSignedUrlQuery } from "@apiSlices/cloudinary.api.slice";
-import { uploadFileWithSignedUrl } from "@/utils/cloudinary/uploadFileWithSignedUrls";
+import { useLazyGetSignedUrlQuery } from "@/shared/api/cloudinary-api";
+import { uploadFileWithSignedUrl } from "@/shared/lib/utils/cloudinary/upload-file-with-signed-url";
 import {
   useCreateProductMutation,
   useUpdateProductMutation,
 } from "@/features/manage-products";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
-import { ButtonBtn } from "@buttons/ButtonBtn";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import cloneDeep from "lodash/cloneDeep";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

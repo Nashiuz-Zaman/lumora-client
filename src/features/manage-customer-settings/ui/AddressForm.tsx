@@ -4,9 +4,9 @@ import { useForm } from "react-hook-form";
 import { Icon } from "@iconify/react";
 
 // components
-import { InputField } from "@shared/InputField";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { SelectField } from "@shared/SelectField";
+import { InputField } from "@/shared/ui/InputField";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { SelectField } from "@/shared/ui/SelectField";
 import { Heading } from "./Heading";
 
 // utils

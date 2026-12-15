@@ -1,7 +1,7 @@
 "use client";
 
 // components
-import { InnerContainer } from "@containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { BasicInfoForm } from "./BasicInfoForm";
 import { AddressForm } from "./AddressForm";
 import { PasswordForm } from "./PasswordForm";

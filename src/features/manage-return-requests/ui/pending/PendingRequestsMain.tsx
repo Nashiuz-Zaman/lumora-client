@@ -1,8 +1,8 @@
 "use client";
 
 // Components
-import { Pagination } from "@shared/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@shared/TabularData";
+import { Pagination } from "@/shared/ui/Pagination";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
 import { ReturnsTopParamsForm } from "../shared/ReturnsTopParamsForm";
 import { PendingRequestRow } from "./PendingRequestRow";
 
@@ -10,7 +10,7 @@ import { PendingRequestRow } from "./PendingRequestRow";
 import {ProtectedRouteProvider} from "@/_app";
 
 // Hooks
-import { useRefState } from "@/hooks/useRefState";
+import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { useReturnRequestQueries } from "@/features/manage-return-requests";
@@ -26,8 +26,8 @@ import { useDispatch } from "react-redux";
 import {
   setIsRequestModalOpen,
   setRequestId,
-} from "@features/returnRequest/returnRequest";
-import { setBackdropOpen } from "@features/backdrop/backdropSlice";
+} from "@/features/manage-return-requests";
+import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
 
 const columns: TTableColumn[] = [
   { columnTitle: "Order ID", width: "0.2fr" },

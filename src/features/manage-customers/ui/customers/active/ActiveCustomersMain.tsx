@@ -1,21 +1,21 @@
 "use client";
 
 // Components
-import { Pagination } from "@shared/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@shared/TabularData";
-import { WarningIcon } from "@icons/WarningIcon";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
+import { Pagination } from "@/shared/ui/Pagination";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
+import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { CustomersTopParamsForm } from "../../shared/CustomersTopParamsForm";
 import { ActiveCustomerRow } from "./ActiveCustomerRow";
-import { ConfirmationModal } from "@modals/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 
 // Providers
 import { ProtectedRouteProvider } from "@/_app";
 
 // Hooks
-import { useModal } from "@/hooks/useModal";
+import { useModal } from "@/shared/lib/hooks/use-modal";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/hooks/useRefState";
+import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { useCustomersQueries } from "@/features/manage-customers";

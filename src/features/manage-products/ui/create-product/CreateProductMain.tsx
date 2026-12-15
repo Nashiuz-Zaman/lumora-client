@@ -1,8 +1,8 @@
 "use client";
 
-import { InnerContainer } from "@containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { ProductForm } from "../shared/ProductForm";
-import { useRefState } from "@/hooks/useRefState";
+import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
 
 export const CreateProductMain = () => {

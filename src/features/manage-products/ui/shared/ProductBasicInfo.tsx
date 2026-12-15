@@ -1,8 +1,8 @@
 "use client";
 
 import { useFormContext, Controller } from "react-hook-form";
-import { InputField } from "@shared/InputField";
-import RichTextEditor from "@shared/RichTextEditor/RichTextEditor";
+import { InputField } from "@/shared/ui/InputField";
+import RichTextEditor from "@/shared/ui/RichTextEditor/RichTextEditor";
 import type { IProduct } from "@/entities/product";
 import { CategorySelector } from "./CategorySelector";
 

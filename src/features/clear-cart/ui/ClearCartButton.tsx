@@ -1,8 +1,8 @@
 "use client";
 
 import { useCartState } from "@/entities/cart/client";
-import { CartIcon } from "@icons/CartIcon";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
+import { CartIcon } from "@/shared/ui/icons/CartIcon";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 
 export const ClearCartButton = ({ className }: { className?: string }) => {
   const { clearCartItems } = useCartState();

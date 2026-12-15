@@ -4,7 +4,7 @@ import { useGetPaymentStatsQuery } from "@/features/view-admin-analytics";
 import { StatsCard } from "../shared/StatsCard";
 import { formatPrice } from "@/shared/lib/utils";
 import type { IAnalyticDateParams } from "@/entities/analytics";
-import { ErrorMessage } from "@shared/ErrorMessage";
+import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 
 interface IPaymentStatsProps {
   dateParams: IAnalyticDateParams;

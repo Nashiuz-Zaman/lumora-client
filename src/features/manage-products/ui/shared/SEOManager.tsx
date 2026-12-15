@@ -3,9 +3,9 @@
 import { useFormContext } from "react-hook-form";
 
 import type { IProduct } from "@/entities/product";
-import { InputField } from "@shared/InputField";
-import { TextArea } from "@shared/TextArea";
-import { FormSectionHeading } from "@shared/FormSectionHeading";
+import { InputField } from "@/shared/ui/InputField";
+import { TextArea } from "@/shared/ui/TextArea";
+import { FormSectionHeading } from "@/shared/ui/FormSectionHeading";
 
 type TSEOManagerProps = {
   heading?: string;

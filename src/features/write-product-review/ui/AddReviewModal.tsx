@@ -5,23 +5,23 @@ import { createPortal } from "react-dom";
 import { useForm, Controller } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
-import { useModal } from "@/hooks/useModal";
-import { useAuthState } from "@/hooks/useAuthState";
+import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useAuthState } from "@/features/authentication";
 import { usePostReviewMutation } from "@/entities/review/client";
 // utils
 import { showToast } from "@/shared/lib/utils";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 
 // shared
-import { StarRatingInput } from "@shared/StarRatingInput";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { TextArea } from "@shared/TextArea";
-import { InputField } from "@shared/InputField";
-import { ErrorMessage } from "@shared/ErrorMessage";
+import { StarRatingInput } from "@/shared/ui/StarRatingInput";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { TextArea } from "@/shared/ui/TextArea";
+import { InputField } from "@/shared/ui/InputField";
+import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 
-import { ReviewIcon } from "@icons/ReviewIcon";
-import { BaseModal } from "@modals/BaseModal";
+import { ReviewIcon } from "@/shared/ui/icons/ReviewIcon";
+import { BaseModal } from "@/shared/ui/modals/BaseModal";
 import type { IWriteReviewInput } from "@/entities/review";
 
 const defaultRating: number = 4;

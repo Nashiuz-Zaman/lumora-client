@@ -1,12 +1,12 @@
 "use client";
 
-import { InnerContainer } from "@containers/InnerContainer";
-import { LinkBtn } from "@buttons/LinkBtn";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { ProductForm } from "../shared/ProductForm";
 import type { IProduct } from "@/entities/product";
-import ColorBadge from "@shared/ColorBadge";
+import ColorBadge from "@/shared/ui/ColorBadge";
 import { ProductStatus } from "@/entities/product";
-import { useRefState } from "@/hooks/useRefState";
+import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
 
 export const EditProductMain = ({ product }: { product: IProduct }) => {

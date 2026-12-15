@@ -7,7 +7,7 @@ import {
   GoogleAuthProvider,
   UserCredential,
 } from "firebase/auth";
-import app from "@/libs/firebase/firebase.config";
+import app from "@/shared/lib/firebase/firebase-config";
 
 // Create auth & Google provider instances
 export const auth = getAuth(app);

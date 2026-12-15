@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 import { formatPrice } from "@/shared/lib/utils";
-import { InputCheckbox } from "@shared/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui/InputCheckbox";
 import type { IProduct } from "@/entities/product";
 import { TUseSelectableReturn } from "@/shared/lib";
 

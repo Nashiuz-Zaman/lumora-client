@@ -15,3 +15,5 @@ export type {
   IReturnRequestQueriesParams,
   IUseReturnRequestQueriesArgs,
 } from "./model/useReturnRequestQueries";
+export { setIsRequestModalOpen, setRequestId } from "./model/returnRequestSlice";
+export { default as returnRequestReducer } from "./model/returnRequestSlice";

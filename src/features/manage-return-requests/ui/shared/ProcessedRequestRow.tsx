@@ -1,6 +1,6 @@
 "use client";
 
-import { InputCheckbox } from "@shared/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui/InputCheckbox";
 import type { IReturnRequest } from "@/entities/return-request";
 import { formatDateTime } from "@/shared/lib/utils";
 import { formatPrice } from "@/shared/lib/utils";

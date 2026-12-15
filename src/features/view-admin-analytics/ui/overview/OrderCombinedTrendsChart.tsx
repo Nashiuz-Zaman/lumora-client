@@ -1,6 +1,6 @@
 "use client";
 
-import { ColumnChartDual } from "@shared/ColumnChartDual";
+import { ColumnChartDual } from "@/shared/ui/ColumnChartDual";
 import { useGetOrderTrendsCombinedQuery } from "@/features/view-admin-analytics";
 import type { IAnalyticDateParams } from "@/entities/analytics";
 

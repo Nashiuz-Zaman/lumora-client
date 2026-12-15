@@ -1,21 +1,21 @@
 "use client";
 
-import { InnerContainer } from "@containers/InnerContainer";
-import { LoadingSpinner } from "@shared/LoadingSpinner";
-import { NoData } from "@shared/NoData";
-import { Pagination } from "@shared/Pagination";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
+import { NoData } from "@/shared/ui/NoData";
+import { Pagination } from "@/shared/ui/Pagination";
 import { OrderCard } from "./OrderCard";
 import { PageSection } from "./PageSection";
 
 import { useOrderQueries } from "@/features/manage-orders";
 import type { IOrderQueriesParams, TStatusValue } from "@/entities/order";
-import { useModal } from "@/hooks/useModal";
+import { useModal } from "@/shared/lib/hooks/use-modal";
 import { useSelectable } from "@/shared/lib";
 import { CustomerDashboardFilterForm } from "./CustomerDashboardFilterForm";
 import type { ICancelOrdersCustomerArgs, IOrder } from "@/entities/order";
 import type { TSortOptions } from "@/shared";
 import { OrderStatus } from "@/entities/order";
-import { ConfirmationModal } from "@modals/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 import { useCancelOrdersCustomerMutation } from "@/features/manage-orders";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";

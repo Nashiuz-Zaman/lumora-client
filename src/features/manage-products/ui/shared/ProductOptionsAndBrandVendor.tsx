@@ -3,9 +3,9 @@
 import { Controller, useFormContext } from "react-hook-form";
 import type { IProduct } from "@/entities/product";
 
-import { FormSectionHeading } from "@shared/FormSectionHeading";
-import { InputCheckbox } from "@shared/InputCheckbox";
-import { InputField } from "@shared/InputField";
+import { FormSectionHeading } from "@/shared/ui/FormSectionHeading";
+import { InputCheckbox } from "@/shared/ui/InputCheckbox";
+import { InputField } from "@/shared/ui/InputField";
 import { ProductStatus } from "@/entities/product";
 import { ChangeEvent } from "react";
 

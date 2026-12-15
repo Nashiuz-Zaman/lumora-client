@@ -2,15 +2,15 @@
 
 // components
 import Image from "next/image";
-import { InputCheckbox } from "@shared/InputCheckbox";
-import { IcfyIcon } from "@shared/IcfyIcon";
-import { LinkBtnTrans } from "@buttons/LinkBtnTrans";
-import ColorBadge from "@shared/ColorBadge";
+import { InputCheckbox } from "@/shared/ui/InputCheckbox";
+import { IcfyIcon } from "@/shared/ui/IcfyIcon";
+import { LinkBtnTrans } from "@/shared/ui/buttons/LinkBtnTrans";
+import ColorBadge from "@/shared/ui/ColorBadge";
 
 // utils
 import { formatPrice } from "@/shared/lib/utils";
 import { getStatusLabel } from "@/shared/lib/utils";
-import { getProductStatusTextColor } from "@/utils/common/helpers/statusUtils";
+import { getProductStatusTextColor } from "@/entities/order/lib/status-utils";
 import { formatDateTime } from "@/shared/lib/utils";
 
 // types

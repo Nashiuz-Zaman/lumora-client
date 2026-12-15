@@ -3,10 +3,10 @@
 import { useCallback, useState } from "react";
 import type { IAddItemToCartRequest } from "../api/add-product-to-cart.types";
 import type { IVariant } from "@/entities/product";
-import { CartIcon } from "@icons/CartIcon";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { QuantitySelector } from "@shared/QuantitySelector";
-import { VariantSelector } from "@shared/VariantSelector";
+import { CartIcon } from "@/shared/ui/icons/CartIcon";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { QuantitySelector } from "@/shared/ui/QuantitySelector";
+import { VariantSelector } from "@/shared/ui/VariantSelector";
 
 interface IAddProductToCartProps {
   productId: string;

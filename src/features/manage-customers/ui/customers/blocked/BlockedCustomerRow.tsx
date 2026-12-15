@@ -4,7 +4,7 @@
 import Image from "next/image";
 
 // components
-import { InputCheckbox } from "@shared/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui/InputCheckbox";
 
 // hooks
 import { TUseSelectableReturn } from "@/shared/lib";

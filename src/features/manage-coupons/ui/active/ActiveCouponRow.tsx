@@ -1,6 +1,6 @@
 "use client";
 
-import { InputCheckbox } from "@shared/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui/InputCheckbox";
 import type { ICoupon } from "@/entities/coupon";
 import { formatDateTime } from "@/shared/lib/utils";
 

@@ -5,20 +5,20 @@ import { ProductSortOptions } from "@/entities/product";
 
 import ProductsTopParamsForm from "../shared/ProductsTopParamsForm";
 import ProductRow from "./ProductRow";
-import { TrashcanIcon } from "@icons/TrashcanIcon";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@shared/TabularData";
-import { Pagination } from "@shared/Pagination";
-import { ConfirmationModal } from "@modals/ConfirmationModal";
+import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
+import { Pagination } from "@/shared/ui/Pagination";
+import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 
 import { useBulkDeleteProductsMutation } from "@/features/manage-products";
 
 import { showToast } from "@/shared/lib/utils";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { useSelectable } from "@/shared/lib";
-import { useModal } from "@/hooks/useModal";
+import { useModal } from "@/shared/lib/hooks/use-modal";
 import { useProductsQueries } from "@/features/manage-products";
-import { useRefState } from "@/hooks/useRefState";
+import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
 import { MouseEvent } from "react";
 import type { IProduct } from "@/entities/product";

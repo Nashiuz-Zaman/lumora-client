@@ -1,19 +1,19 @@
 "use client";
 
-import { Pagination } from "@shared/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@shared/TabularData";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { DeliverIcon } from "@icons/DeliverIcon";
+import { Pagination } from "@/shared/ui/Pagination";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { DeliverIcon } from "@/shared/ui/icons/DeliverIcon";
 import { OrdersTopParamsForm } from "../shared/OrdersTopParamsForm";
 import { ProtectedRouteProvider } from "@/_app";
 import { ShippedOrderRow } from "./ShippedOrderRow";
-import { ConfirmationModal } from "@modals/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 
 import { useOrderQueries } from "@/features/manage-orders";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/hooks/useRefState";
+import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
-import { useModal } from "@/hooks/useModal";
+import { useModal } from "@/shared/lib/hooks/use-modal";
 import { UserRoles } from "@/entities/user";
 import { OrderSortOptions, OrderStatus } from "@/entities/order";
 

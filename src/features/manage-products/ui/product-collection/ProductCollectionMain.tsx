@@ -1,17 +1,17 @@
 "use client";
 
-import { TrashcanIcon } from "@icons/TrashcanIcon";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { Pagination } from "@shared/Pagination";
-import { InnerContainer } from "@containers/InnerContainer";
-import { ConfirmationModal } from "@modals/ConfirmationModal";
+import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { Pagination } from "@/shared/ui/Pagination";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 import { AdminProductCard } from "../shared/AdminProductCard";
 import { useSelectable } from "@/shared/lib";
-import { useModal } from "@/hooks/useModal";
+import { useModal } from "@/shared/lib/hooks/use-modal";
 import { useCollectionProductsQueries } from "@/features/manage-product-collections";
 
-import { LoadingSpinner } from "@shared/LoadingSpinner";
-import { NoData } from "@shared/NoData";
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
+import { NoData } from "@/shared/ui/NoData";
 import { useRemoveProductsFromProductCollectionMutation } from "@/features/manage-product-collections";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";

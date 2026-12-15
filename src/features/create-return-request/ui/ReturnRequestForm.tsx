@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { InputField } from "@shared/InputField";
-import { SelectField } from "@shared/SelectField";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { TextArea } from "@shared/TextArea";
-import { ErrorMessage } from "@shared/ErrorMessage";
-import { FileUploadField } from "@shared/FileUploadField";
+import { InputField } from "@/shared/ui/InputField";
+import { SelectField } from "@/shared/ui/SelectField";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { TextArea } from "@/shared/ui/TextArea";
+import { ErrorMessage } from "@/shared/ui/ErrorMessage";
+import { FileUploadField } from "@/shared/ui/FileUploadField";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
-import { uploadFileWithSignedUrl } from "@/utils/cloudinary/uploadFileWithSignedUrls";
+import { uploadFileWithSignedUrl } from "@/shared/lib/utils/cloudinary/upload-file-with-signed-url";
 import { ReturnReasons } from "@/entities/return-request";
-import { useLazyGetSignedUrlQuery } from "@apiSlices/cloudinary.api.slice";
+import { useLazyGetSignedUrlQuery } from "@/shared/api/cloudinary-api";
 import { useCreateReturnRequestMutation } from "@/features/manage-return-requests";
 
 type TFormValues = {

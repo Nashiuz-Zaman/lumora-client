@@ -12,10 +12,10 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { Droppable } from "@shared/DnD-Kit/Droppable";
-import { Draggable } from "@shared/DnD-Kit/Draggable";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { IcfyIcon } from "@shared/IcfyIcon";
+import { Droppable } from "@/shared/ui/DnD-Kit/Droppable";
+import { Draggable } from "@/shared/ui/DnD-Kit/Draggable";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { IcfyIcon } from "@/shared/ui/IcfyIcon";
 import type { IProduct } from "@/entities/product";
 import { generateImagePreviews, isObjectURL } from "@/shared/lib/utils";
 

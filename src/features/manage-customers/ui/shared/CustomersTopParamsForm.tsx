@@ -1,6 +1,6 @@
 "use client";
 
-import { IParamsFilterFormProps, ParamsFilterForm } from "@shared/ParamsFilterForm";
+import { IParamsFilterFormProps, ParamsFilterForm } from "@/shared/ui/ParamsFilterForm";
 import { ICustomerQueriesParams } from "@/features/manage-customers";
 import type { IOrder } from "@/entities/order";
 

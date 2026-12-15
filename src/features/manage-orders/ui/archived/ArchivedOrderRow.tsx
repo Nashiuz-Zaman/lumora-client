@@ -1,7 +1,7 @@
 "use client";
 
 import type { IOrder } from "@/entities/order";
-import { getOrderStatusLabel, getOrderStatusTextColor } from "@/utils/common/helpers/statusUtils";
+import { getOrderStatusLabel, getOrderStatusTextColor } from "@/entities/order/lib/status-utils";
 import { formatPrice } from "@/shared/lib/utils";
 import { formatDateTime } from "@/shared/lib/utils";
 

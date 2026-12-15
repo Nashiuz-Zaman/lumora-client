@@ -1,6 +1,6 @@
 "use client";
 
-import { IParamsFilterFormProps, ParamsFilterForm } from "@shared/ParamsFilterForm";
+import { IParamsFilterFormProps, ParamsFilterForm } from "@/shared/ui/ParamsFilterForm";
 import { ICouponQueriesParams } from "@/features/manage-coupons";
 import type { ICoupon } from "@/entities/coupon";
 

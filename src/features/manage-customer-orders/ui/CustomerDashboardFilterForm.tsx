@@ -7,10 +7,10 @@ import {
   SetStateAction,
   useCallback,
 } from "react";
-import { InputField } from "@shared/InputField";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { SortDropdown } from "@shared/SortDropdown";
-import { SearchIcon } from "@icons/SearchIcon";
+import { InputField } from "@/shared/ui/InputField";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { SortDropdown } from "@/shared/ui/SortDropdown";
+import { SearchIcon } from "@/shared/ui/icons/SearchIcon";
 import { StatusTabs, TStatusOptions } from "./StatusTabs";
 import type { TSortOptions } from "@/shared";
 

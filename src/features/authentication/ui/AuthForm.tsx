@@ -7,9 +7,9 @@ import {
   UseFormSetError,
 } from "react-hook-form";
 import Link from "next/link";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { GoogleIcon } from "@icons/GoogleIcon";
-import { InputField } from "@shared/InputField";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { GoogleIcon } from "@/shared/ui/icons/GoogleIcon";
+import { InputField } from "@/shared/ui/InputField";
 import type { IUser } from "@/entities/user";
 
 // -------------------------

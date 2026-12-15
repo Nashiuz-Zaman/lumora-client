@@ -2,7 +2,7 @@
 
 import { ChangeEvent, useEffect, useState } from "react";
 import { useFormContext, Controller } from "react-hook-form";
-import { SelectField } from "@shared/SelectField";
+import { SelectField } from "@/shared/ui/SelectField";
 import { useGetCategoryTreeQuery } from "@/entities/category/client";
 import type { IProduct } from "@/entities/product";
 

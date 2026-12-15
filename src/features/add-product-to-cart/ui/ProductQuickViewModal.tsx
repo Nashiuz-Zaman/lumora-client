@@ -2,26 +2,26 @@
 
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { BaseModal } from "@/components/modals/BaseModal";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { CartIcon } from "@icons/CartIcon";
-import { ErrorMessage } from "@shared/ErrorMessage";
-import { LoadingSpinner } from "@shared/LoadingSpinner";
-import { PriceDisplay } from "@shared/PriceDisplay";
-import { VariantSelector } from "@shared/VariantSelector";
-import { QuantitySelector } from "@shared/QuantitySelector";
+import { BaseModal } from "@/shared/ui/modals/BaseModal";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { CartIcon } from "@/shared/ui/icons/CartIcon";
+import { ErrorMessage } from "@/shared/ui/ErrorMessage";
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
+import { PriceDisplay } from "@/shared/ui/PriceDisplay";
+import { VariantSelector } from "@/shared/ui/VariantSelector";
+import { QuantitySelector } from "@/shared/ui/QuantitySelector";
 import { useLazyGetProductForCustomerQuery } from "@/features/manage-products";
 import { useSelector, useDispatch } from "react-redux";
 import {
   setIsModalOpen,
   setQuickViewModalData,
-} from "@features/productQuickView/productQuickViewSlice";
+} from "@/features/add-product-to-cart";
 import { TRootState } from "@/_app";
-import { setBackdropOpen } from "@features/backdrop/backdropSlice";
+import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
 import { useEffect, useRef, useState } from "react";
 
-import { IVariant } from "@/utils/product/productVariantUtils";
+import { IVariant } from "@/entities/product/lib/product-variant-utils";
 import type { IAddItemToCartRequest } from "@/features/add-product-to-cart";
 import { useCartState } from "@/entities/cart/client";
 

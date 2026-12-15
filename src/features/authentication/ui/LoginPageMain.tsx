@@ -1,7 +1,7 @@
 "use client";
 
 import { UseFormSetError } from "react-hook-form";
-import { CompanyLogoBtn } from "@buttons/CompanyLogoBtn";
+import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
 import { useAuthMethods } from "@/features/authentication";
 import { AuthForm, TAuthForm } from "./AuthForm";
 

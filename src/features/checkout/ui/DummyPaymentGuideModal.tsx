@@ -1,6 +1,6 @@
 "use client";
 
-import { BaseModal } from "@/components/modals/BaseModal";
+import { BaseModal } from "@/shared/ui/modals/BaseModal";
 
 interface IDummyPaymentGuideModalProps {
   isOpen: boolean;

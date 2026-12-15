@@ -1,10 +1,10 @@
 "use client";
 
 // components
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { InputCheckbox } from "@shared/InputCheckbox";
-import { TruckIcon } from "@icons/TruckIcon";
-import { WarningIcon } from "@icons/WarningIcon";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { InputCheckbox } from "@/shared/ui/InputCheckbox";
+import { TruckIcon } from "@/shared/ui/icons/TruckIcon";
+import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
 
 // hooks
 import { TUseSelectableReturn } from "@/shared/lib";

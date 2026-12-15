@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { AccordionVertical } from "@shared/AccordionVertical";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { InputFieldMinMax } from "@shared/InputFieldMinMax";
+import { AccordionVertical } from "@/shared/ui/AccordionVertical";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { InputFieldMinMax } from "@/shared/ui/InputFieldMinMax";
 import type { ISearchFiltersProps } from "../model/types";
 
 export const SearchFilters = ({

@@ -1,10 +1,10 @@
 "use client";
 
 import { useForm, UseFormSetError } from "react-hook-form";
-import { IcfyIcon } from "@shared/IcfyIcon";
-import { InputField } from "@shared/InputField";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { ErrorMessage } from "@shared/ErrorMessage";
+import { IcfyIcon } from "@/shared/ui/IcfyIcon";
+import { InputField } from "@/shared/ui/InputField";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 import type { ICustomerInfoFormValues } from "@/entities/order";
 
 export interface ICustomerInfoFormProps {

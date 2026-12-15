@@ -2,13 +2,13 @@
 
 import { createPortal } from "react-dom";
 import { useForm } from "react-hook-form";
-import { BaseModal } from "@/components/modals/BaseModal";
-import { ButtonBtn } from "@/components/shared/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/components/shared/buttons/ButtonBtnTrans";
-import { SelectField } from "@/components/shared/SelectField";
-import { ErrorMessage } from "@/components/shared/ErrorMessage";
-import { InputField } from "@/components/shared/InputField";
-import { useModal } from "@/hooks/useModal";
+import { BaseModal } from "@/shared/ui/modals/BaseModal";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { SelectField } from "@/shared/ui/SelectField";
+import { ErrorMessage } from "@/shared/ui/ErrorMessage";
+import { InputField } from "@/shared/ui/InputField";
+import { useModal } from "@/shared/lib/hooks/use-modal";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
 import type { ICoupon } from "@/entities/coupon";

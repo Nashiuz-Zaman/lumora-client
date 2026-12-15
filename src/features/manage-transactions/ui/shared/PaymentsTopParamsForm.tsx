@@ -1,6 +1,6 @@
 "use client";
 
-import { IParamsFilterFormProps, ParamsFilterForm } from "@shared/ParamsFilterForm";
+import { IParamsFilterFormProps, ParamsFilterForm } from "@/shared/ui/ParamsFilterForm";
 import { IPaymentQueriesParams } from "@/features/manage-transactions";
 import type { IPayment } from "@/entities/payment";
 

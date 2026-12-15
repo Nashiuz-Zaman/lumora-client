@@ -1,6 +1,6 @@
 "use client";
 
-import { IParamsFilterFormProps, ParamsFilterForm, TStatusOptions } from "@shared/ParamsFilterForm";
+import { IParamsFilterFormProps, ParamsFilterForm, TStatusOptions } from "@/shared/ui/ParamsFilterForm";
 import type { IProduct } from "@/entities/product";
 import { IProductQueriesParams } from "@/features/manage-products";
 

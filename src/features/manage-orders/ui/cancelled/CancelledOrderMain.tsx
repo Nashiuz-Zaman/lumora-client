@@ -3,13 +3,13 @@
 "use client";
 
 // Components
-import { Pagination } from "@shared/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@shared/TabularData";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { ArchiveIcon } from "@icons/ArchiveIcon";
+import { Pagination } from "@/shared/ui/Pagination";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ArchiveIcon } from "@/shared/ui/icons/ArchiveIcon";
 import { OrdersTopParamsForm } from "../shared/OrdersTopParamsForm";
 import { CancelledOrderRow } from "./CancelledOrderRow";
-import { ConfirmationModal } from "@modals/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 
 // Providers
 import { ProtectedRouteProvider } from "@/_app";
@@ -17,9 +17,9 @@ import { ProtectedRouteProvider } from "@/_app";
 // Hooks
 import { useOrderQueries } from "@/features/manage-orders";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/hooks/useRefState";
+import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
-import { useModal } from "@/hooks/useModal";
+import { useModal } from "@/shared/lib/hooks/use-modal";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRef } from "react";
 

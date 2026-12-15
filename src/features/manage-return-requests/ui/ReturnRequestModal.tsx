@@ -6,18 +6,18 @@ import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
 // Components
-import { BaseModal } from "@/components/modals/BaseModal";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { InputField } from "@shared/InputField";
-import { LoadingSpinner } from "@shared/LoadingSpinner";
-import { ErrorMessage } from "@shared/ErrorMessage";
+import { BaseModal } from "@/shared/ui/modals/BaseModal";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { InputField } from "@/shared/ui/InputField";
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
+import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 
 // Redux
 import {
   setIsRequestModalOpen,
   setRequestId,
-} from "@features/returnRequest/returnRequest";
-import { setBackdropOpen } from "@features/backdrop/backdropSlice";
+} from "@/features/manage-return-requests";
+import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
 
 // Hooks
 import {

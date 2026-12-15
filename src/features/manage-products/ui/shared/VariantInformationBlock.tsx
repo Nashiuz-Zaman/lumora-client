@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, ChangeEvent, useEffect } from "react";
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { InputField } from "@shared/InputField";
-import { PlusIcon } from "@icons/PlusIcon";
-import { TrashcanIcon } from "@icons/TrashcanIcon";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { InputField } from "@/shared/ui/InputField";
+import { PlusIcon } from "@/shared/ui/icons/PlusIcon";
+import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
 import type { IProduct } from "@/entities/product";
 import { useWatch, useFormContext } from "react-hook-form";
 import { toLabel } from "@/shared/lib/utils";

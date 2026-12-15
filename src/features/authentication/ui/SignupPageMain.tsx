@@ -2,7 +2,7 @@
 
 import { UseFormSetError } from "react-hook-form";
 import { AuthForm, TAuthForm } from "./AuthForm";
-import { CompanyLogoBtn } from "@buttons/CompanyLogoBtn";
+import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
 import { useAuthMethods } from "@/features/authentication";
 
 export const SignupPageMain = () => {

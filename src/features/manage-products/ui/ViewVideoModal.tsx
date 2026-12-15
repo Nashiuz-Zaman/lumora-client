@@ -1,5 +1,5 @@
 // ViewVideoModal.tsx
-import { BaseModal } from "@/components/modals/BaseModal";
+import { BaseModal } from "@/shared/ui/modals/BaseModal";
 import { extractVideoId } from "@/shared/lib/utils";
 
 interface IViewVideoModalProps {

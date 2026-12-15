@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { ErrorMessage } from "@shared/ErrorMessage";
-import { InputField } from "@shared/InputField";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ErrorMessage } from "@/shared/ui/ErrorMessage";
+import { InputField } from "@/shared/ui/InputField";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { useCartState } from "@/entities/cart/client";
 

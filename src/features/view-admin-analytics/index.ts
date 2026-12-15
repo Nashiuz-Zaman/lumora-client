@@ -18,3 +18,5 @@ export {
   useGetTotalProductsSoldQuery,
   useGetTotalRevenueQuery,
 } from "./api/analyticsApi";
+export { setMonth, setYear } from "./model/analyticsSlice";
+export { default as analyticsReducer } from "./model/analyticsSlice";

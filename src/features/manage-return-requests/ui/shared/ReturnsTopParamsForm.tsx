@@ -1,6 +1,6 @@
 "use client";
 
-import { IParamsFilterFormProps, ParamsFilterForm } from "@shared/ParamsFilterForm";
+import { IParamsFilterFormProps, ParamsFilterForm } from "@/shared/ui/ParamsFilterForm";
 
 import { IReturnRequestQueriesParams } from "@/features/manage-return-requests";
 import type { IReturnRequest } from "@/entities/return-request";

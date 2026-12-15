@@ -10,10 +10,10 @@ import { useSelector } from "react-redux";
 import { TRootState } from "@/_app";
 import { useMemo } from "react";
 import type { IAnalyticDateParams } from "@/entities/analytics";
-import { useRefState } from "@/hooks/useRefState";
+import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
 import { TopCategorySalesPercentageChart } from "./TopCategorySalesPercentageChart";
-import { generateChartTitle } from "@/utils/analytics/generateChartTitle";
+import { generateChartTitle } from "@/features/view-admin-analytics/lib/generate-chart-title";
 
 export const AnalyticsOverviewMain = () => {
   const { refs } = useRefState();
