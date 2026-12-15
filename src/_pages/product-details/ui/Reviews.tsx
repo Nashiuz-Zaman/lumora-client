@@ -6,10 +6,10 @@ import { AddReviewModal } from "@/features/write-product-review";
 import { ReviewItem } from "./ReviewItem";
 import { ReviewBreakdown } from "./ReviewBreakdown";
 
-import { Pagination } from "@shared/Pagination";
-import { LoadingSpinner } from "@shared/LoadingSpinner";
-import { NoData } from "@shared/NoData";
-import { ErrorMessage } from "@shared/ErrorMessage";
+import { Pagination } from "@/shared/ui/Pagination";
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
+import { NoData } from "@/shared/ui/NoData";
+import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 
 import { useGetProductReviewsAndStatsQuery } from "@/entities/review/client";
 import type { IReview, IReviewStats } from "@/entities/review";

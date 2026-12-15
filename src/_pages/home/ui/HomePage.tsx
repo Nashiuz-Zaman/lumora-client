@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { IntroBanner } from "./IntroBanner";
-import { ProductCollectionSkeleton } from "@shared/skeletons/ProductCollectionSkeleton";
+import { ProductCollectionSkeleton } from "@/shared/ui/skeletons/ProductCollectionSkeleton";
 import { ProductCategories } from "./ProductCategories";
 import { ProductsFromCollection } from "./ProductsFromCollection";
 import { homeProductCollections } from "../model/homePageConfig";

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Slider } from "@shared/Slider";
+import { Slider } from "@/shared/ui/Slider";
 import { TopBannerIntro } from "./TopBannerIntro";
 import { Suspense } from "react";
 import { heroSlides } from "../model/heroSlides";

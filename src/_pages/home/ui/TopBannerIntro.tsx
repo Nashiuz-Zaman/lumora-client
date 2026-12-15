@@ -2,8 +2,8 @@
 
 import { useRef } from "react";
 import gsap from "gsap";
-import { CartIcon } from "@icons/CartIcon";
-import { LinkBtn } from "@buttons/LinkBtn";
+import { CartIcon } from "@/shared/ui/icons/CartIcon";
+import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP);
 

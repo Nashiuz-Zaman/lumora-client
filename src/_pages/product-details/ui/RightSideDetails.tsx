@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from "react";
 
-import { AccordionVertical } from "@shared/AccordionVertical";
-import { RatingStars } from "@shared/RatingStars";
-import { PriceDisplay } from "@shared/PriceDisplay";
+import { AccordionVertical } from "@/shared/ui/AccordionVertical";
+import { RatingStars } from "@/shared/ui/RatingStars";
+import { PriceDisplay } from "@/shared/ui/PriceDisplay";
 import { AboutProduct } from "./AboutProduct";
 
 // types
 import type { IVariant } from "@/entities/product";
 import type { IProductWithFullReviewsStats } from "@/entities/review";
-import { useCartState } from "@/hooks/useCartState";
+import { useCartState } from "@/entities/cart/client";
 import { AddProductToCart } from "@/features/add-product-to-cart";
 
 interface IRightSideDetailsProps {

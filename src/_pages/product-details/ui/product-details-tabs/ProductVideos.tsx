@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { NoData } from "@shared/NoData";
-import { CustomSwiper } from "@shared/CustomSwiper";
-import ViewVideoModal from "@modals/ViewVideoModal";
-import { useModal } from "@/hooks/useModal";
+import { NoData } from "@/shared/ui/NoData";
+import { CustomSwiper } from "@/shared/ui/CustomSwiper";
+import { ViewVideoModal } from "@/features/manage-products";
+import { useModal } from "@/shared/lib/hooks/use-modal";
 import { extractVideoId } from "@/shared/lib/utils";
 import type { IVideo } from "@/entities/product";
 

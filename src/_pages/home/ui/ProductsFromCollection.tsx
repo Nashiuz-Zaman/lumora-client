@@ -1,12 +1,12 @@
-import { CenterContainer } from "@containers/CenterContainer";
-import { InnerContainer } from "@containers/InnerContainer";
-import type { TCustomSwiperProps } from "@shared/CustomSwiper";
-import { ProductSwiper } from "@shared/ProductSwiper";
+import { CenterContainer } from "@/shared/ui/containers/CenterContainer";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import type { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
+import { ProductSwiper } from "@/shared/ui/ProductSwiper";
 import { fetchCollectionProducts } from "../api/fetchCollectionProducts";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import type { TPopulatedProductInCollectionWithReviewStats } from "@/entities/product-collection";
 import { ProductsFromCollectionHeader } from "./ProductsFromCollectionHeader";
-import { fetchCategoryTree } from "@/server-functions/fetchCategoryTree";
+import { fetchCategoryTree } from "@/entities/category/index.server";
 
 interface IProductsFromCollectionProps {
   id?: string;

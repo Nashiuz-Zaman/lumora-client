@@ -1,11 +1,11 @@
 "use client";
 
-import { LoadingSpinner } from "@shared/LoadingSpinner";
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 import { CurProducts } from "./CurProducts";
 import { OrderActivity } from "./OrderActivity";
 import { OrderTrackingHeader } from "./OrderTrackingHeader";
 import { ProgressTracker } from "./ProgressTracker";
-import type { TTrackOrderData } from "@/entities/order";
+import type { TTrackOrderData } from "@/features/order-tracking";
 import { orderProgressSteps } from "../model/orderProgressSteps";
 
 interface IOrderTrackingPanelProps {

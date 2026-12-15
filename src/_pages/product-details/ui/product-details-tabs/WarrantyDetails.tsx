@@ -1,6 +1,6 @@
 "use client";
 
-import { NoData } from "@shared/NoData";
+import { NoData } from "@/shared/ui/NoData";
 import { sanitizeHtml } from "@/shared/lib/utils";
 
 export const WarrantyDetails = ({ data }: { data?: string | null }) => {

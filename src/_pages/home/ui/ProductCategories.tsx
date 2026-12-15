@@ -1,6 +1,6 @@
-import { CenterContainer } from "@containers/CenterContainer";
-import { ProductCategoryCard } from "@shared/ProductCategoryCard";
-import { fetchCategoryTree } from "@/server-functions/fetchCategoryTree";
+import { CenterContainer } from "@/shared/ui/containers/CenterContainer";
+import { ProductCategoryCard } from "@/shared/ui/ProductCategoryCard";
+import { fetchCategoryTree } from "@/entities/category/index.server";
 
 export const ProductCategories = async () => {
   const categoryResult = await fetchCategoryTree();

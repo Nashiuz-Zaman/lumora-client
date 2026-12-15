@@ -1,7 +1,7 @@
 "use client";
 
 // core
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@shared/TabularData";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
 import { TrackOrderTableProductRow } from "./TrackOrderTableProductRow";
 import type { TPopulatedCartItem } from "@/entities/cart";
 

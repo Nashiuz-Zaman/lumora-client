@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { InnerContainer } from "@containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { OrderTrackingFormAndPanel } from "./OrderTrackingFormAndPanel";
 
 export const TrackOrderPage = () => {

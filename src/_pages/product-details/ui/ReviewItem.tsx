@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ButtonBtn } from "@buttons/ButtonBtn";
-import { RatingStars } from "@shared/RatingStars";
-import { ThumbIconFilledIcon } from "@icons/ThumbIconFilledIcon";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { RatingStars } from "@/shared/ui/RatingStars";
+import { ThumbIconFilledIcon } from "@/shared/ui/icons/ThumbIconFilledIcon";
 
-import { useAuthState } from "@/hooks/useAuthState";
+import { useAuthState } from "@/features/authentication";
 import { useMarkReviewHelpfulMutation } from "@/entities/review/client";
 
 import { showToast } from "@/shared/lib/utils";

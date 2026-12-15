@@ -5,10 +5,10 @@ import {
   SearchFilters,
   useProductSearchQueries,
 } from "@/features/product-search";
-import { InnerContainer } from "@containers/InnerContainer";
-import { Pagination } from "@shared/Pagination";
-import { ProductCard } from "@shared/ProductCard";
-import { SortDropdown } from "@shared/SortDropdown";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { Pagination } from "@/shared/ui/Pagination";
+import { ProductCard } from "@/shared/ui/ProductCard";
+import { SortDropdown } from "@/shared/ui/SortDropdown";
 import { useGetCategoryTreeQuery } from "@/entities/category/client";
 import { ProductSortOptions } from "@/entities/product";
 import { useRef } from "react";

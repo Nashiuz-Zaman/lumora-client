@@ -1,4 +1,4 @@
-import { InnerContainer } from "@containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { ProductImages } from "./ProductImages";
 import { RightSideDetails } from "./RightSideDetails";
 import { ProductDetailsTabs } from "./ProductDetailsTabs";

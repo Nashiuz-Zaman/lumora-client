@@ -2,9 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { useMediaQuery, BREAKPOINTS } from "@/shared/lib";
-import { InnerContainer } from "@containers/InnerContainer";
-import { SectionHeading } from "@shared/SectionHeading";
-import { SectionTagline } from "@shared/SectionTagline";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { SectionHeading } from "@/shared/ui/SectionHeading";
+import { SectionTagline } from "@/shared/ui/SectionTagline";
 
 import { topBrandLogos } from "../model/homePageConfig";
 

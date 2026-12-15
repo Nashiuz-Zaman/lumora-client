@@ -1,8 +1,8 @@
 "use client";
 
-import { TCustomSwiperProps } from "@shared/CustomSwiper";
-import { ProductSwiper } from "@shared/ProductSwiper";
-import { InnerContainer } from "@containers/InnerContainer";
+import { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
+import { ProductSwiper } from "@/shared/ui/ProductSwiper";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import { RelatedProductsHeader } from "./RelatedProductsHeader";
 

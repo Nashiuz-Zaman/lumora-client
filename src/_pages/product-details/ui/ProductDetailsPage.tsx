@@ -1,5 +1,5 @@
-import { LinkBtn } from "@buttons/LinkBtn";
-import { InnerContainer } from "@containers/InnerContainer";
+import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
+import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { fetchProductForCustomer } from "../api/fetchProductForCustomer";
 import { fetchRelatedProductsForCustomer } from "../api/fetchRelatedProductsForCustomer";
 import { ProductDetailsPageContent } from "./ProductDetailsPageContent";

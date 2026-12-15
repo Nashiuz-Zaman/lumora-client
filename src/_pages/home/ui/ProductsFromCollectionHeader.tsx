@@ -1,15 +1,15 @@
 "use client";
 
-import { ButtonBtnTrans } from "@buttons/ButtonBtnTrans";
-import { CaretLeftIcon } from "@icons/CaretLeftIcon";
-import { CaretRightIcon } from "@icons/CaretRightIcon";
-import { SectionHeading } from "@shared/SectionHeading";
-import { SectionTagline } from "@shared/SectionTagline";
-import type { TCustomSwiperProps } from "@shared/CustomSwiper";
+import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { CaretLeftIcon } from "@/shared/ui/icons/CaretLeftIcon";
+import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
+import { SectionHeading } from "@/shared/ui/SectionHeading";
+import { SectionTagline } from "@/shared/ui/SectionTagline";
+import type { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
 import { useProductSearchParamsManagement } from "@/features/product-search";
 import type { ICategoryTreeItem } from "@/entities/category";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
-import { ButtonBtn } from "@buttons/ButtonBtn";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 
 export interface IProductsFromCollectionHeaderProps {
   title: string;
