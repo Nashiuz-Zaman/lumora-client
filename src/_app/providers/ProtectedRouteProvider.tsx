@@ -2,11 +2,11 @@
 
 import { ReactNode, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useCurrentUrlPath } from "@/hooks/useCurrentUrlPath";
+import { useCurrentUrlPath } from "@/shared/lib";
 import type { IRole } from "@/entities/user";
-import { useAuthState } from "@/hooks/useAuthState";
+import { useAuthState } from "@/features/authentication";
 import { UserRoles } from "@/entities/user";
-import { LoadingSpinner } from "@shared/LoadingSpinner";
+import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 
 interface IProtectedRouteProviderProps {
   children: ReactNode;

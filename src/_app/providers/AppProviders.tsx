@@ -1,17 +1,14 @@
 import React from "react";
 import { ToastContainer, Zoom } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
-import {
-  ReduxProvider,
-  AuthStateProvider,
-  CartStateProvider,
-  RefsProvider,
-} from "@/_app/providers";
-import { Backdrop } from "@shared/Backdrop";
-import { DemoNoticeModal } from "@modals/DemoNoticeModal";
-import { ProductQuickViewModal } from "@modals/ProductQuickViewModal";
+import { Backdrop } from "@/shared/ui/Backdrop";
+import { DemoNoticeModal } from "@/shared/ui/modals/DemoNoticeModal";
+import { ProductQuickViewModal } from "@/features/add-product-to-cart";
 import type { ICategoryTreeItem } from "@/entities/category";
+import { ReduxProvider } from "./ReduxProvider";
+import { AuthStateProvider } from "./AuthStateProvider";
+import { CartStateProvider } from "./CartStateProvider";
+import { RefsProvider } from "./RefProvider";
 
 interface AppProvidersProps {
   children: React.ReactNode;

@@ -2,7 +2,7 @@
 
 import { createContext, ReactNode } from "react";
 import { UserRoles } from "@/entities/user";
-import { useGetCurrentUserQuery } from "@apiSlices/auth.api.slice";
+import { useGetCurrentUserQuery } from "@/features/authentication";
 import type { IUserPopulated } from "@/entities/user";
 
 export interface IAuthStateContext {

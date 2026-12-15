@@ -1,19 +1,18 @@
 import { configureStore } from "@reduxjs/toolkit";
-import backdropReducer from "@/libs/redux/features/backdrop/backdropSlice";
-import productQuickViewReducer from "@/libs/redux/features/productQuickView/productQuickViewSlice";
-import { baseApiSlice } from "@/libs/redux/apiSlices/base.api.slice";
-import categoriesReducer from "@/libs/redux/features/categories/categoriesSlice";
-import type { ICategoryTreeItem } from "@/entities/category";
-import returnRequestReducer from "@/libs/redux/features/returnRequest/returnRequest";
-import customerReducer from "@/libs/redux/features/customer/customerSlice";
-import analyticsReducer from "@/libs/redux/features/analytics/analyticsSlice";
+import { baseApiSlice } from "@/shared/api/baseApi";
+import backdropReducer from "./model/backdropSlice";
+import { categoryReducer, type ICategoryTreeItem } from "@/entities/category";
+import { productQuickViewReducer } from "@/features/add-product-to-cart";
+import { returnRequestReducer } from "@/features/manage-return-requests";
+import { customerReducer } from "@/features/manage-customer-account";
+import { analyticsReducer } from "@/features/view-admin-analytics";
 
 export const makeStore = (preloadedCategories?: ICategoryTreeItem[]) =>
   configureStore({
     reducer: {
       backdrop: backdropReducer,
       productQuickView: productQuickViewReducer,
-      categories: categoriesReducer,
+      categories: categoryReducer,
       returnRequest: returnRequestReducer,
       customer: customerReducer,
       analytics: analyticsReducer,

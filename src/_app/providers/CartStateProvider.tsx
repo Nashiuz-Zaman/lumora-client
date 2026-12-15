@@ -1,12 +1,7 @@
 "use client";
 
-import { createContext, ReactNode } from "react";
+import { ReactNode } from "react";
 import {
-  IAddCouponRequest,
-  IAddItemToCartRequest,
-  IRemoveCartItemRequest,
-  IUpdateCartQtyRequest,
-  TCartResponse,
   useAddCouponToCartMutation,
   useAddItemToCartMutation,
   useClearCartMutation,
@@ -14,26 +9,21 @@ import {
   useRemoveCouponFromCartMutation,
   useRemoveItemFromCartMutation,
   useUpdateCartItemQtyMutation,
-} from "@apiSlices/cart.api.slice";
+} from "@/features/manage-cart";
 import { emptyCart } from "@/entities/cart";
-import type { TPopulatedCart } from "@/entities/cart";
-import { catchAsyncGeneral } from "@/utils/common/error/catchAsyncGeneral";
-import { showToast } from "@/utils/common/ui/showToast";
-
-export interface ICartStateContext {
-  cart: TPopulatedCart;
-  isCartBusy: boolean;
-  addProductToCart: (args: any) => Promise<any>;
-  updateCartItemQuantity: (args: any) => Promise<any>;
-  removeCartItem: (args: any) => Promise<any>;
-  clearCartItems: (args: any) => Promise<any>;
-  applyCoupon: (args: any) => Promise<any>;
-  removeCoupon: () => Promise<any>;
-}
-
-export const CartStateContext = createContext<ICartStateContext | undefined>(
-  undefined,
-);
+import type {
+  TCartResponse,
+} from "@/entities/cart";
+import type { IAddItemToCartRequest } from "@/features/add-product-to-cart";
+import type { IAddCouponRequest } from "@/features/apply-coupon-to-cart";
+import type {
+  IRemoveCartItemRequest,
+  IUpdateCartQtyRequest,
+} from "@/features/manage-cart";
+import { CartStateContext } from "@/entities/cart/client";
+import type { ICartStateContext } from "@/entities/cart/client";
+import { catchAsyncGeneral } from "@/shared/lib/utils";
+import { showToast } from "@/shared/lib/utils";
 
 export interface ICartStateProviderProps {
   children: ReactNode;
