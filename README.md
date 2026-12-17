@@ -109,3 +109,7 @@ npm start         # Start the production build
 ## Author
 
 Developed by **Nashiuz Zaman**
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
