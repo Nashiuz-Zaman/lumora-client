@@ -16,11 +16,10 @@ import { useSelector, useDispatch } from "react-redux";
 import {
   setIsModalOpen,
   setQuickViewModalData,
-} from "@/features/add-product-to-cart";
+} from "../model/productQuickViewSlice";
 import { TRootState } from "@/_app";
 import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
 import { useEffect, useRef, useState } from "react";
-
 import { IVariant } from "@/entities/product/lib/product-variant-utils";
 import type { IAddItemToCartRequest } from "@/features/add-product-to-cart";
 import { useCartState } from "@/entities/cart/client";
@@ -31,6 +30,7 @@ export const ProductQuickViewModal = () => {
   const { quickViewModalData, isModalOpen } = useSelector(
     (state: TRootState) => state.productQuickView,
   );
+
   const slugRef = useRef<string>("");
   const [fetchProduct, { data, isFetching, isError }] =
     useLazyGetProductForCustomerQuery();
@@ -183,7 +183,7 @@ export const ProductQuickViewModal = () => {
                   onIncrease={handleIncrease}
                   onDecrease={handleDecrease}
                 />
-                
+
                 <ButtonBtn
                   onClick={handleAddToCart}
                   isLoading={isCartBusy}
