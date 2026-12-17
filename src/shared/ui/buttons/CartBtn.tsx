@@ -30,7 +30,7 @@ export const CartBtn = ({
       <Link
         href={href}
         aria-label="Go to cart"
-        className="text-inherit aspect-square inline-flex items-center justify-center [font-size:inherit]"
+        className="text-inherit [font-size:inherit]"
         {...props}
       >
         <CartIcon className="[font-size:inherit]" />
