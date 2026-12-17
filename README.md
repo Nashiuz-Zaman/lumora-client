@@ -8,8 +8,6 @@ a separate repository.
 
 ## Tech Stack
 
-### Frontend
-
 - Next.js 15 App Router
 - React 19
 - TypeScript
@@ -23,16 +21,6 @@ a separate repository.
 - Swiper
 - ApexCharts
 - DND Kit
-
-### Backend
-
-- Express
-- TypeScript
-- MongoDB and Mongoose
-- JWT Authentication
-- Cloudinary
-- Nodemailer
-- SSLCommerz
 
 ## Features
 
@@ -117,6 +105,7 @@ npm run typecheck # Run TypeScript type checking
 npm run build     # Create a production build
 npm start         # Start the production build
 ```
+
 ## Author
 
 Developed by **Nashiuz Zaman**
