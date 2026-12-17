@@ -97,7 +97,7 @@ export const HeaderSearchAvatarAuthOptions = () => {
 
           {/* Auth / User menu */}
           {!isAuthenticated ? (
-            <div className="flex gap-5 font-medium">
+            <div className="flex items-center gap-5 font-medium">
               <Link className="hover:underline" href="/auth/login">
                 Login
               </Link>
