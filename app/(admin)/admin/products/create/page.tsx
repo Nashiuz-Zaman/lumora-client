@@ -1,7 +1,3 @@
-// THIS IS A PAGE
-
-
-
 import { AdminProductCreatePage } from "@/_pages/admin-product-create";
 import type { Metadata } from "next";
 
