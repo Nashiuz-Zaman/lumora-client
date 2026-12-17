@@ -1,10 +1,10 @@
-import { CancelledOrdersMain } from "@/features/manage-orders";
+import { CancelledOrdersPage } from "@/_pages/admin-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Orders | Admin Panel",
 };
 
-const CancelledOrdersPage = () => <CancelledOrdersMain />;
+const CancelledOrdersRoute = () => <CancelledOrdersPage />;
 
-export default CancelledOrdersPage;
+export default CancelledOrdersRoute;

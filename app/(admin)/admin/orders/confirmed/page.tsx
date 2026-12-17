@@ -1,10 +1,10 @@
-import { ConfirmedOrdersMain } from "@/features/manage-orders";
+import { ConfirmedOrdersPage } from "@/_pages/admin-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Confirmed Orders | Admin Panel",
 };
 
-const ConfirmedOrdersPage = () => <ConfirmedOrdersMain />;
+const ConfirmedOrdersRoute = () => <ConfirmedOrdersPage />;
 
-export default ConfirmedOrdersPage;
+export default ConfirmedOrdersRoute;

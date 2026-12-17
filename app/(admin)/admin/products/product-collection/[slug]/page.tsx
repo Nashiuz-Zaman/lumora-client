@@ -1,4 +1,4 @@
-import { ProductCollectionMain } from "@/features/manage-products";
+import { AdminProductCollectionPage as AdminProductCollectionPageView } from "@/_pages/admin-product-collection";
 import { Metadata } from "next";
 import startCase from "lodash/startCase";
 
@@ -14,19 +14,12 @@ export async function generateMetadata(props: {
   };
 }
 
-const AdminProductCollectionPage = async (props: { params: TParams }) => {
+const AdminProductCollectionRoute = async (props: { params: TParams }) => {
   const { slug } = await props.params;
-  const pageTitle = startCase(slug);
 
   return (
-    <div className="grow flex flex-col">
-      <h2 className="font-medium xl:text-xl border-b border-zinc-200 px-5 py-3 bg-white text-xl text-center sm:text-left">
-        {`${pageTitle} Collection`}
-      </h2>
-
-      <ProductCollectionMain productCollectionSlug={slug} />
-    </div>
+    <AdminProductCollectionPageView productCollectionSlug={slug} />
   );
 };
 
-export default AdminProductCollectionPage;
+export default AdminProductCollectionRoute;

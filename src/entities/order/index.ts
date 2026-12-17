@@ -18,3 +18,4 @@ export type {
   TStatusValue,
 } from "./api/get-orders-query-params";
 export type { IMarkOrderShippedArgs } from "./api/mark-order-shipped-request";
+export { getOrderStatusLabel, getOrderStatusTextColor } from "./lib/status-utils";

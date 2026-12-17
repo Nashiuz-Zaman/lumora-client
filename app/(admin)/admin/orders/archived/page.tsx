@@ -1,10 +1,10 @@
-import { ArchivedOrdersMain } from "@/features/manage-orders";
+import { ArchivedOrdersPage } from "@/_pages/admin-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Archived Orders | Admin Panel",
 };
 
-const ArchivedOrdersPage = () => <ArchivedOrdersMain />;
+const ArchivedOrdersRoute = () => <ArchivedOrdersPage />;
 
-export default ArchivedOrdersPage;
+export default ArchivedOrdersRoute;

@@ -1,10 +1,10 @@
-import { AnalyticsOverviewMain } from "@/features/view-admin-analytics";
+import { AdminAnalyticsPage } from "@/_pages/admin-analytics";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Overview | Admin Panel",
 };
 
-const AdminAnalyticsPage = () => <AnalyticsOverviewMain />;
+const AdminAnalyticsRoute = () => <AdminAnalyticsPage />;
 
-export default AdminAnalyticsPage;
+export default AdminAnalyticsRoute;

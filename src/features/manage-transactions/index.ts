@@ -1,5 +1,3 @@
-export { PaymentsMain } from "./ui/payments/PaymentsMain";
-export { RefundsMain } from "./ui/refunds/RefundsMain";
 export { RefundModal } from "./ui/RefundModal";
 export {
   useGetPaymentsQuery,

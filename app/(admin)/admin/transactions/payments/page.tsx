@@ -1,10 +1,10 @@
-import { PaymentsMain } from "@/features/manage-transactions";
+import { PaymentsPage } from "@/_pages/admin-transactions";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Payments | Admin Panel",
 };
 
-const PaidPaymentsPage = () => <PaymentsMain />;
+const PaidPaymentsRoute = () => <PaymentsPage />;
 
-export default PaidPaymentsPage;
+export default PaidPaymentsRoute;

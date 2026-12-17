@@ -1,10 +1,10 @@
-import { ActiveCouponsMain } from "@/features/manage-coupons";
+import { ActiveCouponsPage } from "@/_pages/admin-coupons";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Active Coupons | Admin Panel",
 };
 
-const ActiveCouponsPage = () => <ActiveCouponsMain />;
+const ActiveCouponsRoute = () => <ActiveCouponsPage />;
 
-export default ActiveCouponsPage;
+export default ActiveCouponsRoute;

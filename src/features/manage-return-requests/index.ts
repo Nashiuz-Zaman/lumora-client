@@ -1,6 +1,5 @@
-export { ApprovedRequestsMain } from "./ui/approved/ApprovedRequestsMain";
-export { PendingRequestsMain } from "./ui/pending/PendingRequestsMain";
-export { RejectedRequestsMain } from "./ui/rejected/RejectedRequestsMain";
+export { ProcessedRequestRow } from "./ui/shared/ProcessedRequestRow";
+export { DeleteSelectedReturnRequestsAction } from "./ui/DeleteSelectedReturnRequestsAction";
 export { ReturnRequestModal } from "./ui/ReturnRequestModal";
 export {
   useApproveReturnRequestMutation,
