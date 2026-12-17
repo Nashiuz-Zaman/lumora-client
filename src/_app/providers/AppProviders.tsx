@@ -3,7 +3,7 @@ import { ToastContainer, Zoom } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Backdrop } from "@/shared/ui/Backdrop";
 import { DemoNoticeModal } from "@/shared/ui/modals/DemoNoticeModal";
-import { ProductQuickViewModal } from "@/features/add-product-to-cart";
+import { ProductQuickViewModal } from "@/features/product-quick-view";
 import type { ICategoryTreeItem } from "@/entities/category";
 import { ReduxProvider } from "./ReduxProvider";
 import { AuthStateProvider } from "./AuthStateProvider";

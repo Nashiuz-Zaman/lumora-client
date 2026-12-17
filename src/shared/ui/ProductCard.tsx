@@ -11,7 +11,7 @@ import { useDispatch } from "react-redux";
 import {
   setIsModalOpen,
   setQuickViewModalData,
-} from "@/features/add-product-to-cart";
+} from "@/features/product-quick-view";
 import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
 
 type TProductCardData = TProductWithMinimalReviewStats;
