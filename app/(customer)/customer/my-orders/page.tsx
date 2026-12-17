@@ -1,10 +1,10 @@
-import { CustomerOrdersMain } from "@/features/manage-customer-orders";
+import { CustomerOrdersPage } from "@/_pages/customer-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "My Orders | Customer Panel",
 };
 
-const CustomerOrdersPage = () => <CustomerOrdersMain />;
+const CustomerOrdersRoute = () => <CustomerOrdersPage />;
 
-export default CustomerOrdersPage;
+export default CustomerOrdersRoute;

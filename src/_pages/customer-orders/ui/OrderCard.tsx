@@ -3,21 +3,20 @@ import { formatDateTime } from "@/shared/lib/utils";
 import { formatPrice } from "@/shared/lib/utils";
 import { getOrderStatusLabel, getOrderStatusTextColor } from "@/entities/order/lib/status-utils";
 
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { GoToIcon } from "@/shared/ui/icons/GoToIcon";
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { LinkBtnTrans } from "@/shared/ui/buttons/LinkBtnTrans";
 import { LocationIcon } from "@/shared/ui/icons/LocationIcon";
-import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
 import { OrderStatus } from "@/entities/order";
 import { OrderItemCard } from "./OrderItemCard";
+import { CancelCustomerOrderButton } from "@/features/manage-orders";
 
 interface IOrderCardProps {
   order: IOrder;
-  onClick: (_id: string) => void;
+  onCancelled: () => void;
 }
 
-export const OrderCard = ({ order, onClick }: IOrderCardProps) => {
+export const OrderCard = ({ order, onCancelled }: IOrderCardProps) => {
   return (
     <div className="bg-white border border-zinc-100 rounded-lg shadow-md p-6">
       {/* Header */}
@@ -119,13 +118,11 @@ export const OrderCard = ({ order, onClick }: IOrderCardProps) => {
             Track Order
           </LinkBtn>
 
-          {order?.status < OrderStatus.Shipped && (
-            <ButtonBtn
-              onClick={() => onClick(order._id as string)}
-              className="danger-classes rounded-full! px-4! py-2!"
-            >
-              <WarningIcon /> Cancel
-            </ButtonBtn>
+          {order.status < OrderStatus.Shipped && order._id && (
+            <CancelCustomerOrderButton
+              orderId={order._id}
+              onCancelled={onCancelled}
+            />
           )}
         </div>
       </div>

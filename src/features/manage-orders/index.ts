@@ -5,6 +5,7 @@ export { ReturnedOrdersMain } from "./ui/returned/ReturnedOrdersMain";
 export { ShippedOrdersMain } from "./ui/shipped/ShippedOrderMain";
 export { ArchivedOrdersMain } from "./ui/archived/ArchivedOrdersMain";
 export { CancelOrderModalAdmin } from "./ui/CancelOrderModalAdmin";
+export { CancelCustomerOrderButton } from "./ui/CancelCustomerOrderButton";
 export { ShippingModal } from "./ui/ShippingModal";
 export type { IShippingFormValues } from "./ui/ShippingModal";
 export {

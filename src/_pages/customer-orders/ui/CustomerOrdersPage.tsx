@@ -6,19 +6,12 @@ import { NoData } from "@/shared/ui/NoData";
 import { Pagination } from "@/shared/ui/Pagination";
 import { OrderCard } from "./OrderCard";
 import { PageSection } from "./PageSection";
-
 import { useOrderQueries } from "@/features/manage-orders";
 import type { IOrderQueriesParams, TStatusValue } from "@/entities/order";
-import { useModal } from "@/shared/lib/hooks/use-modal";
-import { useSelectable } from "@/shared/lib";
 import { CustomerDashboardFilterForm } from "./CustomerDashboardFilterForm";
-import type { ICancelOrdersCustomerArgs, IOrder } from "@/entities/order";
+import type { IOrder } from "@/entities/order";
 import type { TSortOptions } from "@/shared";
 import { OrderStatus } from "@/entities/order";
-import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
-import { useCancelOrdersCustomerMutation } from "@/features/manage-orders";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
 
 const STATUSES = [
   { label: "All", value: "all" },
@@ -36,9 +29,7 @@ const SORT_OPTIONS = Object.freeze([
   { label: "Order Total", value: "total" },
 ] as const satisfies TSortOptions<IOrder>);
 
-export const CustomerOrdersMain = () => {
-  // Confirmation modal
-  const { isModalOpen, openModal, closeModal } = useModal();
+export const CustomerOrdersPage = () => {
   const {
     orders,
     queryMeta,
@@ -51,26 +42,6 @@ export const CustomerOrdersMain = () => {
   } = useOrderQueries({
     isPrivate: false,
     limit: 5,
-  });
-
-  const [cancelOrders, { isLoading: isCancelling }] =
-    useCancelOrdersCustomerMutation();
-
-  const { removeSingle, setSingle, single } = useSelectable(orders, "_id");
-
-  const handleCustomerCancel = catchAsyncGeneral(async () => {
-    const data: ICancelOrdersCustomerArgs = {
-      _ids: [single as string],
-    };
-
-    const res = await cancelOrders(data).unwrap();
-
-    if (res?.success) {
-      showToast({ message: res.message });
-      if (single) removeSingle();
-      closeModal();
-      refetch();
-    }
   });
 
   return (
@@ -98,7 +69,6 @@ export const CustomerOrdersMain = () => {
           roleLabel="Order"
         />
 
-        {/* Orders List */}
         <PageSection title="Your Orders" className="relative grow">
           {isFetching ? (
             <LoadingSpinner centered={true} />
@@ -109,11 +79,8 @@ export const CustomerOrdersMain = () => {
               ) : (
                 orders?.map((order, idx) => (
                   <OrderCard
-                    onClick={(_id) => {
-                      setSingle(_id);
-                      openModal();
-                    }}
-                    key={idx}
+                    onCancelled={refetch}
+                    key={order._id ?? idx}
                     order={order}
                   />
                 ))
@@ -125,22 +92,12 @@ export const CustomerOrdersMain = () => {
         {queryMeta?.totalPages > 1 && (
           <div className="mt-8">
             <Pagination
-              totalPages={queryMeta?.totalPages}
-              currentPage={queryMeta?.page}
+              totalPages={queryMeta.totalPages}
+              currentPage={queryMeta.page}
               setCurrentPage={changePage}
             />
           </div>
         )}
-
-        {/* Confirmation Modal */}
-        <ConfirmationModal
-          isLoading={isCancelling}
-          show={isModalOpen}
-          message={"Do you want to cancel this order?"}
-          onConfirm={handleCustomerCancel}
-          onCancel={closeModal}
-          isAnimated
-        />
       </div>
     </InnerContainer>
   );
