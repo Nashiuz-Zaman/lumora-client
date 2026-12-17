@@ -1,10 +1,10 @@
-import { AllProductsMain } from "@/features/manage-products";
+import { AdminAllProductsPage } from "@/_pages/admin-all-products";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "All Products | Admin Panel",
 };
 
-const AdminDatabaseAllProductsPage = () => <AllProductsMain />;
+const AdminDatabaseAllProductsPage = () => <AdminAllProductsPage />;
 
 export default AdminDatabaseAllProductsPage;

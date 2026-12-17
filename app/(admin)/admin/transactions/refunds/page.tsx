@@ -1,10 +1,10 @@
-import { RefundsMain } from "@/features/manage-transactions";
+import { RefundsPage } from "@/_pages/admin-transactions";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Refunds | Admin Panel",
 };
 
-const RefundedPaymentsPage = () => <RefundsMain />;
+const RefundedPaymentsRoute = () => <RefundsPage />;
 
-export default RefundedPaymentsPage;
+export default RefundedPaymentsRoute;

@@ -1,10 +1,10 @@
-import { ExpiredCouponsMain } from "@/features/manage-coupons";
+import { ExpiredCouponsPage } from "@/_pages/admin-coupons";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Expired Coupons | Admin Panel",
 };
 
-const ExpiredCouponsPage = () => <ExpiredCouponsMain />;
+const ExpiredCouponsRoute = () => <ExpiredCouponsPage />;
 
-export default ExpiredCouponsPage;
+export default ExpiredCouponsRoute;

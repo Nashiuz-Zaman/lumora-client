@@ -1,10 +1,10 @@
-import { DeliveredOrdersMain } from "@/features/manage-orders";
+import { DeliveredOrdersPage } from "@/_pages/admin-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Delivered Orders | Admin Panel",
 };
 
-const DeliveredOrdersPage = () => <DeliveredOrdersMain />;
+const DeliveredOrdersRoute = () => <DeliveredOrdersPage />;
 
-export default DeliveredOrdersPage;
+export default DeliveredOrdersRoute;

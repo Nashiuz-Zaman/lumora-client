@@ -1,10 +1,18 @@
-import { ActiveCustomersMain } from "@/features/manage-customers";
+import { ActiveCustomersPage } from "@/_pages/admin-customers";
+import { ProtectedRouteProvider } from "@/_app";
+import { UserRoles } from "@/entities/user";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Active Customers | Admin Panel",
 };
 
-const ActiveCustomersPage = () => <ActiveCustomersMain />;
+const ActiveCustomersRoute = () => (
+  <ProtectedRouteProvider
+    allowedRoles={[UserRoles.admin, UserRoles.superAdmin]}
+  >
+    <ActiveCustomersPage />
+  </ProtectedRouteProvider>
+);
 
-export default ActiveCustomersPage;
+export default ActiveCustomersRoute;

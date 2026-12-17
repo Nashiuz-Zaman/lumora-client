@@ -1,4 +1,5 @@
 export { AddToProductCollectionModal } from "./ui/AddToProductCollectionModal";
+export { RemoveSelectedProductsButton } from "./ui/RemoveSelectedProductsButton";
 export {
   useAddProductsToProductCollectionMutation,
   useRemoveProductsFromProductCollectionMutation,

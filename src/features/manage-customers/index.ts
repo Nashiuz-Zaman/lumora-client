@@ -1,5 +1,6 @@
-export { ActiveCustomersMain } from "./ui/customers/active/ActiveCustomersMain";
-export { BlockedCustomersMain } from "./ui/customers/blocked/BlockedCustomersMain";
+export { ActiveCustomerRow } from "./ui/customers/active/ActiveCustomerRow";
+export { BlockedCustomerRow } from "./ui/customers/blocked/BlockedCustomerRow";
+export { CustomerSelectionAction } from "./ui/CustomerSelectionAction";
 export {
   useBlockCustomersMutation,
   useUnblockCustomersMutation,

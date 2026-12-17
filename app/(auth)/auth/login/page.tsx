@@ -1,14 +1,10 @@
 import { Metadata } from "next";
-import { LoginPageMain } from "@/features/authentication";
+import { LoginPage as LoginPageView } from "@/_pages/login";
 
 export const metadata: Metadata = {
   title: "Login | Lumora",
 };
 
 export default function LoginPage() {
-  return (
-    <div className="flex items-center justify-center p-8">
-      <LoginPageMain />
-    </div>
-  );
+  return <LoginPageView />;
 }

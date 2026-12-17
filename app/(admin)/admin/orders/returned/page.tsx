@@ -1,10 +1,10 @@
-import { ReturnedOrdersMain } from "@/features/manage-orders";
+import { ReturnedOrdersPage } from "@/_pages/admin-orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Returned Orders | Admin Panel",
 };
 
-const ReturnedOrdersPage = () => <ReturnedOrdersMain />;
+const ReturnedOrdersRoute = () => <ReturnedOrdersPage />;
 
-export default ReturnedOrdersPage;
+export default ReturnedOrdersRoute;
