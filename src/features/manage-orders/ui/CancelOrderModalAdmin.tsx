@@ -2,7 +2,6 @@
 
 import { BaseModal } from "@/shared/ui/modals/BaseModal";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { TextArea } from "@/shared/ui/TextArea";
 
 interface ICancelOrderModalAdminProps {
@@ -46,7 +45,7 @@ export const CancelOrderModalAdmin = ({
         />
 
         <div className="flex justify-end gap-4 pt-2 items-center">
-          <ButtonBtnTrans onClick={onClose}>Cancel</ButtonBtnTrans>
+          <ButtonBtn noPadding={true} onClick={onClose}>Cancel</ButtonBtn>
           <ButtonBtn
             type="submit"
             className="primary-classes!"

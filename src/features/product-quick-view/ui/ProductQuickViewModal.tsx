@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { BaseModal } from "@/shared/ui/modals/BaseModal";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { CartIcon } from "@/shared/ui/icons/CartIcon";
 import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
@@ -167,12 +166,12 @@ export const ProductQuickViewModal = () => {
             )}
 
             <div className="mt-auto pt-2 md:pt-4">
-              <ButtonBtnTrans
+              <ButtonBtn noPadding={true}
                 onClick={handleViewDetails}
                 className="block! text-sm sm:text-base w-max underline mr-auto! mb-3"
               >
                 View Details
-              </ButtonBtnTrans>
+              </ButtonBtn>
 
               {/* CTA Section */}
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

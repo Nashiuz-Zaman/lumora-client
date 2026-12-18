@@ -4,7 +4,6 @@ import { createPortal } from "react-dom";
 import { useForm } from "react-hook-form";
 import { BaseModal } from "@/shared/ui/modals/BaseModal";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { SelectField } from "@/shared/ui/SelectField";
 import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 import { InputField } from "@/shared/ui/InputField";
@@ -172,9 +171,9 @@ export const CreateCouponModal = ({ target }: ICreateCouponModalProps) => {
 
           {/* Action buttons */}
           <div className="flex justify-end gap-4 pt-6  items-center">
-            <ButtonBtnTrans type="button" onClick={closeModal}>
+            <ButtonBtn noPadding={true} type="button" onClick={closeModal}>
               Cancel
-            </ButtonBtnTrans>
+            </ButtonBtn>
             <ButtonBtn
               type="submit"
               isLoading={isLoading}

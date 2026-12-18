@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { CloseIcon } from "./icons/CloseIcon";
 import { SearchIcon } from "./icons/SearchIcon";
 import { HeaderProductsSearchbar } from "./HeaderProductsSearchbar";
@@ -84,7 +84,7 @@ export const ExpandableSearchPortal = <T,>({
   return (
     <>
       {/* Toggle Button */}
-      <ButtonBtnTrans
+      <ButtonBtn noPadding={true}
         onClick={showVertical ? handleClose : handleOpen}
         className={`text-primary ${buttonClasses}`}
         aria-label="Toggle Search"
@@ -95,7 +95,7 @@ export const ExpandableSearchPortal = <T,>({
         ) : (
           <SearchIcon className="[font-size:inherit]" />
         )}
-      </ButtonBtnTrans>
+      </ButtonBtn>
 
       {/* Searchbar through portal */}
       {portalContainer &&

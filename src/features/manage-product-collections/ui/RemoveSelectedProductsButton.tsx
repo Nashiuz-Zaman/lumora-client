@@ -2,7 +2,7 @@
 
 import { useModal } from "@/shared/lib/hooks/use-modal";
 import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
 import { useRemoveProductsFromProductCollectionMutation } from "../api/productCollectionApi";
@@ -39,14 +39,14 @@ export const RemoveSelectedProductsButton = ({
 
   return (
     <>
-      <ButtonBtnTrans
+      <ButtonBtn noPadding={true}
         onClick={openModal}
         className="text-red-600 font-inherit text-lg gap-1!"
         disabled={productIds.length === 0}
       >
         <TrashcanIcon className="mr-1" />
         Remove Selected
-      </ButtonBtnTrans>
+      </ButtonBtn>
       <ConfirmationModal
         isLoading={isLoading}
         show={isModalOpen}

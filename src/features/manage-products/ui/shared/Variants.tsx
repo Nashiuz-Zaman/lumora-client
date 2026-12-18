@@ -5,7 +5,6 @@ import type { IProduct, IVariant } from "@/entities/product";
 import { useState } from "react";
 import { VariantInformationBlock } from "./VariantInformationBlock";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { PlusIcon } from "@/shared/ui/icons/PlusIcon";
 import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
 
@@ -109,31 +108,31 @@ export const Variants = ({
 
             {/* Show Remove Variant button for all except the first variant */}
             {index > 0 && index < fieldsArr.length - 1 && (
-              <ButtonBtnTrans
+              <ButtonBtn noPadding={true}
                 type="button"
                 onClick={() => handleRemoveVariant(index)}
                 className="text-red-600 px-4! py-1! mt-4"
               >
                 <TrashcanIcon className="text-sm" />
                 Remove Variant
-              </ButtonBtnTrans>
+              </ButtonBtn>
             )}
 
             {index > 0 && index === fieldsArr.length - 1 && (
               <div className="flex items-center gap-3 mt-4">
-                <ButtonBtnTrans
+                <ButtonBtn noPadding={true}
                   type="button"
                   onClick={() => handleRemoveVariant(index)}
                   className="text-red-600"
                 >
                   <TrashcanIcon className="text-sm" />
                   Remove Variant
-                </ButtonBtnTrans>
+                </ButtonBtn>
 
-                <ButtonBtnTrans onClick={handleAddVariant} type="button">
+                <ButtonBtn noPadding={true} onClick={handleAddVariant} type="button">
                   <PlusIcon className="text-lg" />
                   New Variant
-                </ButtonBtnTrans>
+                </ButtonBtn>
               </div>
             )}
           </div>

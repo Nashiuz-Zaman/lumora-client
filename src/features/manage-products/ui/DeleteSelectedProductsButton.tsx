@@ -2,7 +2,7 @@
 
 import { useModal } from "@/shared/lib/hooks/use-modal";
 import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
 import { useBulkDeleteProductsMutation } from "../api/productApi";
@@ -31,14 +31,14 @@ export const DeleteSelectedProductsButton = ({
 
   return (
     <>
-      <ButtonBtnTrans
+      <ButtonBtn noPadding={true}
         onClick={openModal}
         className="text-red-600 font-inherit ml-auto px-4 !h-[50px] shrink-0"
         disabled={productIds.length === 0}
       >
         <TrashcanIcon />
         Delete Selected
-      </ButtonBtnTrans>
+      </ButtonBtn>
       <ConfirmationModal
         isLoading={isLoading}
         show={isModalOpen}

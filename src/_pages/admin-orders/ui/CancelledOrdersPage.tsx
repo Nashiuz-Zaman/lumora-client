@@ -5,7 +5,7 @@
 // Components
 import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ArchiveIcon } from "@/shared/ui/icons/ArchiveIcon";
 import { OrdersTopParamsForm } from "@/features/manage-orders";
 import { CancelledOrderRow } from "./CancelledOrderRow";
@@ -123,7 +123,7 @@ export const CancelledOrdersPage = () => {
           className="!border-b-0"
         />
 
-        <ButtonBtnTrans
+        <ButtonBtn noPadding={true}
           ref={tableActionsBlockRef}
           onClick={openModal}
           isLoading={isArchiving}
@@ -132,7 +132,7 @@ export const CancelledOrdersPage = () => {
         >
           <ArchiveIcon className="text-2xl" />
           Archive Selected
-        </ButtonBtnTrans>
+        </ButtonBtn>
 
         <TabularData<IOrder>
           style={{ height: `${height}px` }}

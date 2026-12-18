@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { InputField } from "@/shared/ui/InputField";
 import { NoData } from "@/shared/ui/NoData";
 import { PlusIcon } from "@/shared/ui/icons/PlusIcon";
@@ -41,13 +41,13 @@ const ProductVideosInput = ({
       <div className="flex items-center justify-between mb-2">
         <HeadingTag className="font-semibold text-xl">{heading}</HeadingTag>
         {fields.length < videoSetsAllowed && (
-          <ButtonBtnTrans
+          <ButtonBtn noPadding={true}
             className="!text-primary"
             type="button"
             onClick={() => append({ url: "" })}
           >
             <PlusIcon /> Add a video
-          </ButtonBtnTrans>
+          </ButtonBtn>
         )}
       </div>
 

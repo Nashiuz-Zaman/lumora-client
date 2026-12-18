@@ -3,7 +3,6 @@
 import { BaseModal } from "@/shared/ui/modals/BaseModal";
 import { InputField } from "@/shared/ui/InputField";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { useForm, SubmitHandler, UseFormReset } from "react-hook-form";
 
 export interface IShippingFormValues {
@@ -75,7 +74,7 @@ export const ShippingModal = ({
         />
 
         <div className="flex justify-end items-center gap-5 pt-4">
-          <ButtonBtnTrans
+          <ButtonBtn noPadding={true}
             type="button"
             onClick={() => {
               onClose();
@@ -83,7 +82,7 @@ export const ShippingModal = ({
             }}
           >
             Cancel
-          </ButtonBtnTrans>
+          </ButtonBtn>
 
           <ButtonBtn
             type="submit"

@@ -3,7 +3,7 @@
 import type { Ref } from "react";
 import { useModal } from "@/shared/lib/hooks/use-modal";
 import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 import { SuccessIcon } from "@/shared/ui/icons/SuccessIcon";
 import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
@@ -47,7 +47,7 @@ export const CustomerSelectionAction = ({
 
   return (
     <>
-      <ButtonBtnTrans
+      <ButtonBtn noPadding={true}
         ref={actionRef}
         onClick={openModal}
         className={`${
@@ -57,7 +57,7 @@ export const CustomerSelectionAction = ({
       >
         {isActive ? <WarningIcon /> : <SuccessIcon />}
         {isActive ? "Block Selected" : "Unblock Selected"}
-      </ButtonBtnTrans>
+      </ButtonBtn>
 
       <ConfirmationModal
         show={isModalOpen}

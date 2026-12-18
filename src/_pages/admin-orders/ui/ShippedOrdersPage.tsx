@@ -2,7 +2,7 @@
 
 import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { DeliverIcon } from "@/shared/ui/icons/DeliverIcon";
 import { OrdersTopParamsForm } from "@/features/manage-orders";
 import { ProtectedRouteProvider } from "@/_app";
@@ -110,7 +110,7 @@ export const ShippedOrdersPage = () => {
           className="!border-b-0"
         />
 
-        <ButtonBtnTrans
+        <ButtonBtn noPadding={true}
           ref={tableActionsBlockRef}
           onClick={openModal}
           isLoading={isMarking}
@@ -119,7 +119,7 @@ export const ShippedOrdersPage = () => {
         >
           <DeliverIcon className="text-2xl" />
           Mark as delivered
-        </ButtonBtnTrans>
+        </ButtonBtn>
 
         <TabularData<IOrder>
           style={{ height: `${height}px` }}

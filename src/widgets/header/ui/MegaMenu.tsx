@@ -2,7 +2,6 @@
 
 // Components - Shared
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { GridCard } from "@/shared/ui/GridCard";
 
@@ -47,7 +46,7 @@ export const MegaMenu = ({ categories }: IMegaMenuProps) => {
                             className="w-full!"
                           />
 
-                          <ButtonBtnTrans
+                          <ButtonBtn noPadding={true}
                             onClick={() => {
                               handleCategoryClick({
                                 type: "top",
@@ -58,7 +57,7 @@ export const MegaMenu = ({ categories }: IMegaMenuProps) => {
                             className="font-medium underline mt-4 block text-center"
                           >
                             View all {topCategory.title}
-                          </ButtonBtnTrans>
+                          </ButtonBtn>
                         </div>
                       </div>
 
@@ -69,7 +68,7 @@ export const MegaMenu = ({ categories }: IMegaMenuProps) => {
                         </h4>
 
                         {subCategories.map((sub) => (
-                          <ButtonBtnTrans
+                          <ButtonBtn noPadding={true}
                             key={sub._id}
                             onClick={() => {
                               handleCategoryClick({
@@ -80,7 +79,7 @@ export const MegaMenu = ({ categories }: IMegaMenuProps) => {
                             className="text-left text-zinc-500 hover:text-primary hover:font-medium transition-all transform hover:translate-x-2"
                           >
                             {sub.title}
-                          </ButtonBtnTrans>
+                          </ButtonBtn>
                         ))}
                       </div>
 

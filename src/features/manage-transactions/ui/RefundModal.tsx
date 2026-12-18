@@ -3,7 +3,6 @@
 import { BaseModal } from "@/shared/ui/modals/BaseModal";
 import { InputField } from "@/shared/ui/InputField";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { useForm, SubmitHandler, UseFormReset } from "react-hook-form";
 
 export interface IRefundFormValues {
@@ -72,7 +71,7 @@ export const RefundModal = ({
         />
 
         <div className="flex justify-end gap-4 pt-2 items-center">
-          <ButtonBtnTrans
+          <ButtonBtn noPadding={true}
             type="button"
             onClick={() => {
               reset();
@@ -80,7 +79,7 @@ export const RefundModal = ({
             }}
           >
             Cancel
-          </ButtonBtnTrans>
+          </ButtonBtn>
 
           <ButtonBtn
             type="submit"

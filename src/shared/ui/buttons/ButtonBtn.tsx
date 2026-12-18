@@ -3,12 +3,12 @@
 import { ReactNode, MouseEvent } from "react";
 import { LoadingIcon } from "../icons/LoadingIcon";
 
-interface IButtonBtnProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface IButtonBtnProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   isLoading?: boolean;
   ref?: React.Ref<HTMLButtonElement>;
   iconClassName?: string;
+  noPadding?: boolean;
 }
 
 export const ButtonBtn = ({
@@ -19,6 +19,7 @@ export const ButtonBtn = ({
   iconClassName = "",
   type = "button",
   disabled,
+  noPadding = false,
   ...props
 }: IButtonBtnProps) => {
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
@@ -29,22 +30,14 @@ export const ButtonBtn = ({
     onClick?.(e);
   };
 
-  const allClasses = `
-    focus:outline-none border border-transparent flex items-center justify-center w-max
-    transition-all rounded-md text-center
-    cursor-pointer active:scale-95
-    disabled:opacity-60 disabled:scale-100 disabled:cursor-not-allowed
-    relative gap-2
-    px-8 py-3
-    ${className}
-  `;
+  const allClasses = `focus:outline-2 focus:outline-offset-2 flex items-center justify-center w-max transition-colors rounded-md text-center cursor-pointer disabled:opacity-60 disabled:scale-100 disabled:cursor-not-allowed relative gap-2 ${noPadding ? "" : "px-8 py-3 border border-transparent rounded-md active:scale-95"} ${className}`;
 
   return (
     <button
       type={type}
       onClick={!disabled && !isLoading ? handleClick : undefined}
       disabled={disabled || isLoading}
-      className={allClasses}
+      className={allClasses.trim()}
       style={{ backfaceVisibility: "hidden" }}
       {...props}
     >

@@ -15,7 +15,6 @@ import { catchAsyncGeneral } from "@/shared/lib/utils";
 // shared
 import { StarRatingInput } from "@/shared/ui/StarRatingInput";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { TextArea } from "@/shared/ui/TextArea";
 import { InputField } from "@/shared/ui/InputField";
 import { ErrorMessage } from "@/shared/ui/ErrorMessage";
@@ -165,7 +164,7 @@ export const AddReviewModal = ({
             />
 
             <div className="flex justify-end gap-4 pt-2">
-              <ButtonBtnTrans onClick={closeModal}>Cancel</ButtonBtnTrans>
+              <ButtonBtn noPadding={true} onClick={closeModal}>Cancel</ButtonBtn>
               <ButtonBtn className="success-classes!" isLoading={isPosting}>
                 Submit
               </ButtonBtn>
