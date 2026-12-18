@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, ChangeEvent, useEffect } from "react";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { InputField } from "@/shared/ui/InputField";
 import { PlusIcon } from "@/shared/ui/icons/PlusIcon";
 import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
@@ -105,13 +105,13 @@ export const VariantInformationBlock = ({
               />
 
               {!defaultVariantKeys.includes(key) && !isDiscount && (
-                <ButtonBtnTrans
+                <ButtonBtn noPadding={true}
                   title="Remove Property"
                   className="mt-1 sm:mt-0"
                   onClick={() => onRemoveKey(key)}
                 >
                   <TrashcanIcon className="text-red-500 sm:mb-4" />
-                </ButtonBtnTrans>
+                </ButtonBtn>
               )}
             </div>
           );
@@ -129,7 +129,7 @@ export const VariantInformationBlock = ({
           }
           className="flex-1 w-full"
         />
-        <ButtonBtnTrans
+        <ButtonBtn noPadding={true}
           type="button"
           onClick={handleAddNewProperty}
           title="Add new property"
@@ -137,7 +137,7 @@ export const VariantInformationBlock = ({
         >
           <PlusIcon className="text-xl" />
           New Property
-        </ButtonBtnTrans>
+        </ButtonBtn>
       </div>
     </div>
   );

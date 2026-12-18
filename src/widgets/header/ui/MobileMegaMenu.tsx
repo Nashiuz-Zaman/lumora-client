@@ -7,7 +7,7 @@ import { AccordionVertical } from "@/shared/ui/AccordionVertical";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { CloseBtn } from "@/shared/ui/buttons/CloseBtn";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { MobileMenuBtn } from "@/shared/ui/buttons/MobileMenuBtn";
+import { MenuBtn } from "@/shared/ui/buttons/MenuBtn";
 
 import { useProductSearchParamsManagement } from "@/features/product-search";
 import { IMegaMenuProps } from "../model/types";
@@ -53,11 +53,7 @@ export const MobileMegaMenu = ({ categories }: IMegaMenuProps) => {
         <div className="py-3 flex justify-between items-center">
           <span className="font-semibold text-lg">All Products</span>
 
-          <MobileMenuBtn
-            isMenuOpen={menuOpen}
-            noToggleState={true}
-            onClick={() => setMenuOpen(true)}
-          />
+          <MenuBtn onClick={() => setMenuOpen(true)} />
         </div>
       </InnerContainer>
 

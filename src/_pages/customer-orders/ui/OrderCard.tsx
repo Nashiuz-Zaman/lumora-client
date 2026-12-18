@@ -5,7 +5,6 @@ import { getOrderStatusLabel, getOrderStatusTextColor } from "@/entities/order/l
 
 import { GoToIcon } from "@/shared/ui/icons/GoToIcon";
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { LinkBtnTrans } from "@/shared/ui/buttons/LinkBtnTrans";
 import { LocationIcon } from "@/shared/ui/icons/LocationIcon";
 import { OrderStatus } from "@/entities/order";
 import { OrderItemCard } from "./OrderItemCard";
@@ -99,14 +98,14 @@ export const OrderCard = ({ order, onCancelled }: IOrderCardProps) => {
       {/* Action buttons */}
       <div className="flex items-center justify-between">
         {/* View invoice link */}
-        <LinkBtnTrans
+        <LinkBtn noPadding={true}
           href={order.invoice!}
           target="_blank"
           isExternal={true}
           className="text-primary font-medium hover:underline"
         >
           View Invoice <GoToIcon />
-        </LinkBtnTrans>
+        </LinkBtn>
 
         {/* Right side buttons */}
         <div className="flex space-x-3">

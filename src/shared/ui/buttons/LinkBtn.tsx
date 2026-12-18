@@ -6,6 +6,7 @@ import { MouseEvent, AnchorHTMLAttributes } from "react";
 interface ILinkBtnProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   isExternal?: boolean;
   onClick?: (e: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
+  noPadding?: boolean;
 }
 
 export const LinkBtn = ({
@@ -15,16 +16,13 @@ export const LinkBtn = ({
   target,
   onClick,
   isExternal = false,
+  noPadding = false,
   ...props
 }: ILinkBtnProps) => {
-  const allClasses = `
-    flex items-center justify-center gap-2 w-max capitalize transition-all
-    rounded-md text-center font-medium focus:outline-none
-    px-8 py-3 active:scale-98 ${className}
-  `;
+  const allClasses = `focus:outline-2 focus:outline-offset-2 flex items-center justify-center w-max capitalize transition-colors rounded-md text-center cursor-pointer disabled:opacity-60 disabled:scale-100 disabled:cursor-not-allowed relative gap-2 ${noPadding ? "" : "px-8 py-3 border border-transparent rounded-md active:scale-95"} ${className}`;
 
   const handleClick = (
-    e: MouseEvent<HTMLAnchorElement | HTMLButtonElement>
+    e: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
   ) => {
     e.stopPropagation();
     onClick?.(e);

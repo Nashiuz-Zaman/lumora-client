@@ -4,7 +4,7 @@ import { useFormContext, useFieldArray } from "react-hook-form";
 
 import { ElementType } from "react";
 import type { IProduct } from "@/entities/product";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { InputField } from "@/shared/ui/InputField";
 import { NoData } from "@/shared/ui/NoData";
 import { PlusIcon } from "@/shared/ui/icons/PlusIcon";
@@ -39,13 +39,13 @@ const SpecsCreator = ({
       <div className="flex items-center justify-between mb-1">
         <HeadingTag className="font-semibold text-xl">{heading}</HeadingTag>
         {fields.length < specSetsAllowed && (
-          <ButtonBtnTrans
+          <ButtonBtn noPadding={true}
             className="!text-primary"
             type="button"
             onClick={() => append({ key: "", value: "" })}
           >
             <PlusIcon /> Add a specification
-          </ButtonBtnTrans>
+          </ButtonBtn>
         )}
       </div>
 

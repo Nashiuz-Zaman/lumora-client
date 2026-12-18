@@ -6,7 +6,6 @@ import { useProductCollectionModalQueries } from "@/features/manage-product-coll
 import { useSelectable } from "@/shared/lib";
 import { BaseModal } from "@/shared/ui/modals/BaseModal";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 import { InputField } from "@/shared/ui/InputField";
 import { NoData } from "@/shared/ui/NoData";
@@ -100,12 +99,12 @@ const AddToProductCollectionModal = ({
         {/* Select all toggle */}
         {products.length > 0 && (
           <div>
-            <ButtonBtnTrans
+            <ButtonBtn noPadding={true}
               className="underline ml-auto font-medium mb-4"
               onClick={toggleSelectAll}
             >
               {isAllSelected ? "Deselect All" : "Select All"}
-            </ButtonBtnTrans>
+            </ButtonBtn>
           </div>
         )}
 

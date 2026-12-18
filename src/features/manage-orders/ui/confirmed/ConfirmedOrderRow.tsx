@@ -1,7 +1,7 @@
 "use client";
 
 // components
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { InputCheckbox } from "@/shared/ui/InputCheckbox";
 import { TruckIcon } from "@/shared/ui/icons/TruckIcon";
 import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
@@ -94,7 +94,7 @@ export const ConfirmedOrderRow = ({
 
       {/* Actions */}
       <td className={cellClasses + " flex items-center gap-4"}>
-        <ButtonBtnTrans
+        <ButtonBtn noPadding={true}
           onClick={() => {
             setSingle(orderData._id);
             functions?.openShippingModal?.();
@@ -103,9 +103,9 @@ export const ConfirmedOrderRow = ({
           className="text-primary-light text-3xl"
         >
           <TruckIcon />
-        </ButtonBtnTrans>
+        </ButtonBtn>
 
-        <ButtonBtnTrans
+        <ButtonBtn noPadding={true}
           onClick={() => {
             setSingle(orderData._id);
             functions?.openCancelModal?.();
@@ -114,7 +114,7 @@ export const ConfirmedOrderRow = ({
           className="text-red-500 text-xl"
         >
           <WarningIcon />
-        </ButtonBtnTrans>
+        </ButtonBtn>
       </td>
     </>
   );

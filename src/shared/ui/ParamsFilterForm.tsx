@@ -15,7 +15,6 @@ import { SortDropdown } from "./SortDropdown";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import type { TSortOptions } from "@/shared";
 import { SearchIcon } from "./icons/SearchIcon";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 
 export type TStatusOptions<K extends Record<string, any>> = {
@@ -101,7 +100,7 @@ export const ParamsFilterForm = <
         {showStatusFilter && (
           <div className="flex items-center justify-center flex-wrap gap-5 xs:justify-start">
             {statusOptions.map(({ label, value }, i) => (
-              <ButtonBtnTrans
+              <ButtonBtn noPadding={true}
                 key={`key-${i}`}
                 type="button"
                 onClick={() => handleStatusChange(value as string)}
@@ -112,7 +111,7 @@ export const ParamsFilterForm = <
                 }`}
               >
                 {label}
-              </ButtonBtnTrans>
+              </ButtonBtn>
             ))}
           </div>
         )}

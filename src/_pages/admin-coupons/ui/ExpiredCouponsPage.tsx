@@ -3,7 +3,7 @@
 // Components
 import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
 import { CouponTopParamsForm } from "./CouponTopParamsForm";
 import { ExpiredCouponRow } from "./ExpiredCouponRow";
@@ -118,7 +118,7 @@ export const ExpiredCouponsPage = () => {
         />
 
         {/* Delete selected button */}
-        <ButtonBtnTrans
+        <ButtonBtn noPadding={true}
           ref={tableActionsBlockRef}
           onClick={openModal}
           isLoading={isDeleting}
@@ -127,7 +127,7 @@ export const ExpiredCouponsPage = () => {
         >
           <TrashcanIcon />
           Delete Selected
-        </ButtonBtnTrans>
+        </ButtonBtn>
 
         {/* Table */}
         <TabularData<ICoupon>

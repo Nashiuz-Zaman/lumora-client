@@ -4,16 +4,17 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Drawer from "@/shared/ui/Drawer";
 import { AdminSideNavbar } from "./AdminSideNavbar";
-import { MobileMenuBtn } from "@/shared/ui/buttons/MobileMenuBtn";
+import { MenuBtn } from "@/shared/ui/buttons/MenuBtn";
 import { useClickOutside } from "@/shared/lib";
 import { useDrawer } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { CloseBtn } from "@/shared/ui/buttons/CloseBtn";
 
 export const MobileAdminSideNavbar = () => {
   const { openDrawer, closeDrawer, showDrawer } = useDrawer();
   const { refs } = useRefState();
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
-    null
+    null,
   );
 
   useEffect(() => {
@@ -44,11 +45,11 @@ export const MobileAdminSideNavbar = () => {
       {/* Portal-rendered hamburger button */}
       {portalContainer &&
         createPortal(
-          <MobileMenuBtn
-            isMenuOpen={showDrawer}
-            onClick={showDrawer ? closeDrawer : openDrawer}
-          />,
-          portalContainer
+          <>
+            {showDrawer && <CloseBtn onClick={closeDrawer} />}
+            {!showDrawer && <MenuBtn onClick={openDrawer} />}
+          </>,
+          portalContainer,
         )}
     </>
   );

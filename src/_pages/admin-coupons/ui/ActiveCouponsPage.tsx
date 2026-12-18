@@ -4,7 +4,7 @@
 import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
 import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { CouponTopParamsForm } from "./CouponTopParamsForm";
 import { ActiveCouponRow } from "./ActiveCouponRow";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
@@ -118,7 +118,7 @@ export const ActiveCouponsPage = () => {
         />
 
         {/* Expire selected button */}
-        <ButtonBtnTrans
+        <ButtonBtn noPadding={true}
           ref={tableActionsBlockRef}
           onClick={openModal}
           isLoading={isExpiring}
@@ -127,7 +127,7 @@ export const ActiveCouponsPage = () => {
         >
           <WarningIcon />
           Expire Selected
-        </ButtonBtnTrans>
+        </ButtonBtn>
 
         {/* Table */}
         <TabularData<ICoupon>

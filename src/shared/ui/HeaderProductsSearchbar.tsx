@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef, FormEvent } from "react";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { SearchIcon } from "./icons/SearchIcon";
 import { useDebouncedCallback } from "@/shared/lib";
 import { useClickOutside } from "@/shared/lib";
@@ -111,13 +111,13 @@ export const HeaderProductsSearchbar = <T,>({
         />
 
         {showIcon && (
-          <ButtonBtnTrans
+          <ButtonBtn noPadding={true}
             aria-label="Search products button"
             type="submit"
             className="text-inherit"
           >
             <SearchIcon className="px-3 2md:text-2xl" />
-          </ButtonBtnTrans>
+          </ButtonBtn>
         )}
       </form>
 

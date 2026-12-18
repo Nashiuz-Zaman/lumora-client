@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { CaretLeftIcon } from "@/shared/ui/icons/CaretLeftIcon";
 import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
 import { SectionHeading } from "@/shared/ui/SectionHeading";
@@ -9,7 +9,6 @@ import type { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
 import { useProductSearchParamsManagement } from "@/features/product-search";
 import type { ICategoryTreeItem } from "@/entities/category";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 
 export interface IProductsFromCollectionHeaderProps {
   title: string;
@@ -37,7 +36,7 @@ export const ProductsFromCollectionHeader = ({
         {tagline && <SectionTagline className="mt-2">{tagline}</SectionTagline>}
 
         {parentCategorySlug && categoryTree && (
-          <ButtonBtnTrans
+          <ButtonBtn noPadding={true}
             onClick={() =>
               handleCategoryClick({
                 type: "top",
@@ -48,7 +47,7 @@ export const ProductsFromCollectionHeader = ({
             className="mt-5 underline text-zinc-400"
           >
             See All
-          </ButtonBtnTrans>
+          </ButtonBtn>
         )}
       </div>
 

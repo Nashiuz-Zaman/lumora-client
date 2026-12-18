@@ -2,15 +2,15 @@
 
 import { useCartState } from "@/entities/cart/client";
 import { CartIcon } from "@/shared/ui/icons/CartIcon";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
+import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 
 export const ClearCartButton = ({ className }: { className?: string }) => {
   const { clearCartItems } = useCartState();
 
   return (
-    <ButtonBtnTrans onClick={clearCartItems} className={className}>
+    <ButtonBtn noPadding={true} onClick={clearCartItems} className={className}>
       <CartIcon className="text-2xl" />
       Clear Cart
-    </ButtonBtnTrans>
+    </ButtonBtn>
   );
 };

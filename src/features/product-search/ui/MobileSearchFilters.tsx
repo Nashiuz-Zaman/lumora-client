@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { AccordionVertical } from "@/shared/ui/AccordionVertical";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ButtonBtnTrans } from "@/shared/ui/buttons/ButtonBtnTrans";
 import { InputFieldMinMax } from "@/shared/ui/InputFieldMinMax";
 import { CloseIcon } from "@/shared/ui/icons/CloseIcon";
 import type { ISearchFiltersProps } from "../model/types";
@@ -171,13 +170,13 @@ export const MobileSearchFilters = ({
                     </label>
                   ))}
                 {brands.length > 5 && (
-                  <ButtonBtnTrans
+                  <ButtonBtn noPadding={true}
                     type="button"
                     className="text-sm text-primary font-medium hover:underline"
                     onClick={() => setExpandedBrands((prev) => !prev)}
                   >
                     {expandedBrands ? "See Less" : "See More"}
-                  </ButtonBtnTrans>
+                  </ButtonBtn>
                 )}
               </div>
             </AccordionVertical>
