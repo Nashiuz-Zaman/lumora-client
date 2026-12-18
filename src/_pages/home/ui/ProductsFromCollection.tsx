@@ -1,7 +1,7 @@
 import { CenterContainer } from "@/shared/ui/containers/CenterContainer";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import type { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
-import { ProductSwiper } from "@/shared/ui/ProductSwiper";
+import { ProductQuickViewSwiper } from "@/features/product-quick-view";
 import { fetchCollectionProducts } from "../api/fetchCollectionProducts";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import type { TPopulatedProductInCollectionWithReviewStats } from "@/entities/product-collection";
@@ -68,7 +68,10 @@ export const ProductsFromCollection = async ({
           categoryTree={categoryTree} // Now populated locally
         />
         
-        <ProductSwiper navigation={navigation} products={mergedProducts} />
+        <ProductQuickViewSwiper
+          navigation={navigation}
+          products={mergedProducts}
+        />
       </section>
     </CenterContainer>
   );

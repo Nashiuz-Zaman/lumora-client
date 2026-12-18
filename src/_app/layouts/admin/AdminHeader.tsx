@@ -3,8 +3,10 @@
 // Components
 import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { UserMenuWithoutAvatar } from "@/shared/ui/UserMenuWithoutAvatar";
-import { useAuthMethods } from "@/features/authentication";
+import {
+  UserMenuWithoutAvatar,
+  useAuthMethods,
+} from "@/features/authentication";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useEffect, useRef } from "react";
 

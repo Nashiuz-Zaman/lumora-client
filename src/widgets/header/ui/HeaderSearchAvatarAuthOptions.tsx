@@ -2,15 +2,19 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { HeaderProductsSearchbar } from "@/shared/ui/HeaderProductsSearchbar";
-import { ExpandableSearchPortal } from "@/shared/ui/ExpandableSearchPortal";
 import { CartBtn } from "@/shared/ui/buttons/CartBtn";
-import { UserMenuWithoutAvatar } from "@/shared/ui/UserMenuWithoutAvatar";
-import { UserMenuWithAvatar } from "@/shared/ui/UserMenuWithAvatar";
 import { SearchbarProductCard } from "@/shared/ui/SearchbarProductCard";
 import { BREAKPOINTS, useMediaQuery } from "@/shared/lib";
-import { useAuthMethods } from "@/features/authentication";
-import { useAuthState } from "@/features/authentication";
+import {
+  ExpandableSearchPortal,
+  HeaderProductsSearchbar,
+} from "@/features/product-search";
+import {
+  UserMenuWithoutAvatar,
+  UserMenuWithAvatar,
+  useAuthMethods,
+  useAuthState,
+} from "@/features/authentication";
 import type { ISearchbarResultProduct } from "@/entities/product";
 import { useLazySearchInSearchbarQuery } from "@/features/manage-products";
 import { UserRoles } from "@/entities/user";

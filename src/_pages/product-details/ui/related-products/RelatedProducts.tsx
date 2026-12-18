@@ -1,7 +1,7 @@
 "use client";
 
 import { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
-import { ProductSwiper } from "@/shared/ui/ProductSwiper";
+import { ProductQuickViewSwiper } from "@/features/product-quick-view";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import { RelatedProductsHeader } from "./RelatedProductsHeader";
@@ -26,7 +26,7 @@ export const RelatedProducts = ({
     <InnerContainer>
       <section className={`w-full ${className}`}>
         <RelatedProductsHeader navigation={navigation} />
-        <ProductSwiper navigation={navigation} products={products} />
+        <ProductQuickViewSwiper navigation={navigation} products={products} />
       </section>
     </InnerContainer>
   );

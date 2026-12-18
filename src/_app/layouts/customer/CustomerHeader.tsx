@@ -4,9 +4,7 @@
 import { CartBtn } from "@/shared/ui/buttons/CartBtn";
 import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { UserMenuWithAvatar } from "@/shared/ui/UserMenuWithAvatar";
-import { useAuthMethods } from "@/features/authentication";
-import { useAuthState } from "@/features/authentication";
+import { useAuthMethods, useAuthState, UserMenuWithAvatar } from "@/features/authentication";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useCartState } from "@/entities/cart/client";
 import { useEffect, useRef } from "react";
