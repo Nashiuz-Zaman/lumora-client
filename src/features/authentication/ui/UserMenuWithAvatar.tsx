@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState, MouseEvent } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 import { useClickOutside } from "@/shared/lib";
 import type { IUserPopulated } from "@/entities/user";
+import { AccountMenuToggleButton } from "./AccountMenuToggleButton";
+import { SignOutButton } from "./SignOutButton";
 
 type TUserMenuWithAvatarProps = {
   userData: Partial<IUserPopulated>;
@@ -40,11 +42,14 @@ export const UserMenuWithAvatar = ({
   const dashboardLink = "/customer";
 
   return (
-    <div className={`h-8 md:h-10 2xl:h-12 cursor-pointer relative ${className}`}>
+    <div
+      className={`h-8 md:h-10 2xl:h-12 cursor-pointer relative ${className}`}
+    >
       {/* Profile image container */}
-      <div
+      <AccountMenuToggleButton
         onClick={() => setShowMenu((prev) => !prev)}
-        className="w-full h-full aspect-square bg-white rounded-full overflow-hidden"
+        ariaLabel="Open account menu"
+        className="w-full! h-full! p-0! aspect-square! bg-white! rounded-full! overflow-hidden!"
       >
         {photo && (
           <Image
@@ -55,7 +60,7 @@ export const UserMenuWithAvatar = ({
             alt="user image"
           />
         )}
-      </div>
+      </AccountMenuToggleButton>
 
       {/* User menu panel */}
       {showMenu && (
@@ -70,16 +75,10 @@ export const UserMenuWithAvatar = ({
             <span>Dashboard</span>
           </Link>
 
-          <button
-            onClick={(e: MouseEvent<HTMLButtonElement>) => {
-              e.preventDefault();
-
-              if (logoutFunction) logoutFunction();
-            }}
+          <SignOutButton
+            onClick={() => logoutFunction?.()}
             className={optionsClasses}
-          >
-            <span>Sign Out</span>
-          </button>
+          />
         </div>
       )}
     </div>

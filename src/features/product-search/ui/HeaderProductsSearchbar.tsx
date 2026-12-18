@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef, FormEvent } from "react";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { SearchIcon } from "./icons/SearchIcon";
+import { SearchIcon } from "@/shared/ui/icons/SearchIcon";
 import { useDebouncedCallback } from "@/shared/lib";
 import { useClickOutside } from "@/shared/lib";
 import { useRouter } from "next/navigation";

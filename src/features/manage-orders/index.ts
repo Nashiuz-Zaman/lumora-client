@@ -1,5 +1,6 @@
 export { CancelOrderModalAdmin } from "./ui/CancelOrderModalAdmin";
 export { CancelCustomerOrderButton } from "./ui/CancelCustomerOrderButton";
+export { CancelSelectedOrdersButton } from "./ui/CancelSelectedOrdersButton";
 export { ShippingModal } from "./ui/ShippingModal";
 export type { IShippingFormValues } from "./ui/ShippingModal";
 export { ConfirmedOrderRow } from "./ui/confirmed/ConfirmedOrderRow";
