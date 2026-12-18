@@ -1,7 +1,7 @@
 "use client";
 
 import { GridCard, IGridCardImage } from "@/shared/ui/GridCard";
-import { LinkBtnTrans } from "@/shared/ui/buttons/LinkBtnTrans";
+import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 
 export interface IMegaMenuCategoryCard {
   heading: string;
@@ -27,9 +27,9 @@ export const MegaMenuCategoryCard = ({
       <GridCard images={images} className="mb-8" />
 
       {/* Bottom Link */}
-      <LinkBtnTrans href={linkUrl} className="link-classes transition-all">
+      <LinkBtn noPadding={true} href={linkUrl} className="link-classes transition-all">
         {linkText}
-      </LinkBtnTrans>
+      </LinkBtn>
     </div>
   );
 };

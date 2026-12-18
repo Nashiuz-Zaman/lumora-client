@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { InputCheckbox } from "@/shared/ui/InputCheckbox";
 import { IcfyIcon } from "@/shared/ui/IcfyIcon";
-import { LinkBtnTrans } from "@/shared/ui/buttons/LinkBtnTrans";
+import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import ColorBadge from "@/shared/ui/ColorBadge";
 import {
   formatPrice,
@@ -89,9 +89,9 @@ const ProductRow = ({
       </td>
       <td className={cellClasses}>
         <div title="View Product" onClick={(event) => event.stopPropagation()}>
-          <LinkBtnTrans target="_blank" href={`/products/${productData.slug}`}>
+          <LinkBtn noPadding={true} target="_blank" href={`/products/${productData.slug}`}>
             <IcfyIcon className="text-xl text-primary" icon="ri:eye-fill" />
-          </LinkBtnTrans>
+          </LinkBtn>
         </div>
       </td>
     </>

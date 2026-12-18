@@ -1,6 +1,6 @@
 "use client";
 
-import { LinkBtnTrans } from "@/shared/ui/buttons/LinkBtnTrans";
+import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import { formatPrice } from "@/shared/lib/utils";
@@ -41,12 +41,12 @@ export const FeaturedProductCard = ({
     <div className="flex flex-col items-start justify-between mt-auto 4xl:text-sm gap-1!">
       <p>{formatPrice(product.defaultPrice!)}</p>
 
-      <LinkBtnTrans
+      <LinkBtn noPadding={true}
         href={product.slug ? `/products/${product.slug}` : "#"}
         className="font-medium text-primary gap-1! hover:underline"
       >
         View product <CaretRightIcon />
-      </LinkBtnTrans>
+      </LinkBtn>
     </div>
   </div>
 );

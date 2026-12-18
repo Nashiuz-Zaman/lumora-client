@@ -3,7 +3,6 @@
 import { CartItemCard } from "./CartItemCard";
 import { CartIcon } from "@/shared/ui/icons/CartIcon";
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { LinkBtnTrans } from "@/shared/ui/buttons/LinkBtnTrans";
 import { NoData } from "@/shared/ui/NoData";
 import { useCartState } from "@/entities/cart/client";
 
@@ -44,10 +43,10 @@ export const CartItemList = () => {
 
         {cartItems?.length > 0 && (
           <div className="mt-auto pt-6">
-            <LinkBtnTrans className="text-primary">
+            <LinkBtn noPadding={true} className="text-primary">
               <CartIcon className="text-2xl" />
               Back to Shopping
-            </LinkBtnTrans>
+            </LinkBtn>
           </div>
         )}
       </div>
