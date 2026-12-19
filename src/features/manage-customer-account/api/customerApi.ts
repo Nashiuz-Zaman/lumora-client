@@ -2,20 +2,9 @@ import type { IApiResponse } from "@/shared";
 import type { ICustomerAddress, ICustomerProfile, TPaginatedCustomers } from "@/entities/customer";
 import { baseApiSlice } from "@/shared/api/baseApi";
 import type { TBasicInfoFormValues } from "./customer.types";
-import type { IAuthFormSignup } from "@/features/authentication";
 
 export const customerApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    signupCustomer: builder.mutation<
-      IApiResponse<{ email: string }>,
-      IAuthFormSignup
-    >({
-      query: (data) => ({
-        url: "/customers/",
-        method: "POST",
-        data,
-      }),
-    }),
 
     getCustomerProfileData: builder.query<
       IApiResponse<{ customerProfileData: ICustomerProfile }>,
@@ -115,7 +104,6 @@ export const {
   useUpdateCustomerBasicInfoMutation,
   useUpdateCustomerAddressMutation,
   useUpdateCustomerPasswordFromSettingsMutation,
-  useSignupCustomerMutation,
   useGetCustomerListQuery,
   useBlockCustomersMutation,
   useUnblockCustomersMutation,

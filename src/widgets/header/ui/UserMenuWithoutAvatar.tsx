@@ -2,17 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-
+import { AccountMenuToggleButton } from "./AccountMenuToggleButton";
+import { LogoutBtn } from "@/features/logout";
+import { ThreeDotIcon } from "@/shared/ui/icons/ThreeDotIcon";
 import { useClickOutside } from "@/shared/lib";
-import { ThreeDotIcon } from "./icons/ThreeDotIcon";
 
 type TUserMenuWithoutAvatarProps = {
-  logoutFunction?: () => void;
   className?: string;
 };
 
 export const UserMenuWithoutAvatar = ({
-  logoutFunction,
   className = "",
 }: TUserMenuWithoutAvatarProps) => {
   const [isClient, setIsClient] = useState(false);
@@ -34,12 +33,13 @@ export const UserMenuWithoutAvatar = ({
   return (
     <div className={`relative ${className}`}>
       {/* Three-dot button */}
-      <button
+      <AccountMenuToggleButton
         onClick={() => setShowMenu((prev) => !prev)}
+        ariaLabel="Toggle account menu"
         className="p-2 rounded-full hover:bg-zinc-100 cursor-pointer"
       >
         <ThreeDotIcon className="text-2xl three-dot-icon" />
-      </button>
+      </AccountMenuToggleButton>
 
       {/* Dropdown menu */}
       {showMenu && (
@@ -60,15 +60,10 @@ export const UserMenuWithoutAvatar = ({
             <span>Dashboard</span>
           </Link>
 
-          <button
+          <LogoutBtn
+            onClick={() => setShowMenu(false)}
             className={optionClasses}
-            onClick={() => {
-              logoutFunction?.();
-              setShowMenu(false);
-            }}
-          >
-            Sign Out
-          </button>
+          />
         </div>
       )}
     </div>

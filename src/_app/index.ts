@@ -1,7 +1,5 @@
 export { AppProviders } from "./providers/AppProviders";
 export { ReduxProvider } from "./providers/ReduxProvider";
-export { AuthStateProvider, AuthStateContext } from "./providers/AuthStateProvider";
-export type { IAuthStateContext } from "./providers/AuthStateProvider";
 export { CartStateProvider } from "./providers/CartStateProvider";
 export type { ICartStateProviderProps } from "./providers/CartStateProvider";
 export { ProtectedRouteProvider } from "./providers/ProtectedRouteProvider";

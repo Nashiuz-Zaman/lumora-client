@@ -1,11 +1,11 @@
 "use client";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { Pagination } from "@/shared/ui/Pagination";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { AdminProductCard } from "@/features/manage-products";
 import { useSelectable } from "@/shared/lib";
 import {
   RemoveSelectedProductsButton,
+  ToggleCollectionProductSelectionButton,
   useCollectionProductsQueries,
 } from "@/features/manage-product-collections";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
@@ -43,13 +43,11 @@ export const AdminProductCollectionPage = ({
 
         <InnerContainer className="mt-4 mb-10 grow">
           <div className="flex justify-center gap-4 mb-4 sm:justify-end">
-            <ButtonBtn noPadding={true}
+            <ToggleCollectionProductSelectionButton
+              isAllSelected={isAllSelected}
               disabled={collectionProducts.length === 0}
               onClick={() => toggleSelectAll()}
-              className="font-inherit text-lg"
-            >
-              {isAllSelected ? "Deselect All" : "Select All"}
-            </ButtonBtn>
+            />
 
             <RemoveSelectedProductsButton
               collectionSlug={productCollectionSlug}

@@ -23,7 +23,6 @@ export const AdminProductsPage = async () => {
         <DashboardCollectionCard
           href="/admin/products/all-products"
           className="!w-[24.25%]"
-          noDeleteBtn={true}
           title="All Products"
         />
 
@@ -40,7 +39,6 @@ export const AdminProductsPage = async () => {
                     key={collection.slug}
                     href={`/admin/products/product-collection/${collection.slug}`}
                     title={collection.title}
-                    noDeleteBtn={true}
                   />
                 ))}
               </div>

@@ -3,9 +3,8 @@
 // Components
 import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
-import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import {
+  CancelSelectedOrdersButton,
   CancelOrderModalAdmin,
   ConfirmedOrderRow,
   OrdersTopParamsForm,
@@ -58,7 +57,7 @@ const columns: TTableColumn[] = [
 ];
 
 export const ConfirmedOrdersPage = () => {
-  const tableActionsBlockRef = useRef(null);
+  const tableActionsBlockRef = useRef<HTMLButtonElement>(null);
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Confirmed Orders");
   const { admin, superAdmin } = UserRoles;
@@ -175,15 +174,11 @@ export const ConfirmedOrdersPage = () => {
           className="!border-b-0"
         />
 
-        <ButtonBtn noPadding={true}
-          ref={tableActionsBlockRef}
+        <CancelSelectedOrdersButton
+          buttonRef={tableActionsBlockRef}
           onClick={() => openCancelModal()}
-          className="text-red-600 font-inherit ml-auto px-4 !h-[50px] shrink-0"
           disabled={selected.length < 1}
-        >
-          <WarningIcon />
-          Cancel Selected
-        </ButtonBtn>
+        />
 
         <TabularData<IOrder>
           style={{ height: `${height}px` }}

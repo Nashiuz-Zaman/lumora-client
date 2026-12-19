@@ -6,7 +6,7 @@ import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { RatingStars } from "@/shared/ui/RatingStars";
 import { ThumbIconFilledIcon } from "@/shared/ui/icons/ThumbIconFilledIcon";
 
-import { useAuthState } from "@/features/authentication";
+import { useAuthUserState } from "@/entities/user";
 import { useMarkReviewHelpfulMutation } from "@/entities/review/client";
 
 import { showToast } from "@/shared/lib/utils";
@@ -23,7 +23,7 @@ interface IReviewItemProps {
 
 export const ReviewItem = ({ review }: IReviewItemProps) => {
   const router = useRouter();
-  const { user, isCustomer } = useAuthState();
+  const { user, isCustomer } = useAuthUserState();
   const [helpfulBy, setHelpfulBy] = useState<string[]>(review.helpfulBy ?? []);
   const [markHelpful] = useMarkReviewHelpfulMutation();
   const alreadyMarked = user?._id ? helpfulBy.includes(user._id) : false;

@@ -1,20 +1,12 @@
-"use client";
-
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
 import Link from "next/link";
 
 export const DashboardCollectionCard = ({
   title,
-  onDelete,
-  noDeleteBtn = false,
   href = "/",
   className = "",
   count,
 }: {
   title: string;
-  onDelete?: () => void;
-  noDeleteBtn?: boolean;
   href: string;
   className?: string;
   count?: number;
@@ -25,16 +17,6 @@ export const DashboardCollectionCard = ({
     >
       <div className="flex items-start justify-between">
         <p className="font-semibold text-lg">{title}</p>
-        {!noDeleteBtn && (
-          <ButtonBtn noPadding={true}
-            type="button"
-            className="text-red-600"
-            title="Delete Collection"
-            onClick={onDelete}
-          >
-            <TrashcanIcon />
-          </ButtonBtn>
-        )}
       </div>
 
       {typeof count === "number" && (

@@ -1,27 +1,23 @@
-"use client";
-
 import Image from "next/image";
-import { ButtonBtn } from "./buttons/ButtonBtn";
+import type { ReactNode } from "react";
 import { formatPrice } from "@/shared/lib/utils";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
-import { CartIcon } from "./icons/CartIcon";
 import { RatingStars } from "./RatingStars";
 import Link from "next/link";
-import { useDispatch } from "react-redux";
-import {
-  setIsModalOpen,
-  setQuickViewModalData,
-} from "@/features/product-quick-view";
-import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
 
 type TProductCardData = TProductWithMinimalReviewStats;
 
 interface IProductCardProps {
   data: TProductCardData;
   className?: string;
+  action?: ReactNode;
 }
 
-export const ProductCard = ({ data, className = "" }: IProductCardProps) => {
+export const ProductCard = ({
+  data,
+  className = "",
+  action,
+}: IProductCardProps) => {
   const {
     defaultImage,
     defaultPrice,
@@ -32,14 +28,6 @@ export const ProductCard = ({ data, className = "" }: IProductCardProps) => {
     averageRating,
     totalReviews,
   } = data;
-  const dispatch = useDispatch();
-
-  const handleClick = () => {
-    dispatch(setQuickViewModalData(data));
-    dispatch(setBackdropOpen(true));
-    dispatch(setIsModalOpen(true));
-  };
-
   const savings = defaultOldPrice
     ? Number(defaultOldPrice) - Number(defaultPrice)
     : 0;
@@ -112,14 +100,7 @@ export const ProductCard = ({ data, className = "" }: IProductCardProps) => {
             {brand}
           </div>
 
-          {/* Add to Cart Button */}
-          <ButtonBtn
-            onClick={handleClick}
-            title="Add Item To Cart"
-            className="primary-outlined-classes! rounded-full! py-2! mx-auto gap-2! font-medium!"
-          >
-            <CartIcon className="text-2xl" /> Add to Cart
-          </ButtonBtn>
+          {action}
         </div>
       </div>
     </Link>

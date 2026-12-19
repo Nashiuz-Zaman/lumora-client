@@ -5,9 +5,9 @@ import {
   SearchFilters,
   useProductSearchQueries,
 } from "@/features/product-search";
+import { QuickViewProductCard } from "@/features/product-quick-view";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { Pagination } from "@/shared/ui/Pagination";
-import { ProductCard } from "@/shared/ui/ProductCard";
 import { SortDropdown } from "@/shared/ui/SortDropdown";
 import { useGetCategoryTreeQuery } from "@/entities/category/client";
 import { ProductSortOptions } from "@/entities/product";
@@ -98,7 +98,7 @@ export const ProductSearchPage = () => {
                     />
                   ))
                 : products.map((product) => (
-                    <ProductCard key={product._id} data={product} />
+                    <QuickViewProductCard key={product._id} data={product} />
                   ))}
             </div>
 

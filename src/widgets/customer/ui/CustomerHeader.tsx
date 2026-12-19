@@ -1,32 +1,37 @@
 "use client";
 
 // Components
+import { CartBtn } from "@/shared/ui/buttons/CartBtn";
 import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { UserMenuWithoutAvatar } from "@/shared/ui/UserMenuWithoutAvatar";
-import { useAuthMethods } from "@/features/authentication";
+import { UserMenuWithAvatar } from "@/widgets/header";
+import { useAuthUserState } from "@/entities/user";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useCartState } from "@/entities/cart/client";
 import { useEffect, useRef } from "react";
 
-export const AdminHeader = () => {
-  const { logout } = useAuthMethods();
-  const adminHeaderRef = useRef(null);
+export const CustomerHeader = () => {
+  const customerHeaderRef = useRef(null);
+  const { user } = useAuthUserState();
+  const { cart } = useCartState();
   const mobileBtnPlaceholdrRef = useRef(null);
   const { setRefs } = useRefState();
 
   useEffect(() => {
     setRefs((prev) =>
-      !prev.adminHeader ? { ...prev, adminHeader: adminHeaderRef } : prev
+      !prev.customerHeader
+        ? { ...prev, customerHeader: customerHeaderRef }
+        : prev,
     );
 
-    return () => setRefs((prev) => ({ ...prev, adminHeader: null }));
+    return () => setRefs((prev) => ({ ...prev, customerHeader: null }));
   }, [setRefs]);
 
   useEffect(() => {
     setRefs((prev) =>
       !prev.mobileBtnRef
         ? { ...prev, mobileBtnPlaceholder: mobileBtnPlaceholdrRef }
-        : prev
+        : prev,
     );
 
     return () => setRefs((prev) => ({ ...prev, mobileBtnPlaceholder: null }));
@@ -34,7 +39,7 @@ export const AdminHeader = () => {
 
   return (
     <header
-      ref={adminHeaderRef}
+      ref={customerHeaderRef}
       className="h-16 xl:h-28 bg-white border-b border-zinc-200 flex items-center shrink-0"
     >
       <InnerContainer className="flex justify-between items-center">
@@ -50,7 +55,12 @@ export const AdminHeader = () => {
 
         {/* User menu */}
         <div className="flex items-center gap-5">
-          <UserMenuWithoutAvatar logoutFunction={logout} />
+          {/* shopping cart */}
+          <CartBtn itemsQty={cart?.totalItemQty} />
+
+          {user && (
+            <UserMenuWithAvatar userData={user} />
+          )}
         </div>
       </InnerContainer>
     </header>

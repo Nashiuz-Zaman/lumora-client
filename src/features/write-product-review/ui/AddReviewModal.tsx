@@ -6,7 +6,7 @@ import { useForm, Controller } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
 import { useModal } from "@/shared/lib/hooks/use-modal";
-import { useAuthState } from "@/features/authentication";
+import { useAuthUserState } from "@/entities/user";
 import { usePostReviewMutation } from "@/entities/review/client";
 // utils
 import { showToast } from "@/shared/lib/utils";
@@ -34,7 +34,7 @@ export const AddReviewModal = ({
   productId,
   refetch,
 }: IAddReviewModalProps) => {
-  const { user } = useAuthState();
+  const { user } = useAuthUserState();
   const router = useRouter();
   const { openModal, closeModal, isModalOpen } = useModal();
   const [buttonContainer, setButtonContainer] = useState<HTMLElement | null>(
