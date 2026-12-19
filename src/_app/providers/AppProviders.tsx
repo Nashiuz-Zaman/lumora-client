@@ -6,7 +6,7 @@ import { DemoNoticeModal } from "@/shared/ui/modals/DemoNoticeModal";
 import { ProductQuickViewModal } from "@/features/product-quick-view";
 import type { ICategoryTreeItem } from "@/entities/category";
 import { ReduxProvider } from "./ReduxProvider";
-import { AuthStateProvider } from "./AuthStateProvider";
+import { AuthUserProvider } from "@/entities/user";
 import { CartStateProvider } from "./CartStateProvider";
 import { RefsProvider } from "./RefProvider";
 
@@ -18,7 +18,7 @@ interface AppProvidersProps {
 export function AppProviders({ children, categoryTree }: AppProvidersProps) {
   return (
     <ReduxProvider initialCategoryTree={categoryTree}>
-      <AuthStateProvider>
+      <AuthUserProvider>
         <CartStateProvider>
           <RefsProvider>
             <ToastContainer
@@ -42,7 +42,7 @@ export function AppProviders({ children, categoryTree }: AppProvidersProps) {
             {children}
           </RefsProvider>
         </CartStateProvider>
-      </AuthStateProvider>
+      </AuthUserProvider>
     </ReduxProvider>
   );
 }

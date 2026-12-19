@@ -2,10 +2,10 @@
 
 import { createContext, ReactNode } from "react";
 import { UserRoles } from "@/entities/user";
-import { useGetCurrentUserQuery } from "@/features/authentication";
+import { useGetCurrentUserQuery } from "@/features/login";
 import type { IUserPopulated } from "@/entities/user";
 
-export interface IAuthStateContext {
+export interface IAuthUserContext {
   user: Partial<IUserPopulated> | null;
   isLoading: boolean;
   role?: string;
@@ -14,9 +14,9 @@ export interface IAuthStateContext {
   isSuperAdmin: boolean;
 }
 
-export const AuthStateContext = createContext<IAuthStateContext | null>(null);
+export const AuthUserContext = createContext<IAuthUserContext | null>(null);
 
-export const AuthStateProvider = ({ children }: { children: ReactNode }) => {
+export const AuthUserProvider = ({ children }: { children: ReactNode }) => {
   // Let RTK Query be the single source of truth
   const { data, isLoading, isError } = useGetCurrentUserQuery(undefined, {
     refetchOnReconnect: true,
@@ -29,7 +29,7 @@ export const AuthStateProvider = ({ children }: { children: ReactNode }) => {
   const isAdmin = role === UserRoles.admin;
   const isSuperAdmin = role === UserRoles.superAdmin;
 
-  const value: IAuthStateContext = {
+  const value: IAuthUserContext = {
     user,
     isLoading: isLoading,
     role,
@@ -38,5 +38,5 @@ export const AuthStateProvider = ({ children }: { children: ReactNode }) => {
     isSuperAdmin,
   };
 
-  return <AuthStateContext value={value}>{children}</AuthStateContext>;
+  return <AuthUserContext value={value}>{children}</AuthUserContext>;
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { LeftColumnContent } from "@/features/authentication";
+import { LeftColumnContent } from "./LeftColumnContent";
 import { ReactNode } from "react";
 
 const authImages = [

@@ -4,7 +4,7 @@ import { ReactNode, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useCurrentUrlPath } from "@/shared/lib";
 import type { IRole } from "@/entities/user";
-import { useAuthState } from "@/features/authentication";
+import { useAuthUserState } from "@/entities/user";
 import { UserRoles } from "@/entities/user";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 
@@ -20,7 +20,7 @@ export const ProtectedRouteProvider = ({
   const router = useRouter();
   const { fullUrl } = useCurrentUrlPath();
 
-  const { user, isLoading } = useAuthState();
+  const { user, isLoading } = useAuthUserState();
 
   useEffect(() => {
     if (isLoading) return;

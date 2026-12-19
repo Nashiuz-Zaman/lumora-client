@@ -3,15 +3,11 @@
 // Components
 import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import {
-  UserMenuWithoutAvatar,
-  useAuthMethods,
-} from "@/features/authentication";
+import { UserMenuWithoutAvatar } from "@/widgets/header";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useEffect, useRef } from "react";
 
 export const AdminHeader = () => {
-  const { logout } = useAuthMethods();
   const adminHeaderRef = useRef(null);
   const mobileBtnPlaceholdrRef = useRef(null);
   const { setRefs } = useRefState();
@@ -52,7 +48,7 @@ export const AdminHeader = () => {
 
         {/* User menu */}
         <div className="flex items-center gap-5">
-          <UserMenuWithoutAvatar logoutFunction={logout} />
+          <UserMenuWithoutAvatar />
         </div>
       </InnerContainer>
     </header>

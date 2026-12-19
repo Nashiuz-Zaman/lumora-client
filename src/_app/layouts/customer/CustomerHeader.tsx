@@ -4,15 +4,15 @@
 import { CartBtn } from "@/shared/ui/buttons/CartBtn";
 import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { useAuthMethods, useAuthState, UserMenuWithAvatar } from "@/features/authentication";
+import { UserMenuWithAvatar } from "@/widgets/header";
+import { useAuthUserState } from "@/entities/user";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useCartState } from "@/entities/cart/client";
 import { useEffect, useRef } from "react";
 
 export const CustomerHeader = () => {
-  const { logout } = useAuthMethods();
   const customerHeaderRef = useRef(null);
-  const { user } = useAuthState();
+  const { user } = useAuthUserState();
   const { cart } = useCartState();
   const mobileBtnPlaceholdrRef = useRef(null);
   const { setRefs } = useRefState();
@@ -59,7 +59,7 @@ export const CustomerHeader = () => {
           <CartBtn itemsQty={cart?.totalItemQty} />
 
           {user && (
-            <UserMenuWithAvatar userData={user} logoutFunction={logout} />
+            <UserMenuWithAvatar userData={user} />
           )}
         </div>
       </InnerContainer>
