@@ -12,17 +12,15 @@ import {
 import {
   UserMenuWithoutAvatar,
   UserMenuWithAvatar,
-  useAuthMethods,
-  useAuthState,
-} from "@/features/authentication";
+} from "@/widgets/header";
+import { useAuthUserState } from "@/entities/user";
 import type { ISearchbarResultProduct } from "@/entities/product";
 import { useLazySearchInSearchbarQuery } from "@/features/manage-products";
 import { UserRoles } from "@/entities/user";
 import { useCartState } from "@/entities/cart/client";
 
 export const HeaderSearchAvatarAuthOptions = () => {
-  const { logout } = useAuthMethods();
-  const { user } = useAuthState();
+  const { user } = useAuthUserState();
   const { cart } = useCartState();
   const isMinSm = useMediaQuery(BREAKPOINTS.min["sm"]!);
   const [mounted, setMounted] = useState(false);
@@ -111,9 +109,9 @@ export const HeaderSearchAvatarAuthOptions = () => {
             </div>
           ) : (
             <>
-              {isAdmin && <UserMenuWithoutAvatar logoutFunction={logout} />}
+              {isAdmin && <UserMenuWithoutAvatar />}
               {isCustomer && user && (
-                <UserMenuWithAvatar userData={user} logoutFunction={logout} />
+                <UserMenuWithAvatar userData={user} />
               )}
             </>
           )}
