@@ -4,7 +4,6 @@ export {
   useBlockCustomersMutation,
   useUnblockCustomersMutation,
   useDeleteCustomersMutation,
-  useSignupCustomerMutation,
   useUpdateCustomerAddressMutation,
   useUpdateCustomerBasicInfoMutation,
   useUpdateCustomerPasswordFromSettingsMutation,

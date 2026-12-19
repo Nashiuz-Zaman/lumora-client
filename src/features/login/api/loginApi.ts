@@ -1,19 +1,8 @@
 import type { IApiResponse } from "@/shared";
-import type { IUserPopulated } from "@/entities/user";
+import type { IGoogleUser, IUserPopulated } from "@/entities/user";
 import { baseApiSlice } from "@/shared/api/baseApi";
-import type { IGoogleUser } from "../model/useAuthMethods";
-import { TAppDispatch } from "@/_app";
-
-// ----------
-// Types
-// ----------
-export interface ILocalLoginRequest {
-  email: string;
-  password: string;
-}
-type TApiUserResponse = IApiResponse<{
-  user: Partial<IUserPopulated>;
-}>;
+import type { TAppDispatch } from "@/_app";
+import type { ILocalLoginRequest, TApiUserResponse } from "./loginApi.types";
 
 // ----------
 // Cache Seeder
@@ -23,7 +12,7 @@ const seedCurrentUser = (
   user: Partial<IUserPopulated>,
 ) => {
   dispatch(
-    authApiSlice.util.upsertQueryData("getCurrentUser", undefined, {
+    loginApiSlice.util.upsertQueryData("getCurrentUser", undefined, {
       success: true,
       status: "success",
       data: { user },
@@ -60,7 +49,7 @@ const handleLoginSuccess = async (
 // ----------
 // API Slice
 // ----------
-export const authApiSlice = baseApiSlice.injectEndpoints({
+export const loginApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({
     localLogin: builder.mutation<TApiUserResponse, ILocalLoginRequest>({
       query: (data) => ({
@@ -91,24 +80,6 @@ export const authApiSlice = baseApiSlice.injectEndpoints({
       }),
       providesTags: ["User"],
     }),
-
-    logout: builder.mutation<IApiResponse, void>({
-      query: () => ({
-        url: "/auth/logout",
-        method: "GET",
-      }),
-      invalidatesTags: ["User", "Cart"],
-      async onQueryStarted(_, { dispatch, queryFulfilled }) {
-        try {
-          await queryFulfilled;
-
-          // Clear all RTK Query cache
-          dispatch(authApiSlice.util.resetApiState());
-        } catch (err) {
-          console.error("Logout request failed:", err);
-        }
-      },
-    }),
   }),
   overrideExisting: "throw",
 });
@@ -120,5 +91,4 @@ export const {
   useLocalLoginMutation,
   useSocialLoginMutation,
   useGetCurrentUserQuery,
-  useLogoutMutation,
-} = authApiSlice;
+} = loginApiSlice;
