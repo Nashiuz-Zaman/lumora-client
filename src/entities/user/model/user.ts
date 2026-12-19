@@ -30,3 +30,12 @@ export interface IUser extends IUserBasic {
 export interface IUserPopulated extends IUser {
   role: IRole;
 }
+
+// ---------------------------------------------------------
+// GOOGLE USER
+// ---------------------------------------------------------
+export interface IGoogleUser {
+  name: IUser["name"];
+  email: IUser["email"];
+  image: IUser["image"];
+}
