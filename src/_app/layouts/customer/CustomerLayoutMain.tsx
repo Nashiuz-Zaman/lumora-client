@@ -3,9 +3,11 @@
 // Core
 import { ReactNode, useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { CustomerHeader } from "./CustomerHeader";
-import MobileCustomerSideNavbar from "./MobileCustomerSideNavbar";
-import CustomerSideNavbar from "./CustomerSideNavbar";
+
+// Components
+import { CustomerHeader } from "@/widgets/customer";
+import { MobileCustomerSideNavbar } from "@/widgets/customer";
+import { CustomerSideNavbar } from "@/widgets/customer";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useGetCustomerProfileDataQuery } from "@/features/manage-customer-account";

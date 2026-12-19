@@ -24,7 +24,7 @@ export const AdminHeader = () => {
     setRefs((prev) =>
       !prev.mobileBtnRef
         ? { ...prev, mobileBtnPlaceholder: mobileBtnPlaceholdrRef }
-        : prev
+        : prev,
     );
 
     return () => setRefs((prev) => ({ ...prev, mobileBtnPlaceholder: null }));
