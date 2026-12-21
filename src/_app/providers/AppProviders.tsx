@@ -6,7 +6,7 @@ import { DemoNoticeModal } from "@/shared/ui/modals/DemoNoticeModal";
 import { ProductQuickViewModal } from "@/features/product-quick-view";
 import type { ICategoryTreeItem } from "@/entities/category";
 import { ReduxProvider } from "./ReduxProvider";
-import { AuthUserProvider } from "@/entities/user";
+import { AuthUserProvider } from "./authUserProvider";
 import { CartStateProvider } from "./CartStateProvider";
 import { RefsProvider } from "./RefProvider";
 

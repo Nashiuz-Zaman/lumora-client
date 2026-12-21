@@ -1,7 +1,7 @@
 "use client";
 
 import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
-import { SignupForm } from "@/features/signup";
+import { SignupForm } from "@/features/auth";
 
 export const SignupPage = () => (
   <div className="flex items-center justify-center p-8">

@@ -1,4 +1,6 @@
 export { AppProviders } from "./providers/AppProviders";
+export { AuthUserProvider } from "./providers/authUserProvider";
+export { AuthUserContext } from "@/entities/user";
 export { ReduxProvider } from "./providers/ReduxProvider";
 export { CartStateProvider } from "./providers/CartStateProvider";
 export type { ICartStateProviderProps } from "./providers/CartStateProvider";
