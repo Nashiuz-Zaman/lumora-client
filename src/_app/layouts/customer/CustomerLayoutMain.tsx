@@ -5,16 +5,18 @@ import { ReactNode, useEffect } from "react";
 import { useDispatch } from "react-redux";
 
 // Components
-import { CustomerHeader } from "@/widgets/customer";
-import { MobileCustomerSideNavbar } from "@/widgets/customer";
-import { CustomerSideNavbar } from "@/widgets/customer";
+import {
+  CustomerHeader,
+  CustomerSideNavbar,
+  MobileCustomerSideNavbar,
+} from "./ui";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
-import { useGetCustomerProfileDataQuery } from "@/features/manage-customer-account";
+import { useGetCustomerProfileDataQuery } from "@/features/customer/manage-customer-account";
 import {
   setCustomerProfileData,
   setIsCustomerProfileLoading,
-} from "@/features/manage-customer-account";
+} from "@/features/customer/manage-customer-account";
 
 export const CustomerLayoutMain = ({ children }: { children: ReactNode }) => {
   const { refs } = useRefState();
