@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { AccordionVertical } from "@/shared/ui/AccordionVertical";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { InputFieldMinMax } from "@/shared/ui/InputFieldMinMax";
 import { CloseIcon } from "@/shared/ui/icons/CloseIcon";
-import type { ISearchFiltersProps } from "../model/types";
+import type { ISearchFiltersProps } from "../model/product-search";
+import { BrandCheckboxList } from "./filters/BrandCheckboxList";
+import { CategoryFilter } from "./filters/CategoryFilter";
+import { PriceRangeFilter } from "./filters/PriceRangeFilter";
 
 export const MobileSearchFilters = ({
   categories,
@@ -25,7 +27,6 @@ export const MobileSearchFilters = ({
   return (
     <div className="block xl:hidden w-full border-b border-zinc-200">
       {/* Toggle button */}
-
       <div className="pb-3 flex justify-between items-center">
         <span className="font-semibold text-lg">Filters</span>
         <button
@@ -57,17 +58,7 @@ export const MobileSearchFilters = ({
               duration="200ms"
             >
               <div className="mt-2">
-                <InputFieldMinMax
-                  min={0}
-                  max={50000}
-                  prefix="$"
-                  labelMin="Min Price"
-                  labelMax="Max Price"
-                  onChange={(minVal, maxVal) => {
-                    setValue("priceMin", minVal);
-                    setValue("priceMax", maxVal);
-                  }}
-                />
+                <PriceRangeFilter setValue={setValue} />
               </div>
             </AccordionVertical>
           </div>
@@ -87,55 +78,14 @@ export const MobileSearchFilters = ({
               duration="200ms"
             >
               <div className="mt-2 space-y-2">
-                {categories.map((cat) => {
-                  const allSubChecked = cat.subCategories.every(
-                    (sub) => watchedValues.subCategory[sub.slug],
-                  );
-                  const someSubChecked = cat.subCategories.some(
-                    (sub) => watchedValues.subCategory[sub.slug],
-                  );
-
-                  return (
-                    <div key={cat.topCategory.slug} className="pl-2">
-                      {/* Top category with checkbox */}
-                      <label className="flex items-center gap-2 font-medium">
-                        <input
-                          type="checkbox"
-                          checked={allSubChecked || someSubChecked}
-                          onChange={(e) => {
-                            const checked = e.target.checked;
-                            cat.subCategories.forEach((sub) =>
-                              setValue(`subCategory.${sub.slug}`, checked),
-                            );
-                          }}
-                        />
-                        {cat.topCategory.title}
-                      </label>
-
-                      {/* Subcategories */}
-                      <div className="pl-6 mt-1 space-y-1">
-                        {cat.subCategories.map((sub) => (
-                          <label
-                            key={sub.slug}
-                            className="flex items-center gap-2"
-                          >
-                            <input
-                              type="checkbox"
-                              checked={!!watchedValues.subCategory[sub.slug]}
-                              onChange={(e) =>
-                                setValue(
-                                  `subCategory.${sub.slug}`,
-                                  e.target.checked,
-                                )
-                              }
-                            />
-                            {sub.title}
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
+                {categories.map((cat) => (
+                  <CategoryFilter
+                    key={cat.topCategory.slug}
+                    category={cat}
+                    watchedValues={watchedValues}
+                    setValue={setValue}
+                  />
+                ))}
               </div>
             </AccordionVertical>
           </div>
@@ -155,22 +105,14 @@ export const MobileSearchFilters = ({
               duration="200ms"
             >
               <div className="mt-2 space-y-1">
-                {brands
-                  .slice(0, expandedBrands ? brands.length : 5)
-                  .map((brand) => (
-                    <label key={brand} className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={!!watchedValues.brand[brand]}
-                        onChange={(e) =>
-                          setValue(`brand.${brand}`, e.target.checked)
-                        }
-                      />
-                      {brand}
-                    </label>
-                  ))}
+                <BrandCheckboxList
+                  brands={brands.slice(0, expandedBrands ? brands.length : 5)}
+                  watchedValues={watchedValues}
+                  setValue={setValue}
+                />
                 {brands.length > 5 && (
-                  <ButtonBtn noPadding={true}
+                  <ButtonBtn
+                    noPadding={true}
                     type="button"
                     className="text-sm text-primary font-medium hover:underline"
                     onClick={() => setExpandedBrands((prev) => !prev)}

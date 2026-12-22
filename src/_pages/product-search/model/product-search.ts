@@ -1,6 +1,15 @@
 import type { ICategoryTreeItem } from "@/entities/category";
-import type { ISearchProductQueriesForm } from "@/entities/product";
 import type { UseFormSetValue } from "react-hook-form";
+
+export interface ISearchProductQueriesForm {
+  page: number;
+  sort: string;
+  search: string;
+  subCategory: Record<string, boolean>;
+  brand: Record<string, boolean>;
+  priceMin: number;
+  priceMax: number;
+}
 
 export interface ISearchFiltersProps {
   categories: ICategoryTreeItem[];

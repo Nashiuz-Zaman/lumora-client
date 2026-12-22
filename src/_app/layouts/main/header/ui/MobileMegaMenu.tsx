@@ -9,13 +9,13 @@ import { CloseBtn } from "@/shared/ui/buttons/CloseBtn";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { MenuBtn } from "@/shared/ui/buttons/MenuBtn";
 
-import { useProductSearchParamsManagement } from "@/features/products/product-search";
+import { useProductSearchNavigation } from "@/features/product-search";
 import { IMegaMenuProps } from "../model/types";
 
 export const MobileMegaMenu = ({ categories }: IMegaMenuProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-  const { handleCategoryClick } = useProductSearchParamsManagement();
+  const { handleCategoryClick } = useProductSearchNavigation();
 
   const toggleCategory = (index: number) => {
     setExpandedIndex((prev) => (prev === index ? null : index));

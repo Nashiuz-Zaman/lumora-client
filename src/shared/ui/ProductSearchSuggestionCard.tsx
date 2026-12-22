@@ -3,20 +3,20 @@
 import Link from "next/link";
 import Image from "next/image";
 
-interface ISearchbarProductCardProps {
+interface IProductSearchSuggestionCardProps {
   title: string;
   slug: string;
   src: string;
   onClick?: () => void;
 }
 
-export const SearchbarProductCard = ({
+export const ProductSearchSuggestionCard = ({
   title,
   slug,
   src,
 
   onClick = () => {},
-}: ISearchbarProductCardProps) => {
+}: IProductSearchSuggestionCardProps) => {
   return (
     <Link
       onClick={onClick}
@@ -34,7 +34,6 @@ export const SearchbarProductCard = ({
       </div>
 
       <p className="text-sm line-clamp-2 text-zinc-500">{title}</p>
-
     </Link>
   );
 };

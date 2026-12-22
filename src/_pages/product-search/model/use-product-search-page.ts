@@ -8,12 +8,13 @@ import { csvToBooleanRecord } from "@/shared/lib/utils";
 import { getQueryParamsFromSearchParams } from "@/shared/lib/utils";
 import { decompressBase64UrlToObject } from "@/shared/lib/utils";
 import { useEffect, useMemo, useRef } from "react";
-import { useSearchProductsQuery } from "@/entities/product/client";
+import { useSearchProductsQuery } from "@/entities/product";
 import { isEqual } from "lodash";
-import type { IDecompressedParams, ISearchProductQueriesForm } from "@/entities/product";
-import { buildProductSearchQueryParams } from "../lib/buildProductSearchQueryParams";
+import type { IDecompressedParams } from "@/entities/product";
+import { buildProductSearchQueryParams } from "@/features/product-search";
+import type { ISearchProductQueriesForm } from "./product-search";
 
-export const useProductSearchQueries = (
+export const useProductSearchPage = (
   resultsHeadingRef: React.RefObject<HTMLHeadingElement | null>,
 ) => {
   const searchParams = useSearchParams();
@@ -98,18 +99,42 @@ export const useProductSearchQueries = (
     }
   };
 
-  // 6. Manual Submit Logic
+  // 5. Manual Submit Logic
   const handleSubmit = form.handleSubmit((data) => {
     pushToUrl({ ...data, page: 1 });
   });
 
-  // 7. API Query Params
+  // 6. API Query Params
   const apiQueryParams = useMemo(() => {
     return buildProductSearchQueryParams(formParamsFromUrl);
   }, [formParamsFromUrl]);
 
-  // --- Fetch products ---
+  // 7. Fetch products
   const { data, isFetching } = useSearchProductsQuery(apiQueryParams);
+
+  const products = data?.data?.products ?? [];
+  const brands = data?.data?.brands ?? [];
+  const queryMeta = data?.data?.queryMeta;
+
+  // 8. View-model: pagination and results summary derived from queryMeta
+  const paginationSummary = useMemo(() => {
+    const page = queryMeta?.page ?? 1;
+    const limit = queryMeta?.limit ?? products.length;
+    const total = queryMeta?.total ?? products.length;
+    const totalPages = queryMeta?.totalPages ?? 0;
+
+    return { page, limit, total, totalPages };
+  }, [queryMeta, products.length]);
+
+  const resultsSummary = useMemo(() => {
+    if (products.length === 0) return "No products found";
+
+    const { page, limit, total } = paginationSummary;
+    const firstProductNumber = (page - 1) * limit + 1;
+    const lastProductNumber = Math.min(page * limit, total);
+
+    return `Showing ${firstProductNumber}–${lastProductNumber} of ${total} products`;
+  }, [paginationSummary, products.length]);
 
   return {
     watch: form.watch,
@@ -118,9 +143,11 @@ export const useProductSearchQueries = (
     changePage: (page: number) => {
       pushToUrl({ ...form.getValues(), page });
     },
-    products: data?.data?.products ?? [],
-    brands: data?.data?.brands ?? [],
-    queryMeta: data?.data?.queryMeta,
+    products,
+    brands,
+    queryMeta,
+    paginationSummary,
+    resultsSummary,
     isFetching,
   };
 };

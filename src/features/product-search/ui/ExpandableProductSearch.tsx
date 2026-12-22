@@ -5,11 +5,11 @@ import { createPortal } from "react-dom";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { CloseIcon } from "@/shared/ui/icons/CloseIcon";
 import { SearchIcon } from "@/shared/ui/icons/SearchIcon";
-import { HeaderProductsSearchbar } from "./HeaderProductsSearchbar";
+import { ProductSearchbar } from "./ProductSearchbar";
 import { AccordionHorizontal } from "@/shared/ui/AccordionHorizontal";
 import { AccordionVertical } from "@/shared/ui/AccordionVertical";
 
-interface IExpandableSearchPortalProps<T> {
+interface IExpandableProductSearchProps<T> {
   portalTargetId?: string;
   verticalAccordionClasses?: string;
   horizontalAccordionClasses?: string;
@@ -26,7 +26,7 @@ interface IExpandableSearchPortalProps<T> {
   modalClassName?: string;
 }
 
-export const ExpandableSearchPortal = <T,>({
+export const ExpandableProductSearch = <T,>({
   portalTargetId = "searchbar-portal-root",
   verticalAccordionClasses = "",
   horizontalAccordionClasses = "",
@@ -37,7 +37,7 @@ export const ExpandableSearchPortal = <T,>({
   renderResult,
   modalClassName = "",
   trigger,
-}: IExpandableSearchPortalProps<T>) => {
+}: IExpandableProductSearchProps<T>) => {
   const [showVertical, setShowVertical] = useState(false);
   const [showHorizontal, setShowHorizontal] = useState(false);
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
@@ -84,7 +84,8 @@ export const ExpandableSearchPortal = <T,>({
   return (
     <>
       {/* Toggle Button */}
-      <ButtonBtn noPadding={true}
+      <ButtonBtn
+        noPadding={true}
         onClick={showVertical ? handleClose : handleOpen}
         className={`text-primary ${buttonClasses}`}
         aria-label="Toggle Search"
@@ -112,7 +113,7 @@ export const ExpandableSearchPortal = <T,>({
               duration={accordionDuration}
               className={horizontalAccordionClasses}
             >
-              <HeaderProductsSearchbar<T>
+              <ProductSearchbar<T>
                 className={searchbarClasses}
                 results={results}
                 renderResult={renderResult}

@@ -7,7 +7,7 @@ import { useDebouncedCallback } from "@/shared/lib";
 import { useClickOutside } from "@/shared/lib";
 import { useRouter } from "next/navigation";
 
-interface ISearchbarProps<T> {
+export interface IProductSearchbarProps<T> {
   className?: string;
   showIcon?: boolean;
   modalClassName?: string;
@@ -21,7 +21,7 @@ interface ISearchbarProps<T> {
   ) => React.ReactNode;
 }
 
-export const HeaderProductsSearchbar = <T,>({
+export const ProductSearchbar = <T,>({
   className = "",
   showIcon = true,
   modalClassName = "",
@@ -29,7 +29,7 @@ export const HeaderProductsSearchbar = <T,>({
   trigger,
   results: parentResults,
   renderResult,
-}: ISearchbarProps<T>) => {
+}: IProductSearchbarProps<T>) => {
   const [searchText, setSearchText] = useState("");
   const router = useRouter();
   const [results, setResults] = useState<T[]>(parentResults || []);
@@ -111,7 +111,8 @@ export const HeaderProductsSearchbar = <T,>({
         />
 
         {showIcon && (
-          <ButtonBtn noPadding={true}
+          <ButtonBtn
+            noPadding={true}
             aria-label="Search products button"
             type="submit"
             className="text-inherit"

@@ -3,19 +3,19 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CartBtn } from "@/shared/ui/buttons/CartBtn";
-import { SearchbarProductCard } from "@/shared/ui/SearchbarProductCard";
+import { ProductSearchSuggestionCard } from "@/shared/ui/ProductSearchSuggestionCard";
 import { BREAKPOINTS, useMediaQuery } from "@/shared/lib";
 import {
-  ExpandableSearchPortal,
-  HeaderProductsSearchbar,
-} from "@/features/products/product-search";
+  ExpandableProductSearch,
+  ProductSearchbar,
+} from "@/features/product-search";
 import { UserMenuWithoutAvatar } from "./UserMenuWithoutAvatar";
 import { UserMenuWithAvatar } from "./UserMenuWithAvatar";
 import { useAuthUserState } from "@/entities/user";
 import type { ISearchbarResultProduct } from "@/entities/product";
-import { useLazySearchInSearchbarQuery } from "@/features/products/manage-products";
+import { useLazySearchProductSuggestionsQuery } from "@/entities/product";
 import { UserRoles } from "@/entities/user";
-import { useCartState } from "@/entities/cart/client";
+import { useCartState } from "@/entities/cart";
 
 export const HeaderSearchAvatarAuthOptions = () => {
   const { user } = useAuthUserState();
@@ -42,7 +42,7 @@ export const HeaderSearchAvatarAuthOptions = () => {
 
   // 2. Search Logic
   const [triggerSearch, { data, isFetching, isSuccess }] =
-    useLazySearchInSearchbarQuery();
+    useLazySearchProductSuggestionsQuery();
 
   const results = useMemo(
     () => (!isFetching && isSuccess && data?.data?.products) || [],
@@ -54,7 +54,7 @@ export const HeaderSearchAvatarAuthOptions = () => {
     _index: number,
     onClick: () => void,
   ): React.ReactNode => (
-    <SearchbarProductCard
+    <ProductSearchSuggestionCard
       onClick={onClick}
       title={item.title}
       slug={item?.slug}
@@ -66,7 +66,7 @@ export const HeaderSearchAvatarAuthOptions = () => {
     <>
       {/* Desktop search bar */}
       {mounted && isMinSm && (
-        <HeaderProductsSearchbar<ISearchbarResultProduct>
+        <ProductSearchbar<ISearchbarResultProduct>
           results={results}
           renderResult={renderResult}
           showIcon
@@ -79,7 +79,7 @@ export const HeaderSearchAvatarAuthOptions = () => {
       <div className="ml-auto flex items-center gap-4">
         {/* Mobile expandable search */}
         {mounted && isMinSm === false && (
-          <ExpandableSearchPortal
+          <ExpandableProductSearch
             portalTargetId="header-search-mobile-screen"
             buttonClasses="text-xl"
             horizontalAccordionClasses="mb-5 xl:pb-6"

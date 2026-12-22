@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useClickOutside } from "@/shared/lib";
 import type { IUserPopulated } from "@/entities/user";
 import { AccountMenuToggleButton } from "./AccountMenuToggleButton";
-import { LogoutBtn } from "@/features/customer/logout";
+import { LogoutBtn } from "@/features/logout";
 
 type TUserMenuWithAvatarProps = {
   userData: Partial<IUserPopulated>;

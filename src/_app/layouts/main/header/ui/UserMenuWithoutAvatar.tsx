@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AccountMenuToggleButton } from "./AccountMenuToggleButton";
-import { LogoutBtn } from "@/features/customer/logout";
+import { LogoutBtn } from "@/features/logout";
 import { ThreeDotIcon } from "@/shared/ui/icons/ThreeDotIcon";
 import { useClickOutside } from "@/shared/lib";
 

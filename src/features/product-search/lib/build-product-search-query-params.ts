@@ -2,11 +2,21 @@ import { ProductSortOptions } from "@/entities/product";
 import { cleanObject } from "@/shared/lib/utils";
 import { compressObjectToBase64Url } from "@/shared/lib/utils";
 import { booleanRecordToCsv } from "@/shared/lib/utils";
-import type { ISearchProductQueriesForm, IDecompressedParams } from "@/entities/product";
+import type { IDecompressedParams } from "@/entities/product";
 import type { IMultipleResourceQueryParams } from "@/shared";
 
+export interface IProductSearchQueryValues {
+  subCategory?: Record<string, boolean>;
+  brand?: Record<string, boolean>;
+  priceMin?: number;
+  priceMax?: number;
+  sort?: string;
+  page?: number;
+  search?: string;
+}
+
 export const buildProductSearchQueryParams = (
-  values: Partial<ISearchProductQueriesForm>,
+  values: IProductSearchQueryValues,
   form?: boolean,
 ): IMultipleResourceQueryParams => {
   const {

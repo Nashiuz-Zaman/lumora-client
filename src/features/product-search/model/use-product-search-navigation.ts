@@ -2,9 +2,9 @@ import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import type { ICategoryTreeItem } from "@/entities/category";
 import { buildUrlWithParams } from "@/shared/lib/utils";
-import { buildProductSearchQueryParams } from "../lib/buildProductSearchQueryParams";
+import { buildProductSearchQueryParams } from "../lib/build-product-search-query-params";
 
-type TCategoryInput =
+export type TProductSearchCategoryInput =
   | { type: "subs"; subSlugs: string[] }
   | {
       type: "top";
@@ -15,14 +15,14 @@ type TCategoryInput =
 /**
  * Hook for managing product search params and navigation
  */
-export const useProductSearchParamsManagement = () => {
+export const useProductSearchNavigation = () => {
   const router = useRouter();
 
   /**
-   * Returns a comma separated string of selected Sub Categories
+   * Returns a boolean record of selected Sub Categories
    */
   const buildSubCategoryBooleanRecord = useCallback(
-    (args: TCategoryInput): Record<string, boolean> => {
+    (args: TProductSearchCategoryInput): Record<string, boolean> => {
       let subCategorySlugs: string[] = [];
 
       if (args.type === "subs") {
@@ -56,7 +56,7 @@ export const useProductSearchParamsManagement = () => {
    * Handle category click and navigate to search page
    */
   const handleCategoryClick = useCallback(
-    (input: TCategoryInput) => {
+    (input: TProductSearchCategoryInput) => {
       const subCategory = buildSubCategoryBooleanRecord(input);
 
       const queryParams = buildProductSearchQueryParams({

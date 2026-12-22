@@ -1,17 +1,15 @@
 "use client";
 
-import {
-  MobileSearchFilters,
-  SearchFilters,
-  useProductSearchQueries,
-} from "@/features/product-search";
 import { QuickViewProductCard } from "@/features/product-quick-view";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { Pagination } from "@/shared/ui/Pagination";
 import { SortDropdown } from "@/shared/ui/SortDropdown";
-import { useGetCategoryTreeQuery } from "@/entities/category/client";
+import { useGetCategoryTreeQuery } from "@/entities/category";
 import { ProductSortOptions } from "@/entities/product";
 import { useRef } from "react";
+import { useProductSearchPage } from "../model/use-product-search-page";
+import { MobileSearchFilters } from "./MobileSearchFilters";
+import { SearchFilters } from "./SearchFilters";
 
 export const ProductSearchPage = () => {
   const resultsHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -22,21 +20,15 @@ export const ProductSearchPage = () => {
     brands,
     products,
     isFetching,
-    queryMeta,
+    paginationSummary,
     changePage,
     watch,
-  } = useProductSearchQueries(resultsHeadingRef);
+    resultsSummary,
+  } = useProductSearchPage(resultsHeadingRef);
 
   const watchedValues = watch();
 
   if (!categories) return null;
-
-  const total = queryMeta?.total ?? products.length;
-  const page = queryMeta?.page ?? 1;
-  const limit = queryMeta?.limit ?? products.length;
-  const totalPages = queryMeta?.totalPages ?? 0;
-  const firstProductNumber = products.length > 0 ? (page - 1) * limit + 1 : 0;
-  const lastProductNumber = Math.min(page * limit, total);
 
   return (
     <InnerContainer className="my-10 3xl:my-14">
@@ -72,7 +64,6 @@ export const ProductSearchPage = () => {
           />
 
           <div className="flex flex-col gap-4">
-            {/* ------------------- */}
             {/* Results Summary */}
             <div className="text-sm">
               <h2
@@ -81,11 +72,7 @@ export const ProductSearchPage = () => {
               >
                 Results
               </h2>
-              <p className="text-zinc-500">
-                {products.length > 0
-                  ? `Showing ${firstProductNumber}–${lastProductNumber} of ${total} products`
-                  : "No products found"}
-              </p>
+              <p className="text-zinc-500">{resultsSummary}</p>
             </div>
 
             {/* Products Grid */}
@@ -103,10 +90,10 @@ export const ProductSearchPage = () => {
             </div>
 
             {/* Pagination */}
-            {totalPages > 0 && (
+            {paginationSummary.totalPages > 0 && (
               <Pagination
-                currentPage={page}
-                totalPages={totalPages}
+                currentPage={paginationSummary.page}
+                totalPages={paginationSummary.totalPages}
                 setCurrentPage={changePage}
                 className="mt-auto pt-7"
               />

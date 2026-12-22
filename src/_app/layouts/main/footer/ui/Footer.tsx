@@ -4,10 +4,10 @@ import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import LogoSocials from "./LogoSocials";
 import NavAddress from "./NavAddress";
 import Link from "next/link";
-import { useGetCategoryTreeQuery } from "@/entities/category/client";
-import { useProductSearchParamsManagement } from "@/features/products/product-search";
+import { useGetCategoryTreeQuery } from "@/entities/category";
+import { useProductSearchNavigation } from "@/features/product-search";
 import { socialMediaLinks } from "../config/footerData";
-import { NewsletterSubscription } from "@/features/content/subscribe-to-newsletter";
+import { NewsletterSubscription } from "@/features/subscribe-to-newsletter";
 import { Icon } from "@iconify/react";
 
 type FooterLinkGroupProps = {
@@ -67,7 +67,7 @@ export const Footer = () => {
   const year = new Date().getFullYear();
 
   const { data: categoryTree } = useGetCategoryTreeQuery();
-  const { handleCategoryClick } = useProductSearchParamsManagement();
+  const { handleCategoryClick } = useProductSearchNavigation();
 
   const categoryLinks: TFooterLink[] =
     categoryTree?.flatMap((item) =>

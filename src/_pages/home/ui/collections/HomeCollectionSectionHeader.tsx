@@ -6,7 +6,7 @@ import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
 import { SectionHeading } from "@/shared/ui/SectionHeading";
 import { SectionTagline } from "@/shared/ui/SectionTagline";
 import type { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
-import { useProductSearchParamsManagement } from "@/features/products/product-search";
+import { useProductSearchNavigation } from "@/features/product-search";
 import type { ICategoryTreeItem } from "@/entities/category";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 
@@ -27,7 +27,7 @@ export const HomeCollectionSectionHeader = ({
   categoryTree,
   className = "",
 }: IHomeCollectionSectionHeaderProps) => {
-  const { handleCategoryClick } = useProductSearchParamsManagement();
+  const { handleCategoryClick } = useProductSearchNavigation();
 
   return (
     <div className={`mb-6 flex items-start text-left ${className}`}>

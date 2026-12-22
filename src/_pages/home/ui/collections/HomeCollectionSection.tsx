@@ -1,7 +1,7 @@
 import { CenterContainer } from "@/shared/ui/containers/CenterContainer";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import type { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
-import { ProductQuickViewSwiper } from "@/features/products/product-quick-view";
+import { ProductQuickViewSwiper } from "@/features/product-quick-view";
 import { getHomeCollectionProducts } from "../../api/get-home-collection-products.server";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import type { TPopulatedProductInCollectionWithReviewStats } from "@/entities/product-collection";

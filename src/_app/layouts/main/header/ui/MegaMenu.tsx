@@ -10,11 +10,11 @@ import { FeaturedProductCard } from "./FeaturedProductCard";
 import { IMegaMenuProps } from "../model/types";
 
 // Hooks
-import { useProductSearchParamsManagement } from "@/features/products/product-search";
+import { useProductSearchNavigation } from "@/features/product-search";
 import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
 
 export const MegaMenu = ({ categories }: IMegaMenuProps) => {
-  const { handleCategoryClick } = useProductSearchParamsManagement();
+  const { handleCategoryClick } = useProductSearchNavigation();
 
   return (
     <nav className="hidden xl:block w-full bg-white">
