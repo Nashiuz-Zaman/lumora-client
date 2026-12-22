@@ -10,7 +10,7 @@ import { AboutProduct } from "./AboutProduct";
 // types
 import type { IVariant } from "@/entities/product";
 import type { IProductWithFullReviewsStats } from "@/entities/review";
-import { useCartState } from "@/entities/cart/client";
+import { useCartState } from "@/entities/cart";
 import { AddProductToCart } from "@/features/add-product-to-cart";
 
 interface IRightSideDetailsProps {

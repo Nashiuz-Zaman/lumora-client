@@ -21,7 +21,7 @@ import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
 import { useEffect, useRef, useState } from "react";
 import { IVariant } from "@/entities/product/lib/product-variant-utils";
 import type { IAddItemToCartRequest } from "@/features/add-product-to-cart";
-import { useCartState } from "@/entities/cart/client";
+import { useCartState } from "@/entities/cart";
 
 export const ProductQuickViewModal = () => {
   const router = useRouter();

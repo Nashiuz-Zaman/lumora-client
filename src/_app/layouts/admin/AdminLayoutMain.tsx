@@ -4,9 +4,11 @@
 import { ReactNode } from "react";
 
 // Components
-import { AdminHeader } from "@/widgets/admin";
-import { AdminSideNavbar } from "@/widgets/admin";
-import { MobileAdminSideNavbar } from "@/widgets/admin";
+import {
+  AdminHeader,
+  AdminSideNavbar,
+  MobileAdminSideNavbar,
+} from "./ui";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 

@@ -65,13 +65,3 @@ export interface IProductFormProps {
   mode?: "create" | "edit";
   product?: IProduct;
 }
-
-export interface ISearchProductQueriesForm {
-  page: number;
-  sort: string;
-  search: string;
-  subCategory: Record<string, boolean>;
-  brand: Record<string, boolean>;
-  priceMin: number;
-  priceMax: number;
-}

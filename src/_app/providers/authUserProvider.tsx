@@ -1,20 +1,12 @@
 "use client";
 
-import { createContext, ReactNode } from "react";
-import { UserRoles } from "@/entities/user";
-import { useGetCurrentUserQuery } from "@/features/login";
-import type { IUserPopulated } from "@/entities/user";
-
-export interface IAuthUserContext {
-  user: Partial<IUserPopulated> | null;
-  isLoading: boolean;
-  role?: string;
-  isAdmin: boolean;
-  isCustomer: boolean;
-  isSuperAdmin: boolean;
-}
-
-export const AuthUserContext = createContext<IAuthUserContext | null>(null);
+import type { ReactNode } from "react";
+import {
+  AuthUserContext,
+  UserRoles,
+  useGetCurrentUserQuery,
+} from "@/entities/user";
+import type { IAuthUserContext } from "@/entities/user";
 
 export const AuthUserProvider = ({ children }: { children: ReactNode }) => {
   // Let RTK Query be the single source of truth

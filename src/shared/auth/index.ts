@@ -1,0 +1,1 @@
+export { loginGoogle } from "./firebase";

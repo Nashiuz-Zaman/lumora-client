@@ -1,6 +1,6 @@
 "use client";
 
-import { useCartState } from "@/entities/cart/client";
+import { useCartState } from "@/entities/cart";
 import { CartIcon } from "@/shared/ui/icons/CartIcon";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 

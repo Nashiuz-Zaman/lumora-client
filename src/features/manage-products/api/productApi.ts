@@ -1,6 +1,6 @@
 import { baseApiSlice } from "@/shared/api/baseApi";
 import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
-import type { IGetProductsParams, IProduct, IUpdateProductArgs, ISearchbarResultProduct } from "@/entities/product";
+import type { IGetProductsParams, IProduct, IUpdateProductArgs } from "@/entities/product";
 import type { TPopulatedProductInCollection } from "@/entities/product-collection";
 import type { IProductWithFullReviewsStats } from "@/entities/review";
 
@@ -19,27 +19,6 @@ export const productsApiSlice = baseApiSlice.injectEndpoints({
       providesTags: (_result, _error, params) => [
         { type: "ProductsAdmin", id: JSON.stringify({ limit: 10, ...params }) },
       ],
-    }),
-
-    searchInSearchbar: builder.query<
-      IApiResponse<
-        TQueryDataWithQueryMeta<{
-          products: ISearchbarResultProduct[];
-        }>
-      >,
-      string
-    >({
-      query: (searchText) => ({
-        url: "/products/search",
-        method: "GET",
-        params: {
-          limitFields: "title,defaultImage,slug",
-          limit: 10,
-          page: 1,
-          search: searchText,
-        },
-      }),
-      keepUnusedDataFor: 0,
     }),
 
     getOneProductAdmin: builder.query<IApiResponse, string>({
@@ -127,7 +106,6 @@ export const {
   useUpdateProductMutation,
   useBulkDeleteProductsMutation,
   useGetProductsFromProductCollectionQuery,
-  useLazySearchInSearchbarQuery,
   useGetProductForCustomerQuery,
   useLazyGetProductForCustomerQuery,
 } = productsApiSlice;
