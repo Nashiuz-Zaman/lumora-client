@@ -22,7 +22,7 @@ import { showToast } from "@/shared/lib/utils";
 import type { UseFormSetError } from "react-hook-form";
 import type { ICustomerInfoFormValues } from "@/entities/order";
 import { DummyPaymentGuideModal } from "./DummyPaymentGuideModal";
-import { useCartState } from "@/entities/cart/client";
+import { useCartState } from "@/entities/cart";
 
 export const Checkout = () => {
   const { cart, isCartBusy } = useCartState();

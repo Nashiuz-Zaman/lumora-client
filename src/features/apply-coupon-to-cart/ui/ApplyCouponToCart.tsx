@@ -5,7 +5,7 @@ import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 import { InputField } from "@/shared/ui/InputField";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { useCartState } from "@/entities/cart/client";
+import { useCartState } from "@/entities/cart";
 
 interface IApplyCouponToCartProps {
   appliedCode: string | null;

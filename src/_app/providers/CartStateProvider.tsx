@@ -20,8 +20,8 @@ import type {
   IRemoveCartItemRequest,
   IUpdateCartQtyRequest,
 } from "@/features/manage-cart";
-import { CartStateContext } from "@/entities/cart/client";
-import type { ICartStateContext } from "@/entities/cart/client";
+import { CartStateContext } from "@/entities/cart";
+import type { ICartStateContext } from "@/entities/cart";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
 

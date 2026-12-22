@@ -4,7 +4,7 @@ import { CartItemCard } from "./CartItemCard";
 import { CartIcon } from "@/shared/ui/icons/CartIcon";
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { NoData } from "@/shared/ui/NoData";
-import { useCartState } from "@/entities/cart/client";
+import { useCartState } from "@/entities/cart";
 
 export const CartItemList = () => {
   const { cart, updateCartItemQuantity, removeCartItem, isCartBusy } =

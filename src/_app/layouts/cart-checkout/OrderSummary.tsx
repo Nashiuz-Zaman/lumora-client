@@ -2,10 +2,10 @@
 
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { LockIcon } from "@/shared/ui/icons/LockIcon";
-import { ApplyCouponToCart } from "@/features/cart/apply-coupon-to-cart";
+import { ApplyCouponToCart } from "@/features/apply-coupon-to-cart";
 import { formatPrice } from "@/shared/lib/utils";
 import { usePathname } from "next/navigation";
-import { useCartState } from "@/entities/cart/client";
+import { useCartState } from "@/entities/cart";
 
 export const OrderSummary = () => {
   const { cart } = useCartState();
