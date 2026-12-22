@@ -12,11 +12,11 @@ import {
 } from "./ui";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
-import { useGetCustomerProfileDataQuery } from "@/features/customer/manage-customer-account";
+import { useGetCustomerProfileDataQuery } from "@/features/manage-customer-account";
 import {
   setCustomerProfileData,
   setIsCustomerProfileLoading,
-} from "@/features/customer/manage-customer-account";
+} from "@/features/manage-customer-account";
 
 export const CustomerLayoutMain = ({ children }: { children: ReactNode }) => {
   const { refs } = useRefState();

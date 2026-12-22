@@ -9,7 +9,6 @@ export {
   useCreateProductMutation,
   useGetProductsAdminQuery,
   useLazyGetProductForCustomerQuery,
-  useLazySearchInSearchbarQuery,
   useGetProductsFromProductCollectionQuery,
   useUpdateProductMutation,
 } from "./api/productApi";
