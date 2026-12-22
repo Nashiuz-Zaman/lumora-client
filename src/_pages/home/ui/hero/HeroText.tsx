@@ -7,7 +7,7 @@ import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP);
 
-export const HeroCopy = ({ className = "" }: { className?: string }) => {
+export const HeroText = ({ className = "" }: { className?: string }) => {
   const container = useRef<HTMLHeadingElement>(null);
 
   useGSAP(
@@ -25,7 +25,7 @@ export const HeroCopy = ({ className = "" }: { className?: string }) => {
           duration: 0.3,
         });
     },
-    { scope: container }
+    { scope: container },
   );
 
   return (
