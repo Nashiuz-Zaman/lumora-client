@@ -8,14 +8,13 @@ export const HomePage = () => {
   return (
     <>
       <HeroBanner />
+      <TopBrandsSection />
 
       <Suspense>
         <HomeCategorySection />
       </Suspense>
 
       <HomeCollectionsSection />
-
-      <TopBrandsSection />
     </>
   );
 };
