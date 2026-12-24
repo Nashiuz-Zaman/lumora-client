@@ -3,17 +3,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CartBtn } from "@/shared/ui/buttons/CartBtn";
-import { ProductSearchSuggestionCard } from "@/shared/ui/ProductSearchSuggestionCard";
+import { ProductSearchSuggestionCard } from "./ProductSearchSuggestionCard";
 import { BREAKPOINTS, useMediaQuery } from "@/shared/lib";
-import {
-  ExpandableProductSearch,
-  ProductSearchbar,
-} from "@/features/product-search";
+import { ExpandableProductSearch } from "./ExpandableProductSearch";
+import { ProductSearchbar } from "./ProductSearchbar";
 import { UserMenuWithoutAvatar } from "./UserMenuWithoutAvatar";
 import { UserMenuWithAvatar } from "./UserMenuWithAvatar";
 import { useAuthUserState } from "@/entities/user";
 import type { ISearchbarResultProduct } from "@/entities/product";
-import { useLazySearchProductSuggestionsQuery } from "@/entities/product";
+import { useLazySearchProductSuggestionsQuery } from "../api/search-product-suggestions";
 import { UserRoles } from "@/entities/user";
 import { useCartState } from "@/entities/cart";
 

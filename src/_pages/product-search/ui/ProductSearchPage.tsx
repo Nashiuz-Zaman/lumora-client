@@ -7,7 +7,7 @@ import { SortDropdown } from "@/shared/ui/SortDropdown";
 import { useGetCategoryTreeQuery } from "@/entities/category";
 import { ProductSortOptions } from "@/entities/product";
 import { useRef } from "react";
-import { useProductSearchPage } from "../model/use-product-search-page";
+import { useProductSearchPage } from "../model/useProductSearchPage";
 import { MobileSearchFilters } from "./MobileSearchFilters";
 import { SearchFilters } from "./SearchFilters";
 

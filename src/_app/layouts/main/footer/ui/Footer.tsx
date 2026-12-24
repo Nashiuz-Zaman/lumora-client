@@ -5,7 +5,7 @@ import LogoSocials from "./LogoSocials";
 import NavAddress from "./NavAddress";
 import Link from "next/link";
 import { useGetCategoryTreeQuery } from "@/entities/category";
-import { useProductSearchNavigation } from "@/features/product-search";
+import { useProductSearchNavigation } from "@/entities/product";
 import { socialMediaLinks } from "../config/footerData";
 import { NewsletterSubscription } from "@/features/subscribe-to-newsletter";
 import { Icon } from "@iconify/react";

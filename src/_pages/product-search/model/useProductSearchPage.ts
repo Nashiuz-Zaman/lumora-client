@@ -11,7 +11,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useSearchProductsQuery } from "@/entities/product";
 import { isEqual } from "lodash";
 import type { IDecompressedParams } from "@/entities/product";
-import { buildProductSearchQueryParams } from "@/features/product-search";
+import { buildProductSearchQueryParams } from "@/entities/product";
 import type { ISearchProductQueriesForm } from "./product-search";
 
 export const useProductSearchPage = (

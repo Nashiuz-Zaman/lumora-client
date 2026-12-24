@@ -1,6 +1,6 @@
 import { baseApiSlice } from "@/shared/api/baseApi";
 import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
-import type { ISearchbarResultProduct } from "./searchbar-product-response";
+import type { ISearchbarResultProduct } from "@/entities/product";
 
 const searchProductSuggestionsApi = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({
