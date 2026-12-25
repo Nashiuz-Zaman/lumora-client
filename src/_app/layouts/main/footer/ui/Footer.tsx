@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useGetCategoryTreeQuery } from "@/entities/category";
 import { useProductSearchNavigation } from "@/entities/product";
 import { socialMediaLinks } from "../config/footerData";
-import { NewsletterSubscription } from "@/features/subscribe-to-newsletter";
+import { NewsletterSubscription } from "./NewsletterSubscription";
 import { Icon } from "@iconify/react";
 
 type FooterLinkGroupProps = {
