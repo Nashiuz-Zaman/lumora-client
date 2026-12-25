@@ -30,7 +30,7 @@ export type TCustomSwiperProps<T> = {
 const defaultBreakpoints: TBreakpointsType = {
   640: { slidesPerView: 2 },
   1024: { slidesPerView: 3 },
-  1280: { slidesPerView: 4 },
+  1280: { slidesPerView: 5 },
   1700: { slidesPerView: 5 },
 };
 
