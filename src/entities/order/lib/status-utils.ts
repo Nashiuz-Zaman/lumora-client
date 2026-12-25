@@ -7,7 +7,7 @@ import { ReviewStatus } from "@/entities/review";
 // --- Coupon Status ---
 export const getCouponStatusLabel = (statusCode: number): string => {
   const entry = Object.entries(CouponStatus).find(
-    ([, value]) => value === statusCode
+    ([, value]) => value === statusCode,
   );
   return entry ? entry[0] : "Unknown";
 };
@@ -19,7 +19,7 @@ export const getCouponStatusTextColor = (code: number): string => {
     case CouponStatus.Active:
       return "text-green-600";
     default:
-      return "text-gray-700";
+      return "text-zinc-700";
   }
 };
 
@@ -46,9 +46,9 @@ export const getOrderStatusTextColor = (code: number): string => {
     case OrderStatus.Cancelled:
       return "text-red-600";
     case OrderStatus.Returned:
-      return "text-gray-500";
+      return "text-zinc-500";
     default:
-      return "text-gray-700";
+      return "text-zinc-700";
   }
 };
 
@@ -62,7 +62,7 @@ export const getProductStatusTextColor = (code: number): string => {
     case ProductStatus.Deleted:
       return "text-red-500";
     default:
-      return "text-gray-600";
+      return "text-zinc-600";
   }
 };
 
@@ -89,7 +89,7 @@ export const getReviewStatusTextColor = (status: number): string => {
     case ReviewStatus.Approved:
       return "text-green-600";
     default:
-      return "text-gray-700";
+      return "text-zinc-700";
   }
 };
 
@@ -116,6 +116,6 @@ export const getReturnRequestStatusTextColor = (status: number): string => {
     case ReturnRequestStatus.Approved:
       return "text-green-600";
     default:
-      return "text-gray-700";
+      return "text-zinc-700";
   }
 };

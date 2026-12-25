@@ -37,7 +37,7 @@ export const HomeCollectionSection = async ({
   if (!productResult || "isError" in productResult) {
     return (
       <InnerContainer className="h-48 flex items-center justify-center">
-        <p className="text-sm text-gray-500">Products currently unavailable</p>
+        <p className="text-sm text-zinc-500">Products currently unavailable</p>
       </InnerContainer>
     );
   }
@@ -50,11 +50,12 @@ export const HomeCollectionSection = async ({
       ? categoryResult.categoryTree
       : [];
 
-  const mergedProducts: TProductWithMinimalReviewStats[] =
-    products.map((p: TPopulatedProductInCollectionWithReviewStats) => ({
+  const mergedProducts: TProductWithMinimalReviewStats[] = products.map(
+    (p: TPopulatedProductInCollectionWithReviewStats) => ({
       ...p.product,
       ...p.reviewStats,
-    }));
+    }),
+  );
 
   return (
     <CenterContainer id={id}>

@@ -120,7 +120,7 @@ export const SignupForm = () => {
           type="button"
           onClick={loginWithGoogle}
           isLoading={isSocialLoginLoading}
-          className="flex items-center justify-center gap-2 !rounded-full !w-full !white-gray-classes !font-medium"
+          className="flex items-center justify-center gap-2 !rounded-full !w-full !white-zinc-classes !font-medium"
         >
           <GoogleIcon />
           continue with Google

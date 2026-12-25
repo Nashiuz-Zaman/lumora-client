@@ -75,7 +75,7 @@
          hover:bg-zinc-200 hover:border-zinc-300;
 }
 
-@utility white-gray-classes {
+@utility white-zinc-classes {
   @apply bg-white border border-zinc-200 hover:bg-zinc-100;
 }
 
