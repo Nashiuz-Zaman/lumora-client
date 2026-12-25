@@ -3,6 +3,10 @@ export {
   OrderStatus,
   statusDesignMap,
 } from "./config/constants";
+export {
+  getOrderStatusLabel,
+  getOrderStatusTextColor,
+} from "./lib/status-utils";
 export type {
   TOrderStatusValue,
 } from "./config/constants";
