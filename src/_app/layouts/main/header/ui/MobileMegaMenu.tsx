@@ -9,7 +9,7 @@ import { CloseBtn } from "@/shared/ui/buttons/CloseBtn";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { MenuBtn } from "@/shared/ui/buttons/MenuBtn";
 
-import { useProductSearchNavigation } from "@/features/product-search";
+import { useProductSearchNavigation } from "@/entities/product";
 import { IMegaMenuProps } from "../model/types";
 
 export const MobileMegaMenu = ({ categories }: IMegaMenuProps) => {

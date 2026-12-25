@@ -1,11 +1,10 @@
 "use client";
 
-import { showToast } from "@/shared/lib/utils";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
+import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
 import { useRouter } from "next/navigation";
-import { useSignupCustomerMutation } from "../api/authApi";
-import type { ISignupForm } from "./signup.types";
 import type { UseFormSetError } from "react-hook-form";
+import { useSignupCustomerMutation } from "../api/signupApi";
+import type { ISignupForm } from "./signup.types";
 
 export const useSignup = () => {
   const [signup, { isLoading: isSignupUserLoading }] =

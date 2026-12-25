@@ -49,7 +49,7 @@ export const ImageUploader = ({
         delay: 150, //  hold before drag
         tolerance: 5,
       },
-    })
+    }),
   );
   const [activeId, setActiveId] = useState<number | null>(null);
 
@@ -62,7 +62,7 @@ export const ImageUploader = ({
 
   const previews = useMemo(
     () => generateImagePreviews(rawImages!),
-    [rawImages]
+    [rawImages],
   );
 
   useEffect(() => {
@@ -109,7 +109,7 @@ export const ImageUploader = ({
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     const files = Array.from(e.dataTransfer.files).filter((f) =>
-      f.type.startsWith("image/")
+      f.type.startsWith("image/"),
     );
     if (!files.length) return;
 
@@ -138,7 +138,7 @@ export const ImageUploader = ({
 
       {/* Header */}
       <div className="flex justify-between items-center">
-        <p className="font-semibold text-lg text-gray-800">{heading}</p>
+        <p className="font-semibold text-lg text-zinc-800">{heading}</p>
         <ButtonBtn
           type="button"
           onClick={handleButtonClick}
@@ -155,14 +155,14 @@ export const ImageUploader = ({
         onDragEnd={handleDragEnd}
       >
         <div
-          className={`min-h-[20rem] bg-white border-2 border-dashed border-gray-300 rounded-xl p-4 grid transition-colors duration-200 ${
+          className={`min-h-[20rem] bg-white border-2 border-dashed border-zinc-300 rounded-xl p-4 grid transition-colors duration-200 ${
             previews.length > 0
               ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"
               : "place-content-center"
           } ${containerClassName}`}
         >
           {previews.length < 1 && (
-            <div className="flex flex-col items-center text-gray-400">
+            <div className="flex flex-col items-center text-zinc-400">
               <IcfyIcon
                 className="text-[3rem] mb-2"
                 icon="fluent:image-add-32-filled"

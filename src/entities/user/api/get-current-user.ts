@@ -1,3 +1,4 @@
+import type { BaseQueryApi } from "@reduxjs/toolkit/query";
 import type { IApiResponse } from "@/shared";
 import { baseApiSlice } from "@/shared/api/baseApi";
 import type { IUserPopulated } from "../model/user";
@@ -20,3 +21,25 @@ export const currentUserApiSlice = baseApiSlice.injectEndpoints({
 });
 
 export const { useGetCurrentUserQuery } = currentUserApiSlice;
+
+export const syncCurrentUserCache = async (
+  dispatch: BaseQueryApi["dispatch"],
+  queryFulfilled: Promise<{ data: TCurrentUserResponse }>,
+) => {
+  try {
+    const { data } = await queryFulfilled;
+    const user = data?.data?.user;
+
+    if (user) {
+      dispatch(
+        currentUserApiSlice.util.upsertQueryData("getCurrentUser", undefined, {
+          success: true,
+          status: "success",
+          data: { user },
+        }),
+      );
+    }
+  } catch (err) {
+    console.log("Auth cache sync failed:", err);
+  }
+};

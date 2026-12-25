@@ -1,13 +1,13 @@
 "use client";
 
-import { QuickViewProductCard } from "@/features/product-quick-view";
+import { ProductCard } from "@/features/product-quick-view";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { Pagination } from "@/shared/ui/Pagination";
 import { SortDropdown } from "@/shared/ui/SortDropdown";
 import { useGetCategoryTreeQuery } from "@/entities/category";
 import { ProductSortOptions } from "@/entities/product";
 import { useRef } from "react";
-import { useProductSearchPage } from "../model/use-product-search-page";
+import { useProductSearchPage } from "../model/useProductSearchPage";
 import { MobileSearchFilters } from "./MobileSearchFilters";
 import { SearchFilters } from "./SearchFilters";
 
@@ -85,7 +85,7 @@ export const ProductSearchPage = () => {
                     />
                   ))
                 : products.map((product) => (
-                    <QuickViewProductCard key={product._id} data={product} />
+                    <ProductCard key={product._id} data={product} />
                   ))}
             </div>
 

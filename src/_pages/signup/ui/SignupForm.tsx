@@ -1,17 +1,17 @@
 "use client";
 
-import { useForm, SubmitHandler, FormProvider } from "react-hook-form";
 import Link from "next/link";
+import { useForm, SubmitHandler, FormProvider } from "react-hook-form";
+import { useSocialLogin } from "@/features/social-login";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { GoogleIcon } from "@/shared/ui/icons/GoogleIcon";
 import { InputField } from "@/shared/ui/InputField";
 import type { ISignupForm } from "../model/signup.types";
 import { useSignup } from "../model/useSignup";
-import { useLogin } from "../model/useLogin";
 
 export const SignupForm = () => {
   const { signupUser, isSignupUserLoading } = useSignup();
-  const { loginWithGoogle } = useLogin();
+  const { loginWithGoogle, isSocialLoginLoading } = useSocialLogin();
 
   const formInstance = useForm<ISignupForm>({
     defaultValues: {
@@ -34,10 +34,6 @@ export const SignupForm = () => {
 
   const handleFormSubmit: SubmitHandler<ISignupForm> = async (data) => {
     await signupUser({ data, setError });
-  };
-
-  const handleGoogleLogin = async () => {
-    await loginWithGoogle();
   };
 
   return (
@@ -122,8 +118,9 @@ export const SignupForm = () => {
 
         <ButtonBtn
           type="button"
-          onClick={handleGoogleLogin}
-          className="flex items-center justify-center gap-2 !rounded-full !w-full !white-gray-classes !font-medium"
+          onClick={loginWithGoogle}
+          isLoading={isSocialLoginLoading}
+          className="flex items-center justify-center gap-2 !rounded-full !w-full !white-zinc-classes !font-medium"
         >
           <GoogleIcon />
           continue with Google

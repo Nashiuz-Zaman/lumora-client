@@ -1,7 +1,8 @@
 "use client";
 
-import { useForm, SubmitHandler, FormProvider } from "react-hook-form";
 import Link from "next/link";
+import { useForm, SubmitHandler, FormProvider } from "react-hook-form";
+import { useSocialLogin } from "@/features/social-login";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { GoogleIcon } from "@/shared/ui/icons/GoogleIcon";
 import { InputField } from "@/shared/ui/InputField";
@@ -9,7 +10,8 @@ import type { ILoginForm } from "../model/login.types";
 import { useLogin } from "../model/useLogin";
 
 export const LoginForm = () => {
-  const { localLogin, loginWithGoogle, isLocalLoginLoading } = useLogin();
+  const { localLogin, isLocalLoginLoading } = useLogin();
+  const { loginWithGoogle, isSocialLoginLoading } = useSocialLogin();
 
   const formInstance = useForm<ILoginForm>({
     defaultValues: {
@@ -89,7 +91,8 @@ export const LoginForm = () => {
         <ButtonBtn
           type="button"
           onClick={loginWithGoogle}
-          className="flex items-center justify-center gap-2 rounded-full! w-full! white-gray-classes! font-medium!"
+          isLoading={isSocialLoginLoading}
+          className="flex items-center justify-center gap-2 rounded-full! w-full! white-zinc-classes! font-medium!"
         >
           <GoogleIcon />
           continue with Google

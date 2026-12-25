@@ -29,7 +29,7 @@ export const FeaturedProductCard = ({
     </h5>
 
     {/* Rating row */}
-    <div className="flex items-center gap-1 text-gray-500">
+    <div className="flex items-center gap-1 text-zinc-500">
       <RatingStars
         rating={product.averageRating || 0}
         className="text-yellow-400"
@@ -41,7 +41,8 @@ export const FeaturedProductCard = ({
     <div className="flex flex-col items-start justify-between mt-auto 4xl:text-sm gap-1!">
       <p>{formatPrice(product.defaultPrice!)}</p>
 
-      <LinkBtn noPadding={true}
+      <LinkBtn
+        noPadding={true}
         href={product.slug ? `/products/${product.slug}` : "#"}
         className="font-medium text-primary gap-1! hover:underline"
       >

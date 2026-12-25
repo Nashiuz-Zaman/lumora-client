@@ -10,7 +10,7 @@ import { FeaturedProductCard } from "./FeaturedProductCard";
 import { IMegaMenuProps } from "../model/types";
 
 // Hooks
-import { useProductSearchNavigation } from "@/features/product-search";
+import { useProductSearchNavigation } from "@/entities/product";
 import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
 
 export const MegaMenu = ({ categories }: IMegaMenuProps) => {
