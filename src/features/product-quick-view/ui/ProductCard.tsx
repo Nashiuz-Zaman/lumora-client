@@ -14,10 +14,7 @@ interface IProductCardProps {
   className?: string;
 }
 
-export const ProductCard = ({
-  data,
-  className = "",
-}: IProductCardProps) => {
+export const ProductCard = ({ data, className = "" }: IProductCardProps) => {
   const {
     defaultImage,
     defaultPrice,
@@ -35,7 +32,7 @@ export const ProductCard = ({
   return (
     <Link href={`/products/${slug}`}>
       <div
-        className={`group relative flex h-full! cursor-pointer flex-col rounded-xl border border-transparent p-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-zinc-200 hover:shadow-xl hover:shadow-zinc-950/5 ${className}`}
+        className={`group relative flex h-full! cursor-pointer flex-col rounded-xl p-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-zinc-950/5 ${className}`}
       >
         {/* Discount badge */}
         {savings > 0 && (
@@ -54,7 +51,7 @@ export const ProductCard = ({
               height={200}
               priority={false}
               loading="lazy"
-              className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+              className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-110"
             />
           )}
         </div>
