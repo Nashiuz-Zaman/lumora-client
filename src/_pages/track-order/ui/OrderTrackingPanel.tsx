@@ -2,11 +2,9 @@
 
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 import { CurProducts } from "./CurProducts";
-import { OrderActivity } from "./OrderActivity";
 import { OrderTrackingHeader } from "./OrderTrackingHeader";
-import { ProgressTracker } from "./ProgressTracker";
 import type { TTrackOrderData } from "@/features/order-tracking";
-import { orderProgressSteps } from "../model/orderProgressSteps";
+import { orderProgressSteps, ProgressTracker, OrderActivity } from "@/entities/order";
 
 interface IOrderTrackingPanelProps {
   orderData?: TTrackOrderData;

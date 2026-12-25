@@ -2,8 +2,8 @@
 
 import { Icon } from "@iconify/react";
 import { formatDateTime } from "@/shared/lib/utils";
-import { statusDesignMap } from "@/entities/order";
-import type { IOrderActivity } from "@/entities/order";
+import { statusDesignMap } from "../config/constants";
+import type { IOrderActivity } from "../model/types";
 
 interface IOrderActivityProps {
   activities?: IOrderActivity[];
