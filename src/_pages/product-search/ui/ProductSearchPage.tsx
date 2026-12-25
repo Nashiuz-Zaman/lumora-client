@@ -1,6 +1,6 @@
 "use client";
 
-import { QuickViewProductCard } from "@/features/product-quick-view";
+import { ProductCard } from "@/features/product-quick-view";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { Pagination } from "@/shared/ui/Pagination";
 import { SortDropdown } from "@/shared/ui/SortDropdown";
@@ -85,7 +85,7 @@ export const ProductSearchPage = () => {
                     />
                   ))
                 : products.map((product) => (
-                    <QuickViewProductCard key={product._id} data={product} />
+                    <ProductCard key={product._id} data={product} />
                   ))}
             </div>
 

@@ -2,8 +2,7 @@
 
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import { CustomSwiper, type TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
-import { ProductCard } from "@/shared/ui/ProductCard";
-import { ProductQuickViewButton } from "./ProductQuickViewButton";
+import { ProductCard } from "./ProductCard";
 
 interface IProductQuickViewSwiperProps {
   products: TProductWithMinimalReviewStats[];
@@ -26,11 +25,7 @@ export const ProductQuickViewSwiper = ({
       className={className}
       data={products}
       renderItem={(product) => (
-        <ProductCard
-          key={product._id}
-          data={product}
-          action={<ProductQuickViewButton product={product} />}
-        />
+        <ProductCard key={product._id} data={product} />
       )}
       showNavigation
       navigation={navigation}

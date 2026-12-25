@@ -1,22 +1,22 @@
+"use client";
+
 import Image from "next/image";
-import type { ReactNode } from "react";
-import { formatPrice } from "@/shared/lib/utils";
-import type { TProductWithMinimalReviewStats } from "@/entities/product";
-import { RatingStars } from "./RatingStars";
 import Link from "next/link";
+import type { TProductWithMinimalReviewStats } from "@/entities/product";
+import { formatPrice } from "@/shared/lib/utils";
+import { RatingStars } from "@/shared/ui/RatingStars";
+import { ProductQuickViewButton } from "./ProductQuickViewButton";
 
 type TProductCardData = TProductWithMinimalReviewStats;
 
 interface IProductCardProps {
   data: TProductCardData;
   className?: string;
-  action?: ReactNode;
 }
 
 export const ProductCard = ({
   data,
   className = "",
-  action,
 }: IProductCardProps) => {
   const {
     defaultImage,
@@ -35,7 +35,7 @@ export const ProductCard = ({
   return (
     <Link href={`/products/${slug}`}>
       <div
-        className={`group relative flex flex-col p-4 h-full! cursor-pointer hover:-translate-y-1 transition-transform duration-300 ${className}`}
+        className={`group relative flex h-full! cursor-pointer flex-col rounded-xl border border-transparent p-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-zinc-200 hover:shadow-xl hover:shadow-zinc-950/5 ${className}`}
       >
         {/* Discount badge */}
         {savings > 0 && (
@@ -54,7 +54,7 @@ export const ProductCard = ({
               height={200}
               priority={false}
               loading="lazy"
-              className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
             />
           )}
         </div>
@@ -63,7 +63,7 @@ export const ProductCard = ({
         <div className="mb-2 grow">
           <p
             title={title}
-            className="text-sm sm:text-base font-medium text-center text-zinc-700 line-clamp-2"
+            className="line-clamp-2 text-center text-sm font-medium text-zinc-700 transition-colors duration-200 group-hover:text-primary sm:text-base"
           >
             {title}
           </p>
@@ -100,7 +100,7 @@ export const ProductCard = ({
             {brand}
           </div>
 
-          {action}
+          <ProductQuickViewButton product={data} />
         </div>
       </div>
     </Link>
