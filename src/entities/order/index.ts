@@ -3,6 +3,10 @@ export {
   OrderStatus,
   statusDesignMap,
 } from "./config/constants";
+export {
+  getOrderStatusLabel,
+  getOrderStatusTextColor,
+} from "./lib/status-utils";
 export type {
   TOrderStatusValue,
 } from "./config/constants";
@@ -18,4 +22,8 @@ export type {
   TStatusValue,
 } from "./api/get-orders-query-params";
 export type { IMarkOrderShippedArgs } from "./api/mark-order-shipped-request";
-export { getOrderStatusLabel, getOrderStatusTextColor } from "./lib/status-utils";
+export { orderProgressSteps } from "./model/orderProgressSteps";
+export type { IOrderProgressStep } from "./model/orderProgressSteps";
+export { ProgressTracker } from "./ui/ProgressTracker";
+export type { IProgressTrackerProps } from "./ui/ProgressTracker";
+export { OrderActivity } from "./ui/OrderActivity";
