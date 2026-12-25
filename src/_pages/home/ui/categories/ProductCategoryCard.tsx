@@ -1,5 +1,3 @@
-"use client";
-
 import { GridCard, IGridCardImage } from "@/shared/ui/GridCard";
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { SlideInOutWrapperX } from "@/shared/ui/SlideInOutWrapperX";

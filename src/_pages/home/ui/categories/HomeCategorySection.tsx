@@ -1,5 +1,5 @@
 import { CenterContainer } from "@/shared/ui/containers/CenterContainer";
-import { ProductCategoryCard } from "@/shared/ui/ProductCategoryCard";
+import { ProductCategoryCard } from "./ProductCategoryCard";
 import { fetchCategoryTree } from "@/entities/category/index.server";
 
 export const HomeCategorySection = async () => {
