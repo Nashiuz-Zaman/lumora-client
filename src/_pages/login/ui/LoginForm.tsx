@@ -1,43 +1,34 @@
 "use client";
 
-import { useForm, SubmitHandler, FormProvider } from "react-hook-form";
 import Link from "next/link";
+import { useForm, SubmitHandler, FormProvider } from "react-hook-form";
+import { useSocialLogin } from "@/features/social-login";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { GoogleIcon } from "@/shared/ui/icons/GoogleIcon";
 import { InputField } from "@/shared/ui/InputField";
-import type { ISignupForm } from "../model/signup.types";
-import { useSignup } from "../model/useSignup";
+import type { ILoginForm } from "../model/login.types";
 import { useLogin } from "../model/useLogin";
 
-export const SignupForm = () => {
-  const { signupUser, isSignupUserLoading } = useSignup();
-  const { loginWithGoogle } = useLogin();
+export const LoginForm = () => {
+  const { localLogin, isLocalLoginLoading } = useLogin();
+  const { loginWithGoogle, isSocialLoginLoading } = useSocialLogin();
 
-  const formInstance = useForm<ISignupForm>({
+  const formInstance = useForm<ILoginForm>({
     defaultValues: {
       email: "",
       password: "",
-      name: "",
-      confirmPassword: "",
     },
   });
 
   const {
     handleSubmit,
     register,
-    watch,
     formState: { errors },
     setError,
   } = formInstance;
 
-  const passwordValue = watch("password");
-
-  const handleFormSubmit: SubmitHandler<ISignupForm> = async (data) => {
-    await signupUser({ data, setError });
-  };
-
-  const handleGoogleLogin = async () => {
-    await loginWithGoogle();
+  const handleFormSubmit: SubmitHandler<ILoginForm> = async (data) => {
+    await localLogin({ data, setError });
   };
 
   return (
@@ -50,17 +41,7 @@ export const SignupForm = () => {
           <p className="text-red-500 text-center mt-2">{errors.root.message}</p>
         )}
 
-        <h2 className="text-3xl font-bold text-center">Create an Account</h2>
-
-        <InputField
-          labelText="Name"
-          placeholder="Enter your full name"
-          {...register("name", {
-            required: "Name is required",
-          })}
-          error={errors.name?.message}
-          inputClassName="rounded-md"
-        />
+        <h2 className="text-3xl font-bold text-center">Login</h2>
 
         <InputField
           labelText="Email"
@@ -88,31 +69,18 @@ export const SignupForm = () => {
           inputClassName="rounded-md"
         />
 
-        <InputField
-          passwordField={true}
-          labelText="Confirm Password"
-          placeholder="Confirm your password"
-          {...register("confirmPassword", {
-            required: "Confirm password is required",
-            validate: (value) =>
-              value === passwordValue || "Passwords do not match",
-          })}
-          error={errors.confirmPassword?.message}
-          inputClassName="rounded-md"
-        />
-
         <ButtonBtn
           type="submit"
-          isLoading={isSignupUserLoading}
+          isLoading={isLocalLoginLoading}
           className="primary-classes! w-full! rounded-full!"
         >
-          Sign Up
+          Login
         </ButtonBtn>
 
         <p className="text-center text-sm text-zinc-500">
-          Already have an account?{" "}
-          <Link href="/auth/login" className="text-purple-600 font-medium">
-            Login
+          Don&apos;t have an account?{" "}
+          <Link href="/auth/signup" className="text-purple-600 font-medium">
+            Create one
           </Link>
         </p>
 
@@ -122,8 +90,9 @@ export const SignupForm = () => {
 
         <ButtonBtn
           type="button"
-          onClick={handleGoogleLogin}
-          className="flex items-center justify-center gap-2 !rounded-full !w-full !white-gray-classes !font-medium"
+          onClick={loginWithGoogle}
+          isLoading={isSocialLoginLoading}
+          className="flex items-center justify-center gap-2 rounded-full! w-full! white-gray-classes! font-medium!"
         >
           <GoogleIcon />
           continue with Google

@@ -1,23 +1,15 @@
 "use client";
 
 import { UserRoles } from "@/entities/user";
-import type { IGoogleUser } from "@/entities/user";
-import { showToast } from "@/shared/lib/utils";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { loginGoogle } from "@/shared/auth";
+import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
 import { useRouter } from "next/navigation";
-import {
-  useLocalLoginMutation,
-  useSocialLoginMutation,
-} from "../api/authApi";
-import type { ILocalLoginRequest } from "../api/authApi";
-import type { TLoginForm } from "./login.types";
 import type { UseFormSetError } from "react-hook-form";
+import { useLocalLoginMutation } from "../api/loginApi";
+import type { ILocalLoginRequest } from "../api/loginApi.types";
+import type { TLoginForm } from "./login.types";
 
 export const useLogin = () => {
   const [login, { isLoading: isLocalLoginLoading }] = useLocalLoginMutation();
-  const [socialLogin, { isLoading: isSocialLoginLoading }] =
-    useSocialLoginMutation();
 
   const router = useRouter();
   const { customer } = UserRoles;
@@ -53,34 +45,8 @@ export const useLogin = () => {
     },
   );
 
-  const loginWithGoogle = catchAsyncGeneral(async () => {
-    const result = await loginGoogle();
-
-    if (result.user) {
-      const googleUser: IGoogleUser = {
-        name: result.user.displayName!,
-        email: result.user.email!,
-        image: result.user.photoURL!,
-      };
-
-      const res = await socialLogin(googleUser).unwrap();
-
-      if (res?.success) {
-        const userData = res?.data?.user;
-
-        showToast({ message: res.message });
-
-        router.push(
-          `/${userData?.role?.name === customer ? "customer" : "admin"}`,
-        );
-      }
-    }
-  });
-
   return {
     isLocalLoginLoading,
-    isSocialLoginLoading,
     localLogin,
-    loginWithGoogle,
   };
 };
