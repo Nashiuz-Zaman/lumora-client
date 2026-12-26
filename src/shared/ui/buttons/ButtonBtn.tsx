@@ -30,7 +30,7 @@ export const ButtonBtn = ({
     onClick?.(e);
   };
 
-  const allClasses = `focus:outline-2 focus:outline-offset-2 flex items-center justify-center w-max transition-colors rounded-md text-center cursor-pointer disabled:opacity-60 disabled:scale-100 disabled:cursor-not-allowed relative gap-2 ${noPadding ? "" : "px-8 py-3 border border-transparent rounded-md active:scale-95"} ${className}`;
+  const allClasses = `focus:outline-2 focus:outline-offset-2 flex items-center justify-center w-max transition-all rounded-md text-center cursor-pointer disabled:opacity-60 disabled:scale-100 disabled:cursor-not-allowed relative gap-2 ${noPadding ? "" : "px-8 py-3 border border-transparent rounded-md active:scale-95"} ${className}`;
 
   return (
     <button

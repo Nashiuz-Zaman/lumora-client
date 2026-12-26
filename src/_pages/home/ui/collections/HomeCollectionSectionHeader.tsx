@@ -57,15 +57,16 @@ export const HomeCollectionSectionHeader = ({
           className={`${navigation?.prevEl.replace(
             ".",
             "",
-          )} w-10 h-10 p-5! relative rounded-full! primary-light-classes!  shadow-md transition-all duration-300 active:scale-60!`}
+          )} w-10 aspect-square p-5! relative rounded-full! primary-light-classes! shadow-md active:scale-80!`}
         >
           <CaretLeftIcon className="xy-center absolute" />
         </ButtonBtn>
+
         <ButtonBtn
           className={`${navigation?.nextEl.replace(
             ".",
             "",
-          )} w-10 h-10 p-5! relative rounded-full! primary-light-classes!  shadow-md transition-all duration-300 active:scale-60!`}
+          )} w-10 aspect-square p-5! relative rounded-full! primary-light-classes! shadow-md active:scale-80!`}
         >
           <CaretRightIcon className="xy-center absolute" />
         </ButtonBtn>

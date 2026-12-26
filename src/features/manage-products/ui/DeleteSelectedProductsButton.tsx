@@ -33,7 +33,7 @@ export const DeleteSelectedProductsButton = ({
     <>
       <ButtonBtn noPadding={true}
         onClick={openModal}
-        className="text-red-600 font-inherit ml-auto px-4 !h-[50px] shrink-0"
+        className="text-red-600 font-inherit ml-auto px-4 h-[50px]! shrink-0"
         disabled={productIds.length === 0}
       >
         <TrashcanIcon />

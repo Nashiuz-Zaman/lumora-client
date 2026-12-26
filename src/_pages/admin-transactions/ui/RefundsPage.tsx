@@ -69,7 +69,7 @@ export const RefundsPage = () => {
           sortOptions={[...PaymentSortOptions]}
           setParams={setFormParams}
           onSubmit={handleSubmit}
-          className="!border-b-0"
+          className="border-b-0!"
         />
 
         <TabularData<IPayment>
@@ -83,7 +83,7 @@ export const RefundsPage = () => {
         />
 
         {queryMeta?.totalPages > 1 && (
-          <div className="!h-[56px] !shrink-0 border-t border-zinc-200 mt-auto flex items-center justify-center">
+          <div className="h-[56px]! shrink-0! border-t border-zinc-200 mt-auto flex items-center justify-center">
             <Pagination
               totalPages={queryMeta?.totalPages}
               currentPage={queryMeta?.page}

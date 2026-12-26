@@ -71,7 +71,7 @@ export const AdminAnalyticsPage = () => {
         <div className="flex flex-col h-full">
           <AnalyticsHeading text={generateChartTitle("Rev. Growth", dateParams)} />
           <RevenueTrendsChart
-            className="h-[350px] !grow border border-zinc-200"
+            className="h-[350px] grow! border border-zinc-200"
             dateParams={dateParams}
           />
         </div>

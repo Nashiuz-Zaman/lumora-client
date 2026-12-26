@@ -59,7 +59,7 @@ export const AdminAnalyticsLayoutMain = ({
         actions={
           <div className="flex items-center gap-4">
             <SelectField
-              className="!w-[12rem]"
+              className="w-[12rem]!"
               selectClassName="!rounded-lg"
               placeholder="Select Month"
               value={month}
@@ -69,7 +69,7 @@ export const AdminAnalyticsLayoutMain = ({
               options={months}
             />
             <SelectField
-              className="!w-[12rem]"
+              className="w-[12rem]!"
               selectClassName="!rounded-lg"
               placeholder="Select Year"
               value={year}

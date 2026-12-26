@@ -103,7 +103,7 @@ export const AddReviewModal = ({
   const writeReviewButton = (
     <ButtonBtn
       onClick={handleOpenModal}
-      className="!success-classes !rounded-full mx-auto"
+      className="success-classes! rounded-full! mx-auto"
     >
       <ReviewIcon className="text-xl" />
       Write a customer review
@@ -118,7 +118,7 @@ export const AddReviewModal = ({
         <BaseModal
           condition={isModalOpen}
           closeFunction={closeModal}
-          className="!w-full max-w-[20rem] xs:max-w-[30rem] sm:max-w-[35rem] bg-white rounded-md p-6 shadow-lg"
+          className="w-full! max-w-[20rem] xs:max-w-[30rem] sm:max-w-[35rem] bg-white rounded-md p-6 shadow-lg"
         >
           <h2 className="text-xl font-bold mb-4">Add a Review</h2>
           {errors.root && <ErrorMessage text={errors.root.message!} />}

@@ -42,7 +42,7 @@ const ProductVideosInput = ({
         <HeadingTag className="font-semibold text-xl">{heading}</HeadingTag>
         {fields.length < videoSetsAllowed && (
           <ButtonBtn noPadding={true}
-            className="!text-primary"
+            className="text-primary!"
             type="button"
             onClick={() => append({ url: "" })}
           >

@@ -64,7 +64,7 @@ export const ReviewItem = ({ review }: IReviewItemProps) => {
         </p>
       </div>
 
-      <RatingStars rating={review.rating} className="!gap-1 mb-4" />
+      <RatingStars rating={review.rating} className="gap-1! mb-4" />
 
       {review.title && (
         <h3 className="font-semibold text-base sm:text-lg mb-2">
