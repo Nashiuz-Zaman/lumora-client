@@ -120,7 +120,7 @@ export const ReturnRequestModal = () => {
 
   return (
     <BaseModal
-      className="max-h-[90vh] overflow-y-auto min-h-[30rem] max-w-[60rem] !w-full bg-white p-10 rounded-xl flex flex-col gap-6"
+      className="max-h-[90vh] overflow-y-auto min-h-[30rem] max-w-[60rem] w-full! bg-white p-10 rounded-xl flex flex-col gap-6"
       condition={isRequestModalOpen}
       closeFunction={closeFunction}
     >
@@ -233,7 +233,7 @@ export const ReturnRequestModal = () => {
                   disabled={isApproving}
                   type="button"
                   onClick={handleReject}
-                  className="!rounded-full bg-red-500 text-zinc-50 hover:bg-red-600"
+                  className="rounded-full! bg-red-500 text-zinc-50 hover:bg-red-600"
                 >
                   Reject
                 </ButtonBtn>
@@ -242,7 +242,7 @@ export const ReturnRequestModal = () => {
                   disabled={isRejecting}
                   isLoading={isApproving}
                   type="submit"
-                  className="!rounded-full primary-classes!"
+                  className="rounded-full! primary-classes!"
                 >
                   Approve
                 </ButtonBtn>

@@ -65,7 +65,7 @@ const AddToProductCollectionModal = ({
       {target &&
         createPortal(
           <ButtonBtn
-            className="primary-classes! !rounded-full !py-2 !px-5"
+            className="primary-classes! rounded-full! py-2! px-5!"
             onClick={openModal}
           >
             + Add To Collection
@@ -75,7 +75,7 @@ const AddToProductCollectionModal = ({
 
       {/* The actual modal */}
       <BaseModal
-        className=" lg:max-w-[80%] 2xl:max-w-[80rem] h-full lg:h-[80%] flex flex-col !w-full bg-white rounded-xl p-6 shadow-xl"
+        className=" lg:max-w-[80%] 2xl:max-w-[80rem] h-full lg:h-[80%] flex flex-col w-full! bg-white rounded-xl p-6 shadow-xl"
         condition={isModalOpen}
         allowCloseOnOutsideClick={false}
         closeFunction={closeModal}

@@ -61,7 +61,7 @@ export const ReviewBreakdown = ({
               {/* Bar */}
               <div className="h-4 rounded-full bg-zinc-200 overflow-hidden relative">
                 <div
-                  className="!h-full bg-orange-400 rounded-full transition-all duration-300"
+                  className="h-full! bg-orange-400 rounded-full transition-all duration-300"
                   style={{ width: `${percentage}%` }}
                 />
               </div>

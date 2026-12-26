@@ -90,7 +90,7 @@ export const ActiveCustomersPage = () => {
           sortOptions={[...OrderSortOptions]}
           setParams={setFormParams}
           onSubmit={handleSubmit}
-          className="!border-b-0"
+          className="border-b-0!"
         />
 
         <CustomerSelectionAction

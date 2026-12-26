@@ -40,7 +40,7 @@ export const ShippingModal = ({
 
   return (
     <BaseModal
-      className="bg-white p-6 rounded-xl shadow-md !w-full max-w-[35rem]"
+      className="bg-white p-6 rounded-xl shadow-md w-full! max-w-[35rem]"
       condition={isOpen}
       closeFunction={onClose}
       allowCloseOnOutsideClick={false}
