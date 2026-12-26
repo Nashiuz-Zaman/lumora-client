@@ -24,7 +24,7 @@ export const OrderTrackingForm = () => {
   };
 
   return (
-    <div className="bg-white border shadow-lg rounded-lg h-max border-zinc-100 p-8">
+    <div className="h-max max-w-120 xl:max-w-none">
       <form onSubmit={handleSubmit(onSubmit)}>
         <InputField
           labelText="Order ID"
@@ -43,7 +43,7 @@ export const OrderTrackingForm = () => {
 
         <ButtonBtn
           type="submit"
-          className="mt-10 rounded-full! w-full! md:!w-[80%] primary-classes! mx-auto"
+          className="mt-10 rounded-full! w-full! primary-classes!"
         >
           <IcfyIcon icon="entypo:location" />
           Track Order

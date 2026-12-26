@@ -4,6 +4,7 @@ import { Icon } from "@iconify/react";
 import { formatDateTime } from "@/shared/lib/utils";
 import { statusDesignMap } from "../config/constants";
 import type { IOrderActivity } from "../model/types";
+import { NoData } from "@/shared/ui/NoData";
 
 interface IOrderActivityProps {
   activities?: IOrderActivity[];
@@ -15,7 +16,7 @@ export const OrderActivity = ({ activities }: IOrderActivityProps) => {
   // sort only if there are activities
   const sorted = !isEmpty
     ? [...activities].sort(
-        (a, b) => new Date(b.time).getTime() - new Date(a.time).getTime()
+        (a, b) => new Date(b.time).getTime() - new Date(a.time).getTime(),
       )
     : [];
 
@@ -26,8 +27,8 @@ export const OrderActivity = ({ activities }: IOrderActivityProps) => {
       </h2>
 
       {isEmpty ? (
-        <div className="text-center text-zinc-500 py-10">
-          No order activity available.
+        <div className="text-center py-10">
+          <NoData text="No order was tracked" />
         </div>
       ) : (
         <ul className="space-y-6">

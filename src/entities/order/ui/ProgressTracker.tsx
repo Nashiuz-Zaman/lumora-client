@@ -17,9 +17,7 @@ export const ProgressTracker = ({
   const total = Math.max(1, stages?.length - 1);
   const progressPercent = (activeId / total) * 100;
 
-  const renderIcon = (icon: string) => (
-    <Icon icon={icon} className="w-6 h-6" />
-  );
+  const renderIcon = (icon: string) => <Icon icon={icon} className="w-6 h-6" />;
 
   return (
     <div className={`${className}`}>
@@ -84,7 +82,7 @@ export const ProgressTracker = ({
           VERTICAL VERSION (mobile)
       --------------------------------------------------------- */}
 
-      <div className="block sm:hidden w-full max-w-[12rem] mx-auto my-4">
+      <div className="block sm:hidden w-full max-w-48 mx-auto my-4">
         <div className="relative ml-6" style={{ height: stages.length * 90 }}>
           {/* Vertical bar */}
           <div className="absolute left-0 top-0 h-full w-2 bg-zinc-200 rounded-full overflow-hidden">
@@ -132,9 +130,7 @@ export const ProgressTracker = ({
                     {renderIcon(stage.icon)}
                   </div>
 
-                  <span className="text-sm text-zinc-700">
-                    {stage.title}
-                  </span>
+                  <span className="text-sm text-zinc-700">{stage.title}</span>
                 </div>
               </div>
             );

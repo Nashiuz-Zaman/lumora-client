@@ -4,7 +4,12 @@ import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 import { CurProducts } from "./CurProducts";
 import { OrderTrackingHeader } from "./OrderTrackingHeader";
 import type { TTrackOrderData } from "@/features/order-tracking";
-import { orderProgressSteps, ProgressTracker, OrderActivity } from "@/entities/order";
+import {
+  orderProgressSteps,
+  ProgressTracker,
+  OrderActivity,
+} from "@/entities/order";
+import { NoData } from "@/shared/ui/NoData";
 
 interface IOrderTrackingPanelProps {
   orderData?: TTrackOrderData;
@@ -42,11 +47,18 @@ export const OrderTrackingPanel = ({
       <OrderTrackingHeader order={orderData} />
 
       {/* Progress Tracker */}
-      <ProgressTracker
-        stages={orderProgressSteps}
-        activeId={orderData?.status ?? 0}
-        className="my-14 mx-auto"
-      />
+      {!orderData && (
+        <div className="my-14 px-4 text-center capitalize">
+          <NoData text="No order was tracked" />
+        </div>
+      )}
+      {orderData && (
+        <ProgressTracker
+          stages={orderProgressSteps}
+          activeId={orderData?.status ?? 0}
+          className="my-14 mx-auto"
+        />
+      )}
 
       {/* Ordered Products */}
       <CurProducts data={orderData?.items ?? []} />
