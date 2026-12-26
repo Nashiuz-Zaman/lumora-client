@@ -1,7 +1,11 @@
 "use client";
 
 // core
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
+import {
+  TabularData,
+  TRenderTableRowProps,
+  TTableColumn,
+} from "@/shared/ui/TabularData";
 import { TrackOrderTableProductRow } from "./TrackOrderTableProductRow";
 import type { TPopulatedCartItem } from "@/entities/cart";
 
@@ -30,9 +34,10 @@ export const CurProducts = ({ data }: ICurProductsProps) => {
         classNameObj={{
           heading:
             "first:!pl-4 first:md:!pl-6 first:lg:!pl-8 last:!pr-4 last:md:!pr-6 last:lg:!pr-8",
-            containerDiv: 'min-h-[17rem]'
+          containerDiv: "min-h-[17rem]",
         }}
         columns={columns}
+        noDataText="No order was tracked"
         data={data ?? []}
         renderRow={renderRow}
       />

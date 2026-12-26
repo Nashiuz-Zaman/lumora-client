@@ -1,7 +1,6 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-
 import { OrderTrackingForm } from "./OrderTrackingForm";
 import { OrderTrackingPanel } from "./OrderTrackingPanel";
 import { useTrackOrderQuery } from "@/features/order-tracking";
@@ -22,7 +21,7 @@ export const OrderTrackingFormAndPanel = () => {
   const hasError = isError || (data !== undefined && !data.success);
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-[25rem_auto] gap-10 min-h-80">
+    <div className="grid grid-cols-1 xl:grid-cols-[20rem_auto] gap-14 min-h-80">
       <OrderTrackingForm />
       <OrderTrackingPanel
         orderData={order}
