@@ -156,7 +156,7 @@ export const ReturnRequestForm = () => {
         {...register("proofFiles")}
         files={imageFiles}
         error={errors.proofFiles}
-        className="!mb-10"
+        className="mb-10!"
       />
 
       <ButtonBtn

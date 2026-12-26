@@ -22,7 +22,7 @@ export const AdminProductsPage = async () => {
 
         <DashboardCollectionCard
           href="/admin/products/all-products"
-          className="!w-[24.25%]"
+          className="w-[24.25%]!"
           title="All Products"
         />
 

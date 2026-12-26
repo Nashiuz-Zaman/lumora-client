@@ -45,7 +45,7 @@ const AdminProductCard = ({
             height={200}
           />
         ) : (
-          <p className="text center !center-abs">No image found</p>
+          <p className="text center center-abs!">No image found</p>
         )}
       </div>
 

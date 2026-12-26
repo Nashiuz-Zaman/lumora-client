@@ -114,7 +114,7 @@ export const ActiveCouponsPage = () => {
           sortOptions={[...CouponSortOptions]}
           setParams={setFormParams}
           onSubmit={handleSubmit}
-          className="!border-b-0"
+          className="border-b-0!"
         />
 
         {/* Expire selected button */}
@@ -122,7 +122,7 @@ export const ActiveCouponsPage = () => {
           ref={tableActionsBlockRef}
           onClick={openModal}
           isLoading={isExpiring}
-          className="text-red-600 font-inherit ml-auto px-4 !h-[50px] shrink-0"
+          className="text-red-600 font-inherit ml-auto px-4 h-[50px]! shrink-0"
           disabled={selected.length < 1}
         >
           <WarningIcon />
@@ -144,7 +144,7 @@ export const ActiveCouponsPage = () => {
 
         {/* Pagination */}
         {queryMeta?.totalPages > 1 && (
-          <div className="!h-[56px] border-t border-zinc-200 mt-auto flex items-center justify-center">
+          <div className="h-[56px]! border-t border-zinc-200 mt-auto flex items-center justify-center">
             <Pagination
               totalPages={queryMeta.totalPages}
               currentPage={queryMeta.page}

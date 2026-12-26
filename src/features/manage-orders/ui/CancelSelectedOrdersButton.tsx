@@ -20,7 +20,7 @@ export const CancelSelectedOrdersButton = ({
     ref={buttonRef}
     onClick={onClick}
     disabled={disabled}
-    className="text-red-600 font-inherit ml-auto px-4 !h-[50px] shrink-0"
+    className="text-red-600 font-inherit ml-auto px-4 h-[50px]! shrink-0"
   >
     <WarningIcon />
     Cancel Selected

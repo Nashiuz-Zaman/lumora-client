@@ -171,7 +171,7 @@ export const ConfirmedOrdersPage = () => {
           sortOptions={[...OrderSortOptions]}
           setParams={setFormParams}
           onSubmit={handleSubmit}
-          className="!border-b-0"
+          className="border-b-0!"
         />
 
         <CancelSelectedOrdersButton
@@ -193,7 +193,7 @@ export const ConfirmedOrdersPage = () => {
         />
 
         {queryMeta?.totalPages > 1 && (
-          <div className="!h-[56px] !shrink-0 border-t border-zinc-200 mt-auto flex items-center justify-center">
+          <div className="h-[56px]! shrink-0! border-t border-zinc-200 mt-auto flex items-center justify-center">
             <Pagination
               totalPages={queryMeta?.totalPages}
               currentPage={queryMeta?.page}

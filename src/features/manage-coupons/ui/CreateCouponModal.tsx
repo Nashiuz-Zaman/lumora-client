@@ -60,7 +60,7 @@ export const CreateCouponModal = ({ target }: ICreateCouponModalProps) => {
       {target &&
         createPortal(
           <ButtonBtn
-            className="primary-classes! !rounded-full !py-2 !px-5"
+            className="primary-classes! rounded-full! py-2! px-5!"
             onClick={openModal}
           >
             + New Coupon
@@ -70,7 +70,7 @@ export const CreateCouponModal = ({ target }: ICreateCouponModalProps) => {
 
       {/* Modal */}
       <BaseModal
-        className="bg-white p-6 rounded-xl shadow-md !w-full max-w-[40rem]"
+        className="bg-white p-6 rounded-xl shadow-md w-full! max-w-[40rem]"
         condition={isModalOpen}
         closeFunction={closeModal}
         allowCloseOnOutsideClick={false}

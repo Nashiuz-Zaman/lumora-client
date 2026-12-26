@@ -84,7 +84,7 @@ export const RefundModal = ({
           <ButtonBtn
             type="submit"
             isLoading={isRefunding}
-            className="primary-classes! !py-2"
+            className="primary-classes! py-2!"
           >
             Submit
           </ButtonBtn>

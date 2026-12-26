@@ -40,7 +40,7 @@ const SpecsCreator = ({
         <HeadingTag className="font-semibold text-xl">{heading}</HeadingTag>
         {fields.length < specSetsAllowed && (
           <ButtonBtn noPadding={true}
-            className="!text-primary"
+            className="text-primary!"
             type="button"
             onClick={() => append({ key: "", value: "" })}
           >
