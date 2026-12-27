@@ -9,17 +9,17 @@ import {
   useRemoveCouponFromCartMutation,
   useRemoveItemFromCartMutation,
   useUpdateCartItemQtyMutation,
-} from "@/features/manage-cart";
+} from "@/features/cart/manage-items";
 import { emptyCart } from "@/entities/cart";
 import type {
   TCartResponse,
 } from "@/entities/cart";
 import type { IAddItemToCartRequest } from "@/features/add-product-to-cart";
-import type { IAddCouponRequest } from "@/features/apply-coupon-to-cart";
+import type { IAddCouponRequest } from "@/features/cart/apply-coupon";
 import type {
   IRemoveCartItemRequest,
   IUpdateCartQtyRequest,
-} from "@/features/manage-cart";
+} from "@/features/cart/manage-items";
 import { CartStateContext } from "@/entities/cart";
 import type { ICartStateContext } from "@/entities/cart";
 import { catchAsyncGeneral } from "@/shared/lib/utils";

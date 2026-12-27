@@ -13,46 +13,49 @@ export const StepIndicator = () => {
   ];
 
   return (
-    <div className="flex items-center space-x-4 text-sm">
-      {steps.map((step, i) => {
-        const isActive = pathname.startsWith(step.path);
+    <nav aria-label="Checkout Steps" className="flex items-center space-x-4 text-sm">
+      <ol className="flex items-center space-x-4">
+        {steps.map((step, i) => {
+          const isActive = pathname.startsWith(step.path);
 
-        const circle = (
-          <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold transition-colors ${
-              isActive
-                ? "bg-primary text-zinc-50"
-                : "bg-zinc-200 text-zinc-500"
-            }`}
-          >
-            {step.number}
-          </div>
-        );
-
-        return (
-          <div key={step.number} className="flex items-center">
-            {step.isLink ? (
-              <Link href={step.path} aria-label={`Go to ${step.label}`}>
-                {circle}
-              </Link>
-            ) : (
-              circle
-            )}
-            <span
-              className={`ml-2 font-medium ${
-                isActive ? "text-primary" : "text-zinc-500"
+          const circle = (
+            <div
+              aria-current={isActive ? "step" : undefined}
+              className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold transition-colors ${
+                isActive
+                  ? "bg-primary text-zinc-50"
+                  : "bg-zinc-200 text-zinc-500"
               }`}
             >
-              {step.label}
-            </span>
+              {step.number}
+            </div>
+          );
 
-            {/* connector line */}
-            {i < steps.length - 1 && (
-              <div className="w-8 h-px bg-zinc-300 mx-4"></div>
-            )}
-          </div>
-        );
-      })}
-    </div>
+          return (
+            <li key={step.number} className="flex items-center">
+              {step.isLink ? (
+                <Link href={step.path} aria-label={`Go to ${step.label}`}>
+                  {circle}
+                </Link>
+              ) : (
+                circle
+              )}
+              <span
+                className={`ml-2 font-medium ${
+                  isActive ? "text-primary" : "text-zinc-500"
+                }`}
+              >
+                {step.label}
+              </span>
+
+              {/* connector line */}
+              {i < steps.length - 1 && (
+                <div className="w-8 h-px bg-zinc-300 mx-4" aria-hidden="true"></div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 };

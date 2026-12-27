@@ -1,3 +1,13 @@
-import { Checkout } from "@/features/checkout";
+"use client";
 
-export const CheckoutPage = () => <Checkout />;
+import { CustomerInfoForm } from "@/features/checkout/ui/CustomerInfoForm";
+import { PaymentGuide } from "@/features/checkout/ui/PaymentGuide";
+
+export const CheckoutPage = () => {
+  return (
+    <section aria-label="Checkout" className="w-full">
+      <CustomerInfoForm />
+      <PaymentGuide />
+    </section>
+  );
+};

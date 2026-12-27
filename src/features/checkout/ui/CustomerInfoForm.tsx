@@ -1,26 +1,22 @@
 "use client";
 
-import { useForm, UseFormSetError } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { usePlaceOrderMutation } from "@/features/checkout/api/checkoutApi";
+import { useCartState } from "@/entities/cart";
 import { IcfyIcon } from "@/shared/ui/IcfyIcon";
 import { InputField } from "@/shared/ui/InputField";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ErrorMessage } from "@/shared/ui/ErrorMessage";
-import type { ICustomerInfoFormValues } from "@/entities/order";
+import type { ICustomerInfoFormValues, IOrder } from "@/entities/order";
+import { OrderStatus } from "@/entities/order";
 
 export interface ICustomerInfoFormProps {
   defaultValues?: Partial<ICustomerInfoFormValues>;
-  isSubmitting?: boolean;
-  onSubmit: (args: {
-    data: ICustomerInfoFormValues;
-    setError: UseFormSetError<ICustomerInfoFormValues>;
-  }) => void;
 }
 
-export const CustomerInfoForm = ({
-  defaultValues,
-  isSubmitting,
-  onSubmit,
-}: ICustomerInfoFormProps) => {
+export const CustomerInfoForm = ({ defaultValues }: ICustomerInfoFormProps) => {
+  const [placeOrder, { isLoading }] = usePlaceOrderMutation();
+  const { cart } = useCartState();
   const {
     register,
     handleSubmit,
@@ -30,8 +26,33 @@ export const CustomerInfoForm = ({
     defaultValues,
   });
 
-  const handleFormSubmit = (data: ICustomerInfoFormValues) => {
-    onSubmit({ data, setError });
+  const handleFormSubmit = async (data: ICustomerInfoFormValues) => {
+    if (!cart) return;
+
+    const orderData: IOrder = {
+      ...data,
+      cartId: cart._id!,
+      user: cart.user,
+      items: cart.items,
+      subtotal: cart.subtotal!,
+      total: cart.total!,
+      shippingFee: cart.shippingFee,
+      discount: cart.discount,
+      tax: cart.tax,
+      status: OrderStatus.Pending,
+      activities: [],
+      isArchived: false,
+      billingAddress: data.shippingAddress,
+    };
+
+    try {
+      await placeOrder(orderData).unwrap();
+    } catch (error: any) {
+      setError("root", {
+        type: "manual",
+        message: error?.data?.message || "Failed to place order",
+      });
+    }
   };
 
   return (
@@ -140,7 +161,7 @@ export const CustomerInfoForm = ({
       </div>
 
       <ButtonBtn
-        isLoading={isSubmitting}
+        isLoading={isLoading}
         type="submit"
         className="success-classes! ml-auto gap-2 rounded-full!"
       >

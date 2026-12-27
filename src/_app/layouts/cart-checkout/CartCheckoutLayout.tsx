@@ -3,9 +3,10 @@
 import { StepIndicator } from "./StepIndicator";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
-import { OrderSummary } from "./OrderSummary";
 import { usePathname } from "next/navigation";
-import { ClearCartButton } from "@/features/clear-cart";
+import { ClearCartButton } from "@/features/cart/clear-cart";
+import { ApplyCouponToCart } from "@/features/cart/apply-coupon";
+import { OrderSummary } from "@/features/checkout";
 import { useCartState } from "@/entities/cart";
 
 export const CartCheckoutLayout = ({
@@ -28,11 +29,12 @@ export const CartCheckoutLayout = ({
       <div className="2xl:max-w-[85%] mx-auto px-4 py-6">
         <div className="mb-8">
           <div className="flex items-center justify-between">
-            <div className="flex items-center grow justify-between pr-20">
+            <div className="flex items-center grow justify-between pr-40">
               <div className="flex items-center gap-6">
                 {/* Cart Heading */}
                 <div className="shrink-0">
                   <h2 className="text-3xl font-medium mb-2">{title}</h2>
+
                   {pathname.startsWith("/cart") && cart?.totalItemQty ? (
                     <p className="text-zinc-400">
                       {cart.totalItemQty} items ready for checkout
@@ -63,7 +65,11 @@ export const CartCheckoutLayout = ({
           {children}
 
           {/* Static Order Summary */}
-          <OrderSummary />
+          <OrderSummary
+            promoCodeSlot={
+              <ApplyCouponToCart appliedCode={cart?.couponCode ?? ""} />
+            }
+          />
         </div>
       </div>
     </InnerContainer>

@@ -4,11 +4,11 @@ import type {
   TPopulatedCart,
 } from "@/entities/cart";
 import type { IAddItemToCartRequest } from "@/features/add-product-to-cart";
-import type { IAddCouponRequest } from "@/features/apply-coupon-to-cart";
+import type { IAddCouponRequest } from "@/features/cart/apply-coupon";
 import type {
   IRemoveCartItemRequest,
   IUpdateCartQtyRequest,
-} from "@/features/manage-cart";
+} from "./manage-cart.types";
 import { TAppDispatch } from "@/_app";
 
 const seedCart = (dispatch: TAppDispatch, cart: TPopulatedCart) => {

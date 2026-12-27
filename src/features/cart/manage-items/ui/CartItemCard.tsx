@@ -78,7 +78,9 @@ export const CartItemCard = ({
           <div className="grid grid-cols-[auto_1fr] items-center gap-4">
             <div className="flex items-center space-x-3">
               <button
-                className="w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                type="button"
+                aria-label="Decrease quantity"
+                className="w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:ring-2 focus-visible:ring-primary"
                 onClick={() => {
                   updateQuantity({
                     data: {
@@ -92,12 +94,14 @@ export const CartItemCard = ({
                 −
               </button>
 
-              <span className="w-12 text-center font-semibold text-lg">
+              <span className="w-12 text-center font-semibold text-lg" aria-live="polite">
                 {item.quantity}
               </span>
 
               <button
-                className="w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                type="button"
+                aria-label="Increase quantity"
+                className="w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:ring-2 focus-visible:ring-primary"
                 onClick={() => {
                   updateQuantity({
                     data: {
@@ -128,8 +132,9 @@ export const CartItemCard = ({
         {/* Remove */}
         <button
           type="button"
+          aria-label="Remove item from cart"
           title="Remove Product"
-          className="w-10 order-0 md:order-2 inline-block ml-auto h-10 rounded-full bg-red-100 hover:bg-red-200 text-red-600 items-center justify-center transition-colors duration-300 cursor-pointer"
+          className="w-10 order-0 md:order-2 inline-block ml-auto h-10 rounded-full bg-red-100 hover:bg-red-200 text-red-600 flex items-center justify-center transition-colors duration-300 cursor-pointer focus-visible:ring-2 focus-visible:ring-red-500"
           onClick={() => removeItem({ data: { cartItemId: item._id ?? "" } })}
         >
           ✕

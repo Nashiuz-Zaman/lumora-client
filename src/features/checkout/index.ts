@@ -1,2 +1,3 @@
-export { Checkout } from "./ui/Checkout";
-export { DummyPaymentGuideModal } from "./ui/DummyPaymentGuideModal";
+export { OrderSummary } from "./ui/OrderSummary";
+export type { IOrderSummaryProps } from "./ui/OrderSummary";
+export { usePlaceOrderMutation } from "./api/checkoutApi";
