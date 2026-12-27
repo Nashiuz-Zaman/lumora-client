@@ -1,4 +1,5 @@
 export { CartItemList } from "./ui/CartItemList";
+export { CartItemCard } from "./ui/CartItemCard";
 export type {
   IRemoveCartItemRequest,
   IUpdateCartQtyRequest,

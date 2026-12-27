@@ -5,7 +5,7 @@ import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 import { OrderSummary } from "./OrderSummary";
 import { usePathname } from "next/navigation";
-import { ClearCartButton } from "@/features/clear-cart";
+import { ClearCartButton } from "@/features/cart/clear-cart";
 import { useCartState } from "@/entities/cart";
 
 export const CartCheckoutLayout = ({
