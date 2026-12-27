@@ -41,6 +41,7 @@ export const FAQItem = ({ faq }: IFAQItemProps) => {
         <h3 className="text-base md:text-lg font-medium">{faq.question}</h3>
 
         <CaretDownIcon
+          aria-hidden="true"
           className={`text-zinc-500 text-lg transition-transform duration-200 ${
             open ? "-rotate-180" : ""
           }`}
