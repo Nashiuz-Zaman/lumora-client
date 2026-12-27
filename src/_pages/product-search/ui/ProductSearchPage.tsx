@@ -66,13 +66,15 @@ export const ProductSearchPage = () => {
           <div className="flex flex-col gap-4">
             {/* Results Summary */}
             <div className="text-sm">
-              <h2
+              <h1
                 ref={resultsHeadingRef}
                 className="text-2xl font-semibold mb-2 scroll-mt-80!"
               >
-                Results
-              </h2>
-              <p className="text-zinc-500">{resultsSummary}</p>
+                Search Results
+              </h1>
+              <p className="text-zinc-500" aria-live="polite">
+                {resultsSummary}
+              </p>
             </div>
 
             {/* Products Grid */}
