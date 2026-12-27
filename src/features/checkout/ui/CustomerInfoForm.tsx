@@ -1,6 +1,7 @@
 "use client";
 
 import { useForm } from "react-hook-form";
+import { catchAsyncGeneral } from "@/shared/lib/utils/error/catchAsyncGeneral";
 import { usePlaceOrderMutation } from "@/features/checkout/api/checkoutApi";
 import { useCartState } from "@/entities/cart";
 import { IcfyIcon } from "@/shared/ui/IcfyIcon";
@@ -26,38 +27,46 @@ export const CustomerInfoForm = ({ defaultValues }: ICustomerInfoFormProps) => {
     defaultValues,
   });
 
-  const handleFormSubmit = async (data: ICustomerInfoFormValues) => {
-    if (!cart) return;
+  const handleFormSubmit = catchAsyncGeneral(
+    async (args) => {
+      const data = args?.data as ICustomerInfoFormValues;
+      if (!cart) return;
 
-    const orderData: IOrder = {
-      ...data,
-      cartId: cart._id!,
-      user: cart.user,
-      items: cart.items,
-      subtotal: cart.subtotal!,
-      total: cart.total!,
-      shippingFee: cart.shippingFee,
-      discount: cart.discount,
-      tax: cart.tax,
-      status: OrderStatus.Pending,
-      activities: [],
-      isArchived: false,
-      billingAddress: data.shippingAddress,
-    };
+      const orderData: IOrder = {
+        ...data,
+        cartId: cart._id!,
+        user: cart.user,
+        items: cart.items,
+        subtotal: cart.subtotal!,
+        total: cart.total!,
+        shippingFee: cart.shippingFee,
+        discount: cart.discount,
+        tax: cart.tax,
+        status: OrderStatus.Pending,
+        activities: [],
+        isArchived: false,
+        billingAddress: data.shippingAddress,
+      };
 
-    try {
-      await placeOrder(orderData).unwrap();
-    } catch (error: any) {
-      setError("root", {
-        type: "manual",
-        message: error?.data?.message || "Failed to place order",
-      });
-    }
-  };
+      const res = await placeOrder(orderData).unwrap();
+      if (res.data?.paymentUrl) {
+        window.location.href = res.data.paymentUrl;
+      }
+    },
+    {
+      handleError: "function",
+      onError: (error: any) => {
+        setError("root", {
+          type: "manual",
+          message: error?.data?.message || "Failed to place order",
+        });
+      },
+    },
+  );
 
   return (
     <form
-      onSubmit={handleSubmit(handleFormSubmit)}
+      onSubmit={handleSubmit((data) => handleFormSubmit({ data }))}
       className="max-w-[55rem] bg-zinc-50 p-7 rounded-xl"
     >
       {/* Root-level error */}
