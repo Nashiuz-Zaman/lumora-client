@@ -1,10 +1,9 @@
 import { FAQPage } from "@/_pages/faq";
-import type { Metadata } from "next";
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "FAQs | Lumora Mart",
+  title: "Frequently Asked Questions | Lumora",
   description:
-    "Find answers to frequently asked questions about shopping, returns, shipping, and more at Lumora Mart.",
+    "Find quick answers to common questions about Lumora orders, payments, and services.",
 };
-
 export default FAQPage;

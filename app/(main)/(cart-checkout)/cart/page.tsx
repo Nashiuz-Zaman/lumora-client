@@ -1,8 +1,13 @@
-import type { Metadata } from "next";
 import { CartPage } from "@/_pages/cart";
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Your Cart - Lumora.com",
+  title: "Shopping Cart | Lumora",
+  description: "Review your selected items and proceed to secure checkout.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 const CartRoute = () => <CartPage />;

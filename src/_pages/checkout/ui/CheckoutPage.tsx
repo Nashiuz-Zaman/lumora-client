@@ -1,5 +1,3 @@
-"use client";
-
 import { CustomerInfoForm } from "@/features/checkout/ui/CustomerInfoForm";
 import { PaymentGuide } from "@/features/checkout/ui/PaymentGuide";
 
