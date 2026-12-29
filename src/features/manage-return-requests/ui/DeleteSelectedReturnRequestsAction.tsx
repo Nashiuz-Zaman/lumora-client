@@ -6,7 +6,7 @@ import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
-import { useDeleteReturnRequestsMutation } from "../api/returnRequestApi";
+import { useDeleteReturnRequestsMutation } from "@/entities/return-request";
 
 interface IDeleteSelectedReturnRequestsActionProps {
   actionRef: Ref<HTMLButtonElement>;

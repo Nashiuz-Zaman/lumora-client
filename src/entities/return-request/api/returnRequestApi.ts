@@ -1,18 +1,9 @@
-import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
 import { baseApiSlice } from "@/shared/api/baseApi";
 import type { IReturnRequest, TPopulatedReturnRequest } from "@/entities/return-request";
+import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
 
 export const returnRequestApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    // POST: Submit return request
-    createReturnRequest: builder.mutation({
-      query: (formData) => ({
-        url: "/return-requests",
-        method: "POST",
-        data: formData,
-      }),
-    }),
-
     // GET: Fetch return requests (admin use)
     getReturnRequests: builder.query<
       IApiResponse<
@@ -78,7 +69,6 @@ export const returnRequestApiSlice = baseApiSlice.injectEndpoints({
 });
 
 export const {
-  useCreateReturnRequestMutation,
   useGetReturnRequestsQuery,
   useGetReturnRequestQuery,
   useApproveReturnRequestMutation,

@@ -2,13 +2,15 @@ export { ProcessedRequestRow } from "./ui/shared/ProcessedRequestRow";
 export { DeleteSelectedReturnRequestsAction } from "./ui/DeleteSelectedReturnRequestsAction";
 export { ReturnRequestModal } from "./ui/ReturnRequestModal";
 export {
-  useApproveReturnRequestMutation,
   useCreateReturnRequestMutation,
+} from "@/features/create-return-request/api/createReturnRequestApi";
+export {
+  useApproveReturnRequestMutation,
   useDeleteReturnRequestsMutation,
   useGetReturnRequestsQuery,
   useGetReturnRequestQuery,
   useRejectReturnRequestMutation,
-} from "./api/returnRequestApi";
+} from "@/entities/return-request";
 export { useReturnRequestQueries } from "./model/useReturnRequestQueries";
 export type {
   IReturnRequestQueriesParams,
