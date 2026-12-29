@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 
 // Shared components
 import { TopPanel } from "@/features/view-admin-analytics";
-import { ReturnRequestModal } from "@/features/manage-return-requests";
+import { ReturnRequestModal } from "@/features/process-return-request";
 
 export const ReturnsLayoutMain = ({ children }: { children: ReactNode }) => {
   return (

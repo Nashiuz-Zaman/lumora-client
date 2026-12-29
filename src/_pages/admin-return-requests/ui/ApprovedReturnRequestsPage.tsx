@@ -10,7 +10,7 @@ import { useSelectable } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
-import { useReturnRequestQueries } from "@/features/manage-return-requests";
+import { useReturnRequestQueries } from "@/entities/return-request";
 import { MouseEvent, useRef } from "react";
 
 // Constants
@@ -22,15 +22,13 @@ import { ReturnRequestSortOptions, ReturnRequestStatus } from "@/entities/return
 import type { IReturnRequest } from "@/entities/return-request";
 
 // Redux / API
-import {
-  DeleteSelectedReturnRequestsAction,
-  ProcessedRequestRow,
-} from "@/features/manage-return-requests";
+import { DeleteSelectedReturnRequestsAction } from "@/features/delete-return-requests";
+import { ProcessedRequestRow } from "@/entities/return-request";
 import { useDispatch } from "react-redux";
 import {
   setIsRequestModalOpen,
   setRequestId,
-} from "@/features/manage-return-requests";
+} from "@/entities/return-request";
 import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
 
 const columns: TTableColumn[] = [

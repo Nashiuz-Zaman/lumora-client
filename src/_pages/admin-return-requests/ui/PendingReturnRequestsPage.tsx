@@ -10,7 +10,7 @@ import { PendingRequestRow } from "./PendingRequestRow";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
-import { useReturnRequestQueries } from "@/features/manage-return-requests";
+import { useReturnRequestQueries } from "@/entities/return-request";
 
 // Constants
 import { ReturnRequestStatus, ReturnRequestSortOptions } from "@/entities/return-request";
@@ -22,7 +22,7 @@ import { useDispatch } from "react-redux";
 import {
   setIsRequestModalOpen,
   setRequestId,
-} from "@/features/manage-return-requests";
+} from "@/entities/return-request";
 import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
 
 const columns: TTableColumn[] = [
