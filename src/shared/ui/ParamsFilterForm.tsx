@@ -12,7 +12,7 @@ import {
 import { InputField } from "./InputField";
 
 import { SortDropdown } from "./SortDropdown";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import type { TSortOptions } from "@/shared";
 import { SearchIcon } from "./icons/SearchIcon";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";

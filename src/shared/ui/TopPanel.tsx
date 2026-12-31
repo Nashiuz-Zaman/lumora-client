@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useRef } from "react";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 
 interface ITopPanelProps {
   /** Buttons / actions to show on the right */

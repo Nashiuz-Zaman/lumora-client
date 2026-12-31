@@ -4,7 +4,7 @@
 import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { UserMenuWithoutAvatar } from "@/_app/layouts/main/header";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useEffect, useRef } from "react";
 
 export const AdminHeader = () => {

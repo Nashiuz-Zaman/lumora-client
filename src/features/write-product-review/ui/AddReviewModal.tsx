@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useForm, Controller } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { useAuthUserState } from "@/entities/user";
 import { usePostReviewMutation } from "@/entities/review/client";
 // utils

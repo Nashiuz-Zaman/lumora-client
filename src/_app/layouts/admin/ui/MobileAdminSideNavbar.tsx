@@ -7,7 +7,7 @@ import { AdminSideNavbar } from "./AdminSideNavbar";
 import { MenuBtn } from "@/shared/ui/buttons/MenuBtn";
 import { useClickOutside } from "@/shared/lib";
 import { useDrawer } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { CloseBtn } from "@/shared/ui/buttons/CloseBtn";
 
 export const MobileAdminSideNavbar = () => {

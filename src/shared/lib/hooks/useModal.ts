@@ -1,22 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { useDispatch } from "react-redux";
-
-import { TAppDispatch } from "@/_app";
-import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
+import { useBackdrop } from "@/shared/lib/backdrop";
 
 export const useModal = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const dispatch = useDispatch<TAppDispatch>();
+  const { openBackdrop, closeBackdrop } = useBackdrop();
 
   const openModal = (): void => {
-    dispatch(setBackdropOpen(true));
+    openBackdrop();
     setIsModalOpen(true);
   };
 
   const closeModal = (): void => {
-    dispatch(setBackdropOpen(false));
+    closeBackdrop();
     setIsModalOpen(false);
   };
 

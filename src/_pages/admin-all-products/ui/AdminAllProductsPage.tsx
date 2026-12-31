@@ -15,7 +15,7 @@ import {
   useProductsQueries,
 } from "@/features/manage-products";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText, useDynamicHeight } from "@/shared/lib";
 import type { MouseEvent } from "react";
 import type { IProduct } from "@/entities/product";
