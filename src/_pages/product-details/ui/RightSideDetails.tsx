@@ -11,7 +11,7 @@ import { AboutProduct } from "./AboutProduct";
 import type { IVariant } from "@/entities/product";
 import type { IProductWithFullReviewsStats } from "@/entities/review";
 import { useCartState } from "@/entities/cart";
-import { AddProductToCart } from "@/features/add-product-to-cart";
+import { AddProductToCart } from "@/features/cart/add-product-to-cart";
 
 interface IRightSideDetailsProps {
   data: IProductWithFullReviewsStats;
