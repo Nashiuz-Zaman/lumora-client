@@ -2,7 +2,7 @@
 
 import { IParamsFilterFormProps, ParamsFilterForm } from "@/shared/ui/ParamsFilterForm";
 
-import { IReturnRequestQueriesParams } from "@/entities/return-request";
+import type { IReturnRequestQueriesParams } from "@/features/return/manage-return-requests";
 import type { IReturnRequest } from "@/entities/return-request";
 
 export const ReturnsTopParamsForm = ({

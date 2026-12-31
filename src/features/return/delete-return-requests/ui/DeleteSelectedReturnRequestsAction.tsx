@@ -1,12 +1,12 @@
 "use client";
 
 import type { Ref } from "react";
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
-import { useDeleteReturnRequestsMutation } from "@/entities/return-request";
+import { useDeleteReturnRequestsMutation } from "../api/deleteReturnRequestsApi";
 
 interface IDeleteSelectedReturnRequestsActionProps {
   actionRef: Ref<HTMLButtonElement>;

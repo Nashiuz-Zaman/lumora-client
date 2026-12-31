@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 
 // Components
@@ -12,36 +11,34 @@ import { InputField } from "@/shared/ui/InputField";
 import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 
-// Redux
-import {
-  setIsRequestModalOpen,
-  setRequestId,
-} from "@/entities/return-request";
-import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
-
 // Hooks
 import {
   useApproveReturnRequestMutation,
   useGetReturnRequestQuery,
   useRejectReturnRequestMutation,
-} from "@/entities/return-request";
+} from "../api/processReturnRequestApi";
+import { useBackdrop } from "@/shared/lib/backdrop";
 
 // Utils
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { formatPrice } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
 import { ReturnRequestStatus } from "@/entities/return-request";
-import type { TRootState } from "@/_app";
 
 interface IRefundForm {
   refundAmount: number;
 }
 
-export const ReturnRequestModal = () => {
-  const dispatch = useDispatch();
-  const { requestId, isRequestModalOpen } = useSelector(
-    (state: TRootState) => state.returnRequest,
-  );
+export interface IReturnRequestModalProps {
+  requestId: string | null;
+  onClose: () => void;
+}
+
+export const ReturnRequestModal = ({
+  requestId,
+  onClose,
+}: IReturnRequestModalProps) => {
+  const { openBackdrop, closeBackdrop } = useBackdrop();
 
   const [approveRequest, { isLoading: isApproving }] =
     useApproveReturnRequestMutation();
@@ -50,10 +47,16 @@ export const ReturnRequestModal = () => {
 
   const [issueFullRefund, setIssueFullRefund] = useState(true);
 
+  useEffect(() => {
+    if (!requestId) return;
+    openBackdrop();
+    return () => closeBackdrop();
+  }, [requestId, openBackdrop, closeBackdrop]);
+
   const { data, isFetching, isError } = useGetReturnRequestQuery(
-    { id: requestId as string, populate: "order" },
+    { id: requestId ?? "", populate: "order" },
     {
-      skip: !isRequestModalOpen || !requestId,
+      skip: !requestId,
       refetchOnMountOrArgChange: true,
     },
   );
@@ -73,7 +76,7 @@ export const ReturnRequestModal = () => {
 
   // Autofill full refund when toggled
   useEffect(() => {
-    if (isRequestModalOpen && orderTotal && issueFullRefund) {
+    if (requestId && orderTotal && issueFullRefund) {
       setValue("refundAmount", orderTotal);
     } else if (!issueFullRefund) {
       setValue("refundAmount", 0);
@@ -82,12 +85,10 @@ export const ReturnRequestModal = () => {
     return () => {
       if (issueFullRefund === false) setIssueFullRefund(true);
     };
-  }, [isRequestModalOpen, orderTotal, issueFullRefund, setValue]);
+  }, [requestId, orderTotal, issueFullRefund, setValue]);
 
   const closeFunction = () => {
-    dispatch(setIsRequestModalOpen(false));
-    dispatch(setRequestId(null));
-    dispatch(setBackdropOpen(false));
+    onClose();
     reset();
   };
 
@@ -121,7 +122,7 @@ export const ReturnRequestModal = () => {
   return (
     <BaseModal
       className="max-h-[90vh] overflow-y-auto min-h-[30rem] max-w-[60rem] w-full! bg-white p-10 rounded-xl flex flex-col gap-6"
-      condition={isRequestModalOpen}
+      condition={Boolean(requestId)}
       closeFunction={closeFunction}
     >
       {isFetching && <LoadingSpinner centered />}

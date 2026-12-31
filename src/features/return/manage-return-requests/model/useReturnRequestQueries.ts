@@ -10,12 +10,13 @@ import { cleanObject } from "@/shared/lib/utils";
 import { buildUrlWithParams } from "@/shared/lib/utils";
 
 // API Hook
-import { useGetReturnRequestsQuery } from "@/entities/return-request";
+import { useGetReturnRequestsQuery } from "../api/returnRequestApi";
 
 // Types
 import type { IQueryMeta } from "@/shared";
 import type { IReturnRequest } from "@/entities/return-request";
-import { ReturnRequestSortOptions, TReturnRequestStatus } from "@/entities/return-request";
+import { ReturnRequestSortOptions } from "@/entities/return-request";
+import type { TReturnRequestStatus } from "@/entities/return-request";
 
 export interface IReturnRequestQueriesParams {
   page: number;

@@ -7,29 +7,23 @@ import { ReturnsTopParamsForm } from "./ReturnsTopParamsForm";
 
 // Hooks
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
-import { useReturnRequestQueries } from "@/entities/return-request";
-import { MouseEvent, useRef } from "react";
+import { useReturnRequestQueries } from "@/features/return/manage-return-requests";
+import { MouseEvent, useRef, useState } from "react";
 
-// Constants
-import { ReturnRequestSortOptions, ReturnRequestStatus } from "@/entities/return-request";
-
-// Utilities
-
-// Types
-import type { IReturnRequest } from "@/entities/return-request";
+// Constants and types
+import {
+  ReturnRequestSortOptions,
+  ReturnRequestStatus,
+  type IReturnRequest,
+} from "@/entities/return-request";
 
 // Redux / API
 import { DeleteSelectedReturnRequestsAction } from "@/features/return/delete-return-requests";
-import { ProcessedRequestRow } from "@/entities/return-request";
-import { useDispatch } from "react-redux";
-import {
-  setIsRequestModalOpen,
-  setRequestId,
-} from "@/entities/return-request";
-import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
+import { ProcessedRequestRow } from "./ProcessedRequestRow";
+import { ReturnRequestModal } from "@/features/return/process-return-request";
 
 const columns: TTableColumn[] = [
   { columnTitle: "checkbox", width: "auto" },
@@ -47,7 +41,9 @@ export const ApprovedReturnRequestsPage = () => {
   const tableActionsBlockRef = useRef(null);
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Approved Return Requests");
-  const dispatch = useDispatch();
+  const [selectedRequestId, setSelectedRequestId] = useState<string | null>(
+    null,
+  );
 
   const {
     returnRequests,
@@ -91,9 +87,7 @@ export const ApprovedReturnRequestsPage = () => {
   });
 
   const handleRowClick = (_: MouseEvent<HTMLTableRowElement>, id: string) => {
-    dispatch(setRequestId(id));
-    dispatch(setBackdropOpen(true));
-    dispatch(setIsRequestModalOpen(true));
+    setSelectedRequestId(id);
   };
 
   return (
@@ -140,6 +134,10 @@ export const ApprovedReturnRequestsPage = () => {
           </div>
         )}
 
+        <ReturnRequestModal
+          requestId={selectedRequestId}
+          onClose={() => setSelectedRequestId(null)}
+        />
     </div>
   );
 };

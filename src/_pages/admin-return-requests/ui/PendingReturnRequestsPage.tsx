@@ -7,23 +7,19 @@ import { ReturnsTopParamsForm } from "./ReturnsTopParamsForm";
 import { PendingRequestRow } from "./PendingRequestRow";
 
 // Hooks
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
-import { useReturnRequestQueries } from "@/entities/return-request";
+import { useReturnRequestQueries } from "@/features/return/manage-return-requests";
 
-// Constants
-import { ReturnRequestStatus, ReturnRequestSortOptions } from "@/entities/return-request";
-
-// Types
-import type { IReturnRequest } from "@/entities/return-request";
-import { MouseEvent } from "react";
-import { useDispatch } from "react-redux";
+// Constants and types
 import {
-  setIsRequestModalOpen,
-  setRequestId,
+  ReturnRequestStatus,
+  ReturnRequestSortOptions,
+  type IReturnRequest,
 } from "@/entities/return-request";
-import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
+import { MouseEvent, useState } from "react";
+import { ReturnRequestModal } from "@/features/return/process-return-request";
 
 const columns: TTableColumn[] = [
   { columnTitle: "Order ID", width: "0.2fr" },
@@ -39,7 +35,9 @@ const columns: TTableColumn[] = [
 export const PendingReturnRequestsPage = () => {
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Pending Return Requests");
-  const dispatch = useDispatch();
+  const [selectedRequestId, setSelectedRequestId] = useState<string | null>(
+    null,
+  );
 
   const {
     returnRequests,
@@ -64,9 +62,7 @@ export const PendingReturnRequestsPage = () => {
   });
 
   const handleRowClick = (_: MouseEvent<HTMLTableRowElement>, id: string) => {
-    dispatch(setRequestId(id));
-    dispatch(setBackdropOpen(true));
-    dispatch(setIsRequestModalOpen(true));
+    setSelectedRequestId(id);
   };
 
   return (
@@ -98,6 +94,11 @@ export const PendingReturnRequestsPage = () => {
             />
           </div>
         )}
+
+        <ReturnRequestModal
+          requestId={selectedRequestId}
+          onClose={() => setSelectedRequestId(null)}
+        />
     </div>
   );
 };

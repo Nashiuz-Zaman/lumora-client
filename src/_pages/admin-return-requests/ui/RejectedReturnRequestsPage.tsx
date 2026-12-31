@@ -7,23 +7,22 @@ import { ReturnsTopParamsForm } from "./ReturnsTopParamsForm";
 
 // Hooks
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
-import { useReturnRequestQueries } from "@/entities/return-request";
+import { useReturnRequestQueries } from "@/features/return/manage-return-requests";
 import { useRef } from "react";
 
-// Constants
-import { ReturnRequestSortOptions, ReturnRequestStatus } from "@/entities/return-request";
-
-// Utilities
-
-// Types
-import type { IReturnRequest } from "@/entities/return-request";
+// Constants and types
+import {
+  ReturnRequestSortOptions,
+  ReturnRequestStatus,
+  type IReturnRequest,
+} from "@/entities/return-request";
 
 // Redux / API
 import { DeleteSelectedReturnRequestsAction } from "@/features/return/delete-return-requests";
-import { ProcessedRequestRow } from "@/entities/return-request";
+import { ProcessedRequestRow } from "./ProcessedRequestRow";
 
 const columns: TTableColumn[] = [
   { columnTitle: "checkbox", width: "auto" },

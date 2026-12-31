@@ -1,24 +1,9 @@
 import { baseApiSlice } from "@/shared/api/baseApi";
-import type { IReturnRequest, TPopulatedReturnRequest } from "@/entities/return-request";
-import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
+import type { TPopulatedReturnRequest } from "@/entities/return-request";
+import type { IApiResponse } from "@/shared";
 
-export const returnRequestApiSlice = baseApiSlice.injectEndpoints({
+export const processReturnRequestApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    // GET: Fetch return requests (admin use)
-    getReturnRequests: builder.query<
-      IApiResponse<
-        TQueryDataWithQueryMeta<{ returnRequests: IReturnRequest[] }>
-      >,
-      object
-    >({
-      query: (params = {}) => ({
-        url: "/return-requests",
-        method: "GET",
-        params,
-      }),
-      providesTags: ["ReturnRequests"],
-    }),
-
     // GET: Fetch single return request by ID
     getReturnRequest: builder.query<
       IApiResponse<{ returnRequest: Partial<TPopulatedReturnRequest> }>,
@@ -55,23 +40,12 @@ export const returnRequestApiSlice = baseApiSlice.injectEndpoints({
       }),
       invalidatesTags: ["ReturnRequests"],
     }),
-
-    // PATCH: Delete multiple return requests (admin/superAdmin)
-    deleteReturnRequests: builder.mutation<IApiResponse, { ids: string[] }>({
-      query: (body) => ({
-        url: "/return-requests/delete",
-        method: "PATCH",
-        data: body,
-      }),
-      invalidatesTags: ["ReturnRequests"],
-    }),
   }),
+  overrideExisting: "throw",
 });
 
 export const {
-  useGetReturnRequestsQuery,
   useGetReturnRequestQuery,
   useApproveReturnRequestMutation,
   useRejectReturnRequestMutation,
-  useDeleteReturnRequestsMutation,
-} = returnRequestApiSlice;
+} = processReturnRequestApiSlice;
