@@ -1,8 +1,7 @@
 "use client";
 
 // Core
-import { ReactNode, useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { ReactNode } from "react";
 
 // Components
 import {
@@ -12,31 +11,14 @@ import {
 } from "./ui";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
-import { useGetCustomerProfileDataQuery } from "@/features/manage-customer-account";
-import {
-  setCustomerProfileData,
-  setIsCustomerProfileLoading,
-} from "@/features/manage-customer-account";
 
 export const CustomerLayoutMain = ({ children }: { children: ReactNode }) => {
   const { refs } = useRefState();
-  const dispatch = useDispatch();
 
   // Calculate dynamic height excluding header
   const height = useDynamicHeight({
     refElements: [refs.customerHeader],
   });
-
-  const { data } = useGetCustomerProfileDataQuery(undefined, {
-    refetchOnMountOrArgChange: true,
-  });
-
-  useEffect(() => {
-    if (data?.data?.customerProfileData) {
-      dispatch(setCustomerProfileData(data.data.customerProfileData));
-      dispatch(setIsCustomerProfileLoading(false));
-    }
-  }, [data, dispatch]);
 
   return (
     <div className="h-screen flex flex-col max-w-[120rem] mx-auto overflow-x-hidden">

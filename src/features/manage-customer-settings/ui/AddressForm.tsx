@@ -14,7 +14,7 @@ import { showToast } from "@/shared/lib/utils";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 
 // redux
-import { useUpdateCustomerAddressMutation } from "@/features/manage-customer-account";
+import { useUpdateCustomerAddressMutation } from "../api/customerSettingsApi";
 
 // types
 import type { ICustomerAddress } from "@/entities/customer";

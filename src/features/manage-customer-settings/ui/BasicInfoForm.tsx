@@ -9,8 +9,8 @@ import { showToast } from "@/shared/lib/utils";
 import { uploadFileWithSignedUrl } from "@/shared/lib/utils/cloudinary/upload-file-with-signed-url";
 import { Heading } from "./Heading";
 import type { ICustomerProfile } from "@/entities/customer";
-import type { TBasicInfoFormValues } from "@/features/manage-customer-account";
-import { useUpdateCustomerBasicInfoMutation } from "@/features/manage-customer-account";
+import type { TBasicInfoFormValues } from "../api/customer-settings.types";
+import { useUpdateCustomerBasicInfoMutation } from "../api/customerSettingsApi";
 import { useLazyGetSignedUrlQuery } from "@/shared/api/cloudinary-api";
 import { useState } from "react";
 

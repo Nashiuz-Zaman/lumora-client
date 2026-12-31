@@ -1,7 +1,6 @@
 "use client";
 
-import { useSelector } from "react-redux";
-import { TRootState } from "@/_app";
+import { useGetCustomerProfileDataQuery } from "@/entities/customer";
 
 // Shared Components
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
@@ -13,9 +12,8 @@ import { WelcomeBanner } from "./WelcomeBanner";
 import { ProfileCard } from "./ProfileCard";
 
 export const CustomerWelcomePageMain = () => {
-  const { customerProfileData } = useSelector(
-    (state: TRootState) => state.customer
-  );
+  const { data } = useGetCustomerProfileDataQuery();
+  const customerProfileData = data?.data?.customerProfileData;
 
   const cards = [
     {

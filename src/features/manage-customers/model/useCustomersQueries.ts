@@ -15,7 +15,7 @@ import isEqual from "lodash/isEqual";
 import { UserStatus } from "@/entities/user";
 
 // API
-import { useGetCustomerListQuery } from "@/features/manage-customer-account";
+import { useGetCustomerListQuery } from "../api/customerApi";
 
 // Types
 import type { IQueryMeta } from "@/shared";

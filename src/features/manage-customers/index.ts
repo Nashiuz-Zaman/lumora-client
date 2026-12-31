@@ -4,8 +4,10 @@ export { CustomerSelectionAction } from "./ui/CustomerSelectionAction";
 export {
   useBlockCustomersMutation,
   useUnblockCustomersMutation,
-} from "@/features/manage-customer-account";
-export { useGetCustomerListQuery } from "@/features/manage-customer-account";
+  useGetCustomerListQuery,
+  useDeleteCustomersMutation,
+} from "./api/customerApi";
+export type { TCustomerListQueryParams } from "./api/customerApi";
 export { useCustomersQueries } from "./model/useCustomersQueries";
 export type {
   ICustomerQueriesParams,

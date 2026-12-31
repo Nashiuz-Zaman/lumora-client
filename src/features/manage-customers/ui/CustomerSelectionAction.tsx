@@ -10,7 +10,7 @@ import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
 import {
   useBlockCustomersMutation,
   useUnblockCustomersMutation,
-} from "@/features/manage-customer-account";
+} from "../api/customerApi";
 
 interface ICustomerSelectionActionProps {
   actionRef: Ref<HTMLButtonElement>;

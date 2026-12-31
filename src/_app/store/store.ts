@@ -4,7 +4,6 @@ import backdropReducer from "./model/backdropSlice";
 import { categoryReducer, type ICategoryTreeItem } from "@/entities/category";
 import { productQuickViewReducer } from "@/features/product-quick-view";
 import { returnRequestReducer } from "@/entities/return-request";
-import { customerReducer } from "@/features/manage-customer-account";
 import { analyticsReducer } from "@/features/view-admin-analytics";
 
 export const makeStore = (preloadedCategories?: ICategoryTreeItem[]) =>
@@ -14,7 +13,6 @@ export const makeStore = (preloadedCategories?: ICategoryTreeItem[]) =>
       productQuickView: productQuickViewReducer,
       categories: categoryReducer,
       returnRequest: returnRequestReducer,
-      customer: customerReducer,
       analytics: analyticsReducer,
       [baseApiSlice.reducerPath]: baseApiSlice.reducer,
     },

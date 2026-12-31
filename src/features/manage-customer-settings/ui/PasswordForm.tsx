@@ -13,7 +13,7 @@ import { showToast } from "@/shared/lib/utils";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 
 // Redux
-import { useUpdateCustomerPasswordFromSettingsMutation } from "@/features/manage-customer-account";
+import { useUpdateCustomerPasswordFromSettingsMutation } from "../api/customerSettingsApi";
 
 interface IPasswordFormData {
   currentPassword: string;
