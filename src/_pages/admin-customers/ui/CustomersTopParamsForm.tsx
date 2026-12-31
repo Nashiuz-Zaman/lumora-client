@@ -2,7 +2,7 @@
 
 import { IParamsFilterFormProps, ParamsFilterForm } from "@/shared/ui/ParamsFilterForm";
 import { ICustomerQueriesParams } from "@/features/manage-customers";
-import type { IOrder } from "@/entities/order";
+import type { IPaginatedCustomer } from "@/entities/customer";
 
 export const CustomersTopParamsForm = ({
   params,
@@ -10,7 +10,7 @@ export const CustomersTopParamsForm = ({
   onSubmit,
   sortOptions,
   className,
-}: IParamsFilterFormProps<ICustomerQueriesParams, IOrder>) => {
+}: IParamsFilterFormProps<ICustomerQueriesParams, IPaginatedCustomer>) => {
   return (
     <ParamsFilterForm
       params={params}

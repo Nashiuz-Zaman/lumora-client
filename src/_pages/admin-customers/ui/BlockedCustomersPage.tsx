@@ -11,15 +11,14 @@ import {
 
 // Hooks
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { useCustomersQueries } from "@/features/manage-customers";
 import { useRef } from "react";
 
 // Constants
-import { UserStatus } from "@/entities/user";
-import { OrderSortOptions } from "@/entities/order";
+import { UserSortOptions, UserStatus } from "@/entities/user";
 
 // Utilities
 
@@ -86,7 +85,7 @@ export const BlockedCustomersPage = () => {
     <div className="grow flex flex-col">
         <CustomersTopParamsForm
           params={formParams}
-          sortOptions={[...OrderSortOptions]}
+          sortOptions={[...UserSortOptions]}
           setParams={setFormParams}
           onSubmit={handleSubmit}
           className="border-b-0!"
