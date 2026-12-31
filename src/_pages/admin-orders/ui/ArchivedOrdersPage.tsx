@@ -2,16 +2,13 @@
 
 import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
-import { OrdersTopParamsForm } from "@/features/order/manage-orders";
-import { ProtectedRouteProvider } from "@/_app";
+import { OrdersTopParamsForm, useOrderQueries } from "@/features/order/manage-orders";
 import { ArchivedOrderRow } from "./ArchivedOrderRow";
 
 import { useDynamicHeight } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
-import { UserRoles } from "@/entities/user";
 import { OrderSortOptions } from "@/entities/order";
-import { useOrderQueries } from "@/features/order/manage-orders";
 import type { IOrder } from "@/entities/order";
 
 const columns: TTableColumn[] = [
@@ -28,7 +25,6 @@ const columns: TTableColumn[] = [
 export const ArchivedOrdersPage = () => {
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Archived Orders");
-  const { admin, superAdmin } = UserRoles;
 
   const {
     orders,
@@ -50,7 +46,6 @@ export const ArchivedOrdersPage = () => {
   );
 
   return (
-    <ProtectedRouteProvider allowedRoles={[admin, superAdmin]}>
       <div className="grow flex flex-col">
         <OrdersTopParamsForm
           params={formParams}
@@ -80,6 +75,5 @@ export const ArchivedOrdersPage = () => {
           </div>
         )}
       </div>
-    </ProtectedRouteProvider>
   );
 };

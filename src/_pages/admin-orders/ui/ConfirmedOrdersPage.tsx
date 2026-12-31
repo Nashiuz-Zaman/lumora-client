@@ -9,23 +9,23 @@ import {
   ConfirmedOrderRow,
   OrdersTopParamsForm,
   ShippingModal,
+  useCancelOrdersAdminMutation,
+  useMarkOrderShippedMutation,
+  useOrderQueries,
 } from "@/features/order/manage-orders";
 import type { IShippingFormValues } from "@/features/order/manage-orders";
 
 // Providers
-import { ProtectedRouteProvider } from "@/_app";
 
 // Hooks
-import { useOrderQueries } from "@/features/order/manage-orders";
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRef } from "react";
 
 // Constants
-import { UserRoles } from "@/entities/user";
 import { OrderSortOptions, OrderStatus } from "@/entities/order";
 
 // Utilities
@@ -34,12 +34,6 @@ import { showToast } from "@/shared/lib/utils";
 
 // Types
 import type { ICancelOrdersAdminArgs, IMarkOrderShippedArgs, IOrder } from "@/entities/order";
-
-// Redux / API
-import {
-  useCancelOrdersAdminMutation,
-  useMarkOrderShippedMutation,
-} from "@/features/order/manage-orders";
 
 // React Hook Form
 import { UseFormReset } from "react-hook-form";
@@ -60,7 +54,6 @@ export const ConfirmedOrdersPage = () => {
   const tableActionsBlockRef = useRef<HTMLButtonElement>(null);
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Confirmed Orders");
-  const { admin, superAdmin } = UserRoles;
 
   const {
     orders,
@@ -164,7 +157,7 @@ export const ConfirmedOrdersPage = () => {
   });
 
   return (
-    <ProtectedRouteProvider allowedRoles={[admin, superAdmin]}>
+    <>
       <div className="grow flex flex-col">
         <OrdersTopParamsForm
           params={formParams}
@@ -219,7 +212,7 @@ export const ConfirmedOrdersPage = () => {
         isLoading={isCancelling}
         defaultValues={{ reason: "" }}
       />
-    </ProtectedRouteProvider>
+    </>
   );
 };
 

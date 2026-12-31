@@ -1,30 +1,29 @@
 "use client";
 
-"use client";
-
 // Components
 import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ArchiveIcon } from "@/shared/ui/icons/ArchiveIcon";
-import { OrdersTopParamsForm } from "@/features/order/manage-orders";
+import {
+  OrdersTopParamsForm,
+  useArchiveOrdersMutation,
+  useOrderQueries,
+} from "@/features/order/manage-orders";
 import { CancelledOrderRow } from "./CancelledOrderRow";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 
 // Providers
-import { ProtectedRouteProvider } from "@/_app";
 
 // Hooks
-import { useOrderQueries } from "@/features/order/manage-orders";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRef } from "react";
 
 // Constants
-import { UserRoles } from "@/entities/user";
 import { OrderSortOptions, OrderStatus } from "@/entities/order";
 
 // Utilities
@@ -34,8 +33,6 @@ import { showToast } from "@/shared/lib/utils";
 // Types
 import type { IOrder } from "@/entities/order";
 
-// Redux / API
-import { useArchiveOrdersMutation } from "@/features/order/manage-orders";
 
 const columns: TTableColumn[] = [
   { columnTitle: "checkbox", width: "auto" },
@@ -53,7 +50,6 @@ export const CancelledOrdersPage = () => {
   const tableActionsBlockRef = useRef(null);
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Cancelled Orders");
-  const { admin, superAdmin } = UserRoles;
   const { closeModal, openModal, isModalOpen } = useModal();
 
   const {
@@ -112,7 +108,6 @@ export const CancelledOrdersPage = () => {
   });
 
   return (
-    <ProtectedRouteProvider allowedRoles={[admin, superAdmin]}>
       <div className="grow flex flex-col">
         <OrdersTopParamsForm
           params={formParams}
@@ -164,6 +159,5 @@ export const CancelledOrdersPage = () => {
           isAnimated
         />
       </div>
-    </ProtectedRouteProvider>
   );
 };

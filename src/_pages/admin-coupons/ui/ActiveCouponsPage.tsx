@@ -10,19 +10,17 @@ import { ActiveCouponRow } from "./ActiveCouponRow";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 
 // Providers
-import { ProtectedRouteProvider } from "@/_app";
 
 // Hooks
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
-import { useCouponQueries } from "@/features/manage-coupons";
+import { useCouponQueries, useExpireCouponMutation } from "@/features/manage-coupons";
 import { useRef } from "react";
 
 // Constants
-import { UserRoles } from "@/entities/user";
 import { CouponStatus, CouponSortOptions } from "@/entities/coupon";
 
 // Utilities
@@ -32,8 +30,6 @@ import { showToast } from "@/shared/lib/utils";
 // Types
 import type { ICoupon } from "@/entities/coupon";
 
-// Redux / API
-import { useExpireCouponMutation } from "@/features/manage-coupons";
 
 const columns: TTableColumn[] = [
   { columnTitle: "checkbox", width: "auto" },
@@ -50,7 +46,6 @@ export const ActiveCouponsPage = () => {
   const tableActionsBlockRef = useRef(null);
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Active Coupons");
-  const { admin, superAdmin } = UserRoles;
 
   const {
     coupons,
@@ -106,7 +101,6 @@ export const ActiveCouponsPage = () => {
   });
 
   return (
-    <ProtectedRouteProvider allowedRoles={[admin, superAdmin]}>
       <div className="grow flex flex-col">
         {/* Filter and sorting form */}
         <CouponTopParamsForm
@@ -162,6 +156,5 @@ export const ActiveCouponsPage = () => {
           isAnimated
         />
       </div>
-    </ProtectedRouteProvider>
   );
 };

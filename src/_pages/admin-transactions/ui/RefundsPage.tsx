@@ -5,16 +5,14 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
 
 // Providers
-import {ProtectedRouteProvider} from "@/_app";
 
 // Hooks
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { usePaymentQueries } from "@/features/manage-transactions";
 
 // Constants
-import { UserRoles } from "@/entities/user";
 import { PaymentSortOptions, PaymentType } from "@/entities/payment";
 
 // Types
@@ -37,7 +35,6 @@ const columns: TTableColumn[] = [
 export const RefundsPage = () => {
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Refunds");
-  const { admin, superAdmin } = UserRoles;
 
   const {
     payments,
@@ -62,7 +59,6 @@ export const RefundsPage = () => {
   });
 
   return (
-    <ProtectedRouteProvider allowedRoles={[admin, superAdmin]}>
       <div className="grow flex flex-col">
         <PaymentsTopParamsForm
           params={formParams}
@@ -92,6 +88,5 @@ export const RefundsPage = () => {
           </div>
         )}
       </div>
-    </ProtectedRouteProvider>
   );
 };

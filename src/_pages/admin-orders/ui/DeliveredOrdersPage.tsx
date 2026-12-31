@@ -4,24 +4,20 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ArchiveIcon } from "@/shared/ui/icons/ArchiveIcon";
-import { OrdersTopParamsForm } from "@/features/order/manage-orders";
+import { OrdersTopParamsForm, useArchiveOrdersMutation, useOrderQueries } from "@/features/order/manage-orders";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
-import { ProtectedRouteProvider } from "@/_app";
 import { DeliveredOrderRow } from "./DeliveredOrderRow";
 
 import { useDynamicHeight } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
-import { useOrderQueries } from "@/features/order/manage-orders";
 import { useSelectable } from "@/shared/lib";
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { useRef } from "react";
-import { UserRoles } from "@/entities/user";
 import { OrderSortOptions, OrderStatus } from "@/entities/order";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
 import type { IOrder } from "@/entities/order";
-import { useArchiveOrdersMutation } from "@/features/order/manage-orders";
 
 const columns: TTableColumn[] = [
   { columnTitle: "checkbox", width: "auto" },
@@ -39,7 +35,6 @@ export const DeliveredOrdersPage = () => {
   const { refs } = useRefState();
   const tableActionsBlockRef = useRef(null);
   useSetElementText(refs?.titleRef?.current, "Delivered Orders");
-  const { admin, superAdmin } = UserRoles;
   const { closeModal, openModal, isModalOpen } = useModal();
 
   const {
@@ -94,7 +89,6 @@ export const DeliveredOrdersPage = () => {
   });
 
   return (
-    <ProtectedRouteProvider allowedRoles={[admin, superAdmin]}>
       <div className="grow flex flex-col">
         <OrdersTopParamsForm
           params={formParams}
@@ -145,6 +139,5 @@ export const DeliveredOrdersPage = () => {
           isAnimated
         />
       </div>
-    </ProtectedRouteProvider>
   );
 };

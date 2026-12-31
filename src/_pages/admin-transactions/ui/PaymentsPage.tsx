@@ -7,16 +7,14 @@ import { PaymentsTopParamsForm } from "./PaymentsTopParamsForm";
 import { PaymentRow } from "./PaymentRow";
 
 // Providers
-import {ProtectedRouteProvider} from "@/_app";
 
 // Hooks
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { usePaymentQueries } from "@/features/manage-transactions";
 
 // Constants
-import { UserRoles } from "@/entities/user";
 import { PaymentSortOptions, PaymentType } from "@/entities/payment";
 
 // Types
@@ -34,7 +32,6 @@ const columns: TTableColumn[] = [
 export const PaymentsPage = () => {
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Payments");
-  const { admin, superAdmin } = UserRoles;
 
   const {
     payments,
@@ -56,7 +53,6 @@ export const PaymentsPage = () => {
   });
 
   return (
-    <ProtectedRouteProvider allowedRoles={[admin, superAdmin]}>
       <div className="grow flex flex-col">
         <PaymentsTopParamsForm
           params={formParams}
@@ -86,6 +82,5 @@ export const PaymentsPage = () => {
           </div>
         )}
       </div>
-    </ProtectedRouteProvider>
   );
 };
