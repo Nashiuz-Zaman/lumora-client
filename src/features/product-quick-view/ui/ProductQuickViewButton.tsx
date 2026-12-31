@@ -8,7 +8,7 @@ import {
   setIsModalOpen,
   setQuickViewModalData,
 } from "../model/productQuickViewSlice";
-import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
+import { useBackdrop } from "@/shared/lib/backdrop";
 
 interface IProductQuickViewButtonProps {
   product: TProductWithMinimalReviewStats;
@@ -18,10 +18,11 @@ export const ProductQuickViewButton = ({
   product,
 }: IProductQuickViewButtonProps) => {
   const dispatch = useDispatch();
+  const { openBackdrop } = useBackdrop();
 
   const handleClick = () => {
     dispatch(setQuickViewModalData(product));
-    dispatch(setBackdropOpen(true));
+    openBackdrop();
     dispatch(setIsModalOpen(true));
   };
 

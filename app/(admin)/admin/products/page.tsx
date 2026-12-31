@@ -1,4 +1,4 @@
-import { AdminProductsPage } from "@/_pages/admin-products/index.server";
+import { AdminProductsPage } from "@/_pages/admin/products/index.server";
 import { Metadata } from "next";
 
 

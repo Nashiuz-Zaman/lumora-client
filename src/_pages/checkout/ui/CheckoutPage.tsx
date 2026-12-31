@@ -1,5 +1,4 @@
-import { CustomerInfoForm } from "@/features/checkout/ui/CustomerInfoForm";
-import { PaymentGuide } from "@/features/checkout/ui/PaymentGuide";
+import { CustomerInfoForm, PaymentGuide } from "@/features/checkout";
 
 export const CheckoutPage = () => {
   return (

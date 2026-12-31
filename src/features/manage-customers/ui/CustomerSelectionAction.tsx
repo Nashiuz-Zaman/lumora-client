@@ -1,7 +1,7 @@
 "use client";
 
 import type { Ref } from "react";
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
@@ -10,7 +10,7 @@ import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
 import {
   useBlockCustomersMutation,
   useUnblockCustomersMutation,
-} from "@/features/manage-customer-account";
+} from "../api/customerApi";
 
 interface ICustomerSelectionActionProps {
   actionRef: Ref<HTMLButtonElement>;

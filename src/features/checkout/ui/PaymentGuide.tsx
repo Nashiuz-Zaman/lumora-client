@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { BaseModal } from "@/shared/ui/modals/BaseModal";
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { useCartState } from "@/entities/cart";
 
 export const PaymentGuide = () => {

@@ -1,18 +1,10 @@
-import { PendingReturnRequestsPage } from "@/_pages/admin-return-requests";
-import { ProtectedRouteProvider } from "@/_app";
-import { UserRoles } from "@/entities/user";
+import { PendingReturnRequestsPage } from "@/_pages/admin/return-requests";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Pending Return Requests | Admin Panel",
 };
 
-const PendingRequestsRoute = () => (
-  <ProtectedRouteProvider
-    allowedRoles={[UserRoles.admin, UserRoles.superAdmin]}
-  >
-    <PendingReturnRequestsPage />
-  </ProtectedRouteProvider>
-);
+const PendingRequestsRoute = () => <PendingReturnRequestsPage />;
 
 export default PendingRequestsRoute;

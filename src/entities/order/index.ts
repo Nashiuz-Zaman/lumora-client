@@ -22,6 +22,7 @@ export type {
   TStatusValue,
 } from "./api/get-orders-query-params";
 export type { IMarkOrderShippedArgs } from "./api/mark-order-shipped-request";
+export { createOrderFromCart } from "./model/createOrderFromCart";
 export { orderProgressSteps } from "./model/orderProgressSteps";
 export type { IOrderProgressStep } from "./model/orderProgressSteps";
 export { ProgressTracker } from "./ui/ProgressTracker";

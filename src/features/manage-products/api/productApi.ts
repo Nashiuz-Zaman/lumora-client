@@ -1,26 +1,10 @@
 import { baseApiSlice } from "@/shared/api/baseApi";
-import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
-import type { IGetProductsParams, IProduct, IUpdateProductArgs } from "@/entities/product";
-import type { TPopulatedProductInCollection } from "@/entities/product-collection";
-import type { IProductWithFullReviewsStats } from "@/entities/review";
+import type { IApiResponse } from "@/shared";
+import type { IProduct, IUpdateProductArgs } from "@/entities/product";
 
 // --- API slice ---
 export const productsApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    getProductsAdmin: builder.query<
-      IApiResponse<TQueryDataWithQueryMeta<{ products: IProduct[] }>>,
-      IGetProductsParams
-    >({
-      query: (params = {}) => ({
-        url: `/products/admin`,
-        method: "GET",
-        params: { limit: 10, ...params },
-      }),
-      providesTags: (_result, _error, params) => [
-        { type: "ProductsAdmin", id: JSON.stringify({ limit: 10, ...params }) },
-      ],
-    }),
-
     getOneProductAdmin: builder.query<IApiResponse, string>({
       query: (id) => ({
         url: `/products/${id}/admin`,
@@ -46,43 +30,6 @@ export const productsApiSlice = baseApiSlice.injectEndpoints({
       invalidatesTags: ["ProductsAdmin"],
     }),
 
-    getProductForCustomer: builder.query<
-      IApiResponse<Partial<IProductWithFullReviewsStats>>,
-      {
-        slug: string;
-        limitFields?: string;
-        populate?: string;
-        reviewStats?: boolean;
-      }
-    >({
-      query: ({ slug, limitFields, populate, reviewStats }) => ({
-        url: `/products/${slug}/customer`,
-        method: "GET",
-        params: {
-          ...(limitFields && { limitFields }),
-          ...(populate && { populate }),
-          ...(reviewStats && { reviewStats: true }),
-        },
-      }),
-      keepUnusedDataFor: 60,
-    }),
-
-    getProductsFromProductCollection: builder.query<
-      IApiResponse<
-        TQueryDataWithQueryMeta<{
-          products: TPopulatedProductInCollection[];
-        }>
-      >,
-      { slug: string; params?: Record<string, any> }
-    >({
-      query: ({ slug, params }) => ({
-        url: `/products/product-collection/${slug}`,
-        method: "GET",
-        params,
-      }),
-      keepUnusedDataFor: 60,
-    }),
-
     bulkDeleteProducts: builder.mutation<IApiResponse, string[]>({
       query: (ids) => ({
         url: "/products/bulk-delete",
@@ -100,12 +47,8 @@ export const productsApiSlice = baseApiSlice.injectEndpoints({
 // Exports
 // ----------
 export const {
-  useGetProductsAdminQuery,
   useGetOneProductAdminQuery,
   useCreateProductMutation,
   useUpdateProductMutation,
   useBulkDeleteProductsMutation,
-  useGetProductsFromProductCollectionQuery,
-  useGetProductForCustomerQuery,
-  useLazyGetProductForCustomerQuery,
 } = productsApiSlice;

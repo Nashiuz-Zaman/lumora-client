@@ -1,4 +1,4 @@
-import { ActiveCouponsPage } from "@/_pages/admin-coupons";
+import { ActiveCouponsPage } from "@/_pages/admin/coupons";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

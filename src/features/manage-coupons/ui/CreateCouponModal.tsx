@@ -7,11 +7,11 @@ import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { SelectField } from "@/shared/ui/SelectField";
 import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 import { InputField } from "@/shared/ui/InputField";
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
 import type { ICoupon } from "@/entities/coupon";
-import { useCreateCouponMutation } from "@/features/manage-coupons";
+import { useCreateCouponMutation } from "../api/couponApi";
 interface ICreateCouponModalProps {
   target?: HTMLElement | null; // where the trigger button will render
 }

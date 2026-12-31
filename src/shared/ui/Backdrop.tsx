@@ -1,7 +1,6 @@
 "use client";
 
-import { TRootState } from "@/_app";
-import { useSelector } from "react-redux";
+import { useBackdrop } from "@/shared/lib/backdrop";
 import { Transition } from "react-transition-group";
 import { useRef } from "react";
 import gsap from "gsap";
@@ -17,9 +16,7 @@ export const Backdrop = ({
   duration = 0.25,
   zIndex = 40,
 }: IBackdropProps) => {
-  const backdropOpen = useSelector(
-    (state: TRootState) => state.backdrop.backdropOpen
-  );
+  const { backdropOpen } = useBackdrop();
   const backdropRef = useRef<HTMLDivElement>(null);
 
   return (

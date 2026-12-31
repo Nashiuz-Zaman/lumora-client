@@ -11,7 +11,7 @@ import { buildUrlWithParams } from "@/shared/lib/utils";
 import isEqual from "lodash/isEqual";
 
 // API Hooks
-import { useGetCouponsQuery } from "@/features/manage-coupons";
+import { useGetCouponsQuery } from "../api/couponApi";
 
 // Types
 import type { ICoupon } from "@/entities/coupon";

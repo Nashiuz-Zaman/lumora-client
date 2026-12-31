@@ -1,5 +1,6 @@
-import type { IApiResponse } from "@/shared";
+import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
 import { baseApiSlice } from "@/shared/api/baseApi";
+import type { TPopulatedProductInCollection } from "@/entities/product-collection";
 
 export const productCollectionApi = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -13,6 +14,23 @@ export const productCollectionApi = baseApiSlice.injectEndpoints({
         method: "GET",
       }),
       providesTags: ["ProductCollectionsAdmin"],
+    }),
+
+    // Get products in a collection
+    getProductsFromProductCollection: builder.query<
+      IApiResponse<
+        TQueryDataWithQueryMeta<{
+          products: TPopulatedProductInCollection[];
+        }>
+      >,
+      { slug: string; params?: Record<string, any> }
+    >({
+      query: ({ slug, params }) => ({
+        url: `/products/product-collection/${slug}`,
+        method: "GET",
+        params,
+      }),
+      keepUnusedDataFor: 60,
     }),
 
     // Add products
@@ -47,6 +65,7 @@ export const productCollectionApi = baseApiSlice.injectEndpoints({
 // ----------
 export const {
   useGetAllProductCollectionsQuery,
+  useGetProductsFromProductCollectionQuery,
   useAddProductsToProductCollectionMutation,
   useRemoveProductsFromProductCollectionMutation,
 } = productCollectionApi;

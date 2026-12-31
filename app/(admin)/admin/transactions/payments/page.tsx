@@ -1,4 +1,4 @@
-import { PaymentsPage } from "@/_pages/admin-transactions";
+import { PaymentsPage } from "@/_pages/admin/transactions";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

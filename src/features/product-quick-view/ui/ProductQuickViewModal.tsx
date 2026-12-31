@@ -10,22 +10,23 @@ import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
 import { PriceDisplay } from "@/shared/ui/PriceDisplay";
 import { VariantSelector } from "@/shared/ui/VariantSelector";
 import { QuantitySelector } from "@/shared/ui/QuantitySelector";
-import { useLazyGetProductForCustomerQuery } from "@/features/manage-products";
+import { useLazyGetProductForCustomerQuery } from "../api/productQuickViewApi";
 import { useSelector, useDispatch } from "react-redux";
 import {
   setIsModalOpen,
   setQuickViewModalData,
 } from "../model/productQuickViewSlice";
 import { TRootState } from "@/_app";
-import { setBackdropOpen } from "@/_app/store/model/backdropSlice";
+import { useBackdrop } from "@/shared/lib/backdrop";
 import { useEffect, useRef, useState } from "react";
 import { IVariant } from "@/entities/product/lib/product-variant-utils";
-import type { IAddItemToCartRequest } from "@/features/add-product-to-cart";
+import type { IAddItemToCartRequest } from "@/features/cart/add-product-to-cart";
 import { useCartState } from "@/entities/cart";
 
 export const ProductQuickViewModal = () => {
   const router = useRouter();
   const dispatch = useDispatch();
+  const { closeBackdrop } = useBackdrop();
   const { quickViewModalData, isModalOpen } = useSelector(
     (state: TRootState) => state.productQuickView,
   );
@@ -67,7 +68,7 @@ export const ProductQuickViewModal = () => {
   }, [data, dispatch]);
 
   const closeModal = () => {
-    dispatch(setBackdropOpen(false));
+    closeBackdrop();
     dispatch(setIsModalOpen(false));
 
     setTimeout(() => {

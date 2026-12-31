@@ -1,4 +1,4 @@
-import { AdminLayoutMain } from "@/_app/layouts/admin/AdminLayoutMain";
+import { AdminLayoutMain } from "@/_app/layouts/admin";
 import { UserRoles } from "@/entities/user";
 import { ProtectedRouteProvider } from "@/_app";
 import { Suspense } from "react";

@@ -17,7 +17,7 @@ import { uploadFileWithSignedUrl } from "@/shared/lib/utils/cloudinary/upload-fi
 import {
   useCreateProductMutation,
   useUpdateProductMutation,
-} from "@/features/manage-products";
+} from "../../api/productApi";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";

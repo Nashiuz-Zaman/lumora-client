@@ -11,10 +11,10 @@ import { buildUrlWithParams } from "@/shared/lib/utils";
 import isEqual from "lodash/isEqual";
 
 // Constants
-import { OrderSortOptions } from "@/entities/order";
+import { PaymentSortOptions } from "@/entities/payment";
 
 // API Hooks
-import { useGetPaymentsQuery } from "@/features/manage-transactions";
+import { useGetPaymentsQuery } from "../api/paymentApi";
 
 // Types
 import type { IQueryMeta } from "@/shared";
@@ -59,7 +59,7 @@ export const usePaymentQueries = ({
   const finalQueryParams: IPaymentQueriesParams = useMemo(
     () => ({
       page: Number(rawQueryParams.page) || 1,
-      sort: (rawQueryParams.sort as string) || "-" + OrderSortOptions[2].value,
+      sort: (rawQueryParams.sort as string) || "-" + PaymentSortOptions[4].value,
       search: (rawQueryParams.search as string) || "",
       type: transactionType,
     }),

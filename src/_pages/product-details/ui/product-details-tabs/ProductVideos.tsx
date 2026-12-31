@@ -5,7 +5,7 @@ import Image from "next/image";
 import { NoData } from "@/shared/ui/NoData";
 import { CustomSwiper } from "@/shared/ui/CustomSwiper";
 import { ViewVideoModal } from "@/features/manage-products";
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 import { extractVideoId } from "@/shared/lib/utils";
 import type { IVideo } from "@/entities/product";
 

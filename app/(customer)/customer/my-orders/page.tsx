@@ -1,4 +1,4 @@
-import { CustomerOrdersPage } from "@/_pages/customer-orders";
+import { CustomerOrdersPage } from "@/_pages/customer/orders";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

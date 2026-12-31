@@ -1,4 +1,4 @@
-import { AdminAnalyticsPage } from "@/_pages/admin-analytics";
+import { AdminAnalyticsPage } from "@/_pages/admin/analytics";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

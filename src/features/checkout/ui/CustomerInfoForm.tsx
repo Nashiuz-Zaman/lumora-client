@@ -2,14 +2,14 @@
 
 import { useForm } from "react-hook-form";
 import { catchAsyncGeneral } from "@/shared/lib/utils/error/catchAsyncGeneral";
-import { usePlaceOrderMutation } from "@/features/checkout/api/checkoutApi";
 import { useCartState } from "@/entities/cart";
+import type { ICustomerInfoFormValues } from "@/entities/order";
+import { createOrderFromCart } from "@/entities/order";
 import { IcfyIcon } from "@/shared/ui/IcfyIcon";
 import { InputField } from "@/shared/ui/InputField";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ErrorMessage } from "@/shared/ui/ErrorMessage";
-import type { ICustomerInfoFormValues, IOrder } from "@/entities/order";
-import { OrderStatus } from "@/entities/order";
+import { usePlaceOrderMutation } from "../api/checkoutApi";
 
 export interface ICustomerInfoFormProps {
   defaultValues?: Partial<ICustomerInfoFormValues>;
@@ -32,21 +32,7 @@ export const CustomerInfoForm = ({ defaultValues }: ICustomerInfoFormProps) => {
       const data = args?.data as ICustomerInfoFormValues;
       if (!cart) return;
 
-      const orderData: IOrder = {
-        ...data,
-        cartId: cart._id!,
-        user: cart.user,
-        items: cart.items,
-        subtotal: cart.subtotal!,
-        total: cart.total!,
-        shippingFee: cart.shippingFee,
-        discount: cart.discount,
-        tax: cart.tax,
-        status: OrderStatus.Pending,
-        activities: [],
-        isArchived: false,
-        billingAddress: data.shippingAddress,
-      };
+      const orderData = createOrderFromCart(cart, data);
 
       const res = await placeOrder(orderData).unwrap();
       if (res.data?.paymentUrl) {

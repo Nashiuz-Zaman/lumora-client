@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { BaseModal } from "./BaseModal";
 import { ButtonBtn } from "../buttons/ButtonBtn";
-import { useModal } from "@/shared/lib/hooks/use-modal";
+import { useModal } from "@/shared/lib/hooks/useModal";
 
 export const DemoNoticeModal = () => {
   const { isModalOpen, openModal, closeModal } = useModal();

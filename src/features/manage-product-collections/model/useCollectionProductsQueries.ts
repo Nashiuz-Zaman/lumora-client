@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { buildUrlWithParams } from "@/shared/lib/utils";
 import { cleanObject } from "@/shared/lib/utils";
-import { useGetProductsFromProductCollectionQuery } from "@/features/manage-products";
+import { useGetProductsFromProductCollectionQuery } from "../api/productCollectionApi";
 import type { IQueryMeta } from "@/shared";
 
 export const useCollectionProductsQueries = (

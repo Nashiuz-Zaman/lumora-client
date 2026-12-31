@@ -1,4 +1,4 @@
-import { ExpiredCouponsPage } from "@/_pages/admin-coupons";
+import { ExpiredCouponsPage } from "@/_pages/admin/coupons";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

@@ -3,7 +3,7 @@
 import { ReactNode } from "react";
 
 // Shared components
-import { TopPanel } from "@/features/view-admin-analytics";
+import { TopPanel } from "@/shared/ui/TopPanel";
 
 export const AdminOrdersLayoutMain = ({
   children,

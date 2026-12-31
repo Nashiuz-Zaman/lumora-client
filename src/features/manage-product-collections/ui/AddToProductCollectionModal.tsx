@@ -1,8 +1,8 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useModal } from "@/shared/lib/hooks/use-modal";
-import { useProductCollectionModalQueries } from "@/features/manage-product-collections";
+import { useModal } from "@/shared/lib/hooks/useModal";
+import { useProductCollectionModalQueries } from "../model/useProductCollectionModalQueries";
 import { useSelectable } from "@/shared/lib";
 import { BaseModal } from "@/shared/ui/modals/BaseModal";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
@@ -13,8 +13,8 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
 import type { IProduct } from "@/entities/product";
-import { AdminProductCard } from "@/features/manage-products";
-import { useAddProductsToProductCollectionMutation } from "@/features/manage-product-collections";
+import { AdminProductCard } from "@/entities/product";
+import { useAddProductsToProductCollectionMutation } from "../api/productCollectionApi";
 
 interface IAddToProductCollectionModalProps {
   slug: string;

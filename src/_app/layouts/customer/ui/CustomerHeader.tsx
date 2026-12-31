@@ -6,7 +6,7 @@ import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { UserMenuWithAvatar } from "@/_app/layouts/main/header";
 import { useAuthUserState } from "@/entities/user";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useCartState } from "@/entities/cart";
 import { useEffect, useRef } from "react";
 

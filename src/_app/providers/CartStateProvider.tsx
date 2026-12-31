@@ -14,7 +14,7 @@ import { emptyCart } from "@/entities/cart";
 import type {
   TCartResponse,
 } from "@/entities/cart";
-import type { IAddItemToCartRequest } from "@/features/add-product-to-cart";
+import type { IAddItemToCartRequest } from "@/features/cart/add-product-to-cart";
 import type { IAddCouponRequest } from "@/features/cart/apply-coupon";
 import type {
   IRemoveCartItemRequest,

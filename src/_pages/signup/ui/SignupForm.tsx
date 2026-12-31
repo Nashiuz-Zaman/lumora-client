@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useForm, SubmitHandler, FormProvider } from "react-hook-form";
-import { useSocialLogin } from "@/features/social-login";
+import { useSocialLogin } from "@/features/auth/social-login";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { GoogleIcon } from "@/shared/ui/icons/GoogleIcon";
 import { InputField } from "@/shared/ui/InputField";

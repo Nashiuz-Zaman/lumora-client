@@ -1,10 +1,10 @@
-import {
+import type {
   TReturnReason,
   TReturnRequestStatus,
 } from "../config/constants";
-import { IOrder } from "@/entities/order";
-import { IPayment } from "@/entities/payment";
-import { IUserBasic } from "@/entities/user";
+import type { IOrder } from "@/entities/order";
+import type { IPayment } from "@/entities/payment";
+import type { IUserBasic } from "@/entities/user";
 
 // ---------------------------------------------------------
 // RETURN REQUEST MODEL
