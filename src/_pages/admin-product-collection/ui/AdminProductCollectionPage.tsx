@@ -1,7 +1,7 @@
 "use client";
 import { Pagination } from "@/shared/ui/Pagination";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { AdminProductCard } from "@/features/manage-products";
+import { AdminProductCard } from "@/entities/product";
 import { useSelectable } from "@/shared/lib";
 import {
   RemoveSelectedProductsButton,

@@ -2,8 +2,8 @@ import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { fetchProductForAdmin } from "@/features/manage-products/index.server";
 import type { IProduct } from "@/entities/product";
-import { stripIdsAndResetSku } from "@/entities/product/lib/strip-ids-and-reset-sku";
-import { CloneProductMain } from "@/features/manage-products";
+import { stripIdsAndResetSku } from "../lib/strip-ids-and-reset-sku";
+import { AdminProductClonePageView } from "./AdminProductClonePageView";
 
 export interface IAdminProductClonePageProps {
   searchParams: Promise<{ productId?: string }>;
@@ -34,5 +34,5 @@ export const AdminProductClonePage = async ({
     product = stripIdsAndResetSku(response.data as IProduct);
   }
 
-  return <CloneProductMain product={product} />;
+  return <AdminProductClonePageView product={product} />;
 };

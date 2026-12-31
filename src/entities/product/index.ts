@@ -14,3 +14,6 @@ export { useSearchProductsQuery } from "./api/searchProductsApi";
 export type { IUpdateProductArgs } from "./api/update-product-request";
 export { buildProductSearchQueryParams } from "./lib/build-product-search-query-params";
 export { useProductSearchNavigation } from "./model/useProductSearchNavigation";
+export { getProductStatusTextColor } from "./lib/product-status-utils";
+export { useGetProductsAdminQuery } from "./api/productAdminApi";
+export { AdminProductCard } from "./ui/AdminProductCard";

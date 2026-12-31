@@ -1,4 +1,4 @@
-import type { IProduct } from "../model/types";
+import type { IProduct } from "@/entities/product";
 import cloneDeep from "lodash/cloneDeep";
 
 export const stripIdsAndResetSku = (product: IProduct): IProduct => {

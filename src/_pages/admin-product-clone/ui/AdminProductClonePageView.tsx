@@ -1,12 +1,18 @@
 "use client";
 
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { ProductForm } from "../shared/ProductForm";
+import { ProductForm } from "@/features/manage-products";
 import type { IProduct } from "@/entities/product";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 
-export const CloneProductMain = ({ product }: { product?: IProduct }) => {
+interface IAdminProductClonePageViewProps {
+  product?: IProduct;
+}
+
+export const AdminProductClonePageView = ({
+  product,
+}: IAdminProductClonePageViewProps) => {
   // set the page heading below
   const { refs } = useRefState();
   useSetElementText(refs?.titleRef?.current, "Clone Product");

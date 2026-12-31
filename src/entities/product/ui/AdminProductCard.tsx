@@ -4,8 +4,8 @@ import Image from "next/image";
 
 import { formatPrice } from "@/shared/lib/utils";
 import { InputCheckbox } from "@/shared/ui/InputCheckbox";
-import type { IProduct } from "@/entities/product";
-import { TUseSelectableReturn } from "@/shared/lib";
+import type { IProduct } from "../model/types";
+import type { TUseSelectableReturn } from "@/shared/lib";
 
 interface IAdminProductCardProps {
   product: IProduct;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useGetProductsAdminQuery } from "@/features/manage-products";
+import { useGetProductsAdminQuery } from "@/entities/product";
 import type { IQueryMeta } from "@/shared";
 import { useState, ChangeEvent } from "react";
 

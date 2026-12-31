@@ -2,7 +2,7 @@ import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { fetchProductForAdmin } from "@/features/manage-products/index.server";
 import type { IProduct } from "@/entities/product";
-import { EditProductMain } from "@/features/manage-products";
+import { AdminProductEditPageView } from "./AdminProductEditPageView";
 
 export interface IAdminProductEditPageProps {
   params: Promise<{ productId: string }>;
@@ -29,5 +29,5 @@ export const AdminProductEditPage = async ({
   }
 
   const product = response.data as IProduct;
-  return <EditProductMain product={product} />;
+  return <AdminProductEditPageView product={product} />;
 };

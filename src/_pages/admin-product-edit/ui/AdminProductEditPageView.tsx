@@ -2,14 +2,20 @@
 
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { ProductForm } from "../shared/ProductForm";
+import { ProductForm } from "@/features/manage-products";
 import type { IProduct } from "@/entities/product";
 import ColorBadge from "@/shared/ui/ColorBadge";
 import { ProductStatus } from "@/entities/product";
-import { useRefState } from "@/shared/lib/hooks/use-ref-state";
+import { useRefState } from "@/shared/lib/hooks/useRefState";
 import { useSetElementText } from "@/shared/lib";
 
-export const EditProductMain = ({ product }: { product: IProduct }) => {
+interface IAdminProductEditPageViewProps {
+  product: IProduct;
+}
+
+export const AdminProductEditPageView = ({
+  product,
+}: IAdminProductEditPageViewProps) => {
   // Determine badge content and styling
   const isActive = product.status === ProductStatus.Active;
   const badgeText = isActive ? "Published" : "Draft";

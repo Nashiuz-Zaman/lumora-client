@@ -10,8 +10,7 @@ import {
   getStatusLabel,
   formatDateTime,
 } from "@/shared/lib/utils";
-import { getProductStatusTextColor } from "@/entities/order/lib/status-utils";
-import { ProductStatus } from "@/entities/product";
+import { ProductStatus, getProductStatusTextColor } from "@/entities/product";
 import type { IProduct, TProductStatusValue } from "@/entities/product";
 import type { TUseSelectableReturn } from "@/shared/lib";
 
