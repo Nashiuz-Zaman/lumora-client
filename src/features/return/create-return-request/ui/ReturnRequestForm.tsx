@@ -11,7 +11,7 @@ import { FileUploadField } from "@/shared/ui/FileUploadField";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
 import { uploadFileWithSignedUrl } from "@/shared/lib/utils/cloudinary/upload-file-with-signed-url";
-import { ReturnReasons } from "@/entities/return-request";
+import { ReturnReasons } from "@/entities/returns";
 import { useLazyGetSignedUrlQuery } from "@/shared/api/cloudinary-api";
 import { useCreateReturnRequestMutation } from "../api/createReturnRequestApi";
 

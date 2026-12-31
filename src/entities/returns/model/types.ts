@@ -1,7 +1,4 @@
-import type {
-  TReturnReason,
-  TReturnRequestStatus,
-} from "../config/constants";
+import type { TReturnReason, TReturnRequestStatus } from "../config/constants";
 import type { IOrder } from "@/entities/order";
 import type { IPayment } from "@/entities/payment";
 import type { IUserBasic } from "@/entities/user";

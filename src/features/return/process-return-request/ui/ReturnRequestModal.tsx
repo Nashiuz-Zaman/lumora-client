@@ -23,7 +23,7 @@ import { useBackdrop } from "@/shared/lib/backdrop";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { formatPrice } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
-import { ReturnRequestStatus } from "@/entities/return-request";
+import { ReturnRequestStatus } from "@/entities/returns";
 
 interface IRefundForm {
   refundAmount: number;
