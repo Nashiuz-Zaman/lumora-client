@@ -22,7 +22,7 @@ import { ReturnRequestSortOptions, ReturnRequestStatus } from "@/entities/return
 import type { IReturnRequest } from "@/entities/return-request";
 
 // Redux / API
-import { DeleteSelectedReturnRequestsAction } from "@/features/delete-return-requests";
+import { DeleteSelectedReturnRequestsAction } from "@/features/return/delete-return-requests";
 import { ProcessedRequestRow } from "@/entities/return-request";
 import { useDispatch } from "react-redux";
 import {

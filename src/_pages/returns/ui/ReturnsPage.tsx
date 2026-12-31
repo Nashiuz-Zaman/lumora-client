@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { ReturnRequestForm } from "@/features/create-return-request";
+import { ReturnRequestForm } from "@/features/return/create-return-request";
 import { ReturnProcessSteps } from "@/entities/returns/ui/ReturnProcessSteps";
 
 export const ReturnsPage = () => (
