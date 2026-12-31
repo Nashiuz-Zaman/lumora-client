@@ -1,7 +1,6 @@
-import { OrderStatus } from "@/entities/order";
+import { OrderStatus } from "../config/constants";
 import type { ICart, TPopulatedCartItem } from "@/entities/cart";
-import type { ICustomerInfoFormValues, IOrder } from "@/entities/order";
-import type { usePlaceOrderMutation } from "../api/checkoutApi";
+import type { ICustomerInfoFormValues, IOrder } from "./types";
 
 export const createOrderFromCart = (
   cart: ICart<TPopulatedCartItem>,
@@ -32,5 +31,3 @@ export const createOrderFromCart = (
     },
   ],
 });
-
-export type TPlaceOrderTrigger = ReturnType<typeof usePlaceOrderMutation>[0];

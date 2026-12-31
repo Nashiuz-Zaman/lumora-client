@@ -10,14 +10,6 @@ import { baseApiSlice } from "@/shared/api/baseApi";
 
 export const orderApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    placeOrder: builder.mutation<IApiResponse<{ paymentUrl: string }>, IOrder>({
-      query: (orderData) => ({
-        url: `/orders/`,
-        method: "POST",
-        data: orderData,
-      }),
-    }),
-
     getOrdersPrivate: builder.query<
       IApiResponse<TQueryDataWithQueryMeta<{ orders: IOrder[] }>>,
       Partial<IOrderQueriesParams>
@@ -94,7 +86,6 @@ export const orderApiSlice = baseApiSlice.injectEndpoints({
 // Exports
 // ----------
 export const {
-  usePlaceOrderMutation,
   useGetOrdersForCustomerQuery,
   useGetOrdersPrivateQuery,
   useMarkOrderShippedMutation,

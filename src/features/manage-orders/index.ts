@@ -13,7 +13,6 @@ export {
   useGetOrdersPrivateQuery,
   useMarkOrdersDeliveredMutation,
   useMarkOrderShippedMutation,
-  usePlaceOrderMutation,
 } from "./api/orderApi";
 export { useOrderQueries } from "./model/useOrderQueries";
 export { useOrderActions } from "./model/useOrderActions";
