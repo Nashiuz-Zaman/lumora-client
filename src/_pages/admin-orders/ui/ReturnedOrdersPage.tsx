@@ -4,7 +4,7 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ArchiveIcon } from "@/shared/ui/icons/ArchiveIcon";
-import { OrdersTopParamsForm } from "@/features/manage-orders";
+import { OrdersTopParamsForm } from "@/features/order/manage-orders";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 import { ProtectedRouteProvider } from "@/_app";
 import { ReturnedOrderRow } from "./ReturnedOrderRow";
@@ -12,7 +12,7 @@ import { ReturnedOrderRow } from "./ReturnedOrderRow";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
-import { useOrderQueries } from "@/features/manage-orders";
+import { useOrderQueries } from "@/features/order/manage-orders";
 import { useSelectable } from "@/shared/lib";
 import { useModal } from "@/shared/lib/hooks/use-modal";
 import { useRef } from "react";
@@ -21,7 +21,7 @@ import { OrderSortOptions, OrderStatus } from "@/entities/order";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
 import type { IOrder } from "@/entities/order";
-import { useArchiveOrdersMutation } from "@/features/manage-orders";
+import { useArchiveOrdersMutation } from "@/features/order/manage-orders";
 
 const columns: TTableColumn[] = [
   { columnTitle: "checkbox", width: "auto" },
@@ -51,7 +51,7 @@ export const ReturnedOrdersPage = () => {
     handleSubmit,
     changePage,
     refetch,
-  } = useOrderQueries({ orderStatus: OrderStatus.Returned, isPrivate: true });
+  } = useOrderQueries({ orderStatus: OrderStatus.Returned });
 
   const [archiveOrders, { isLoading: isArchiving }] =
     useArchiveOrdersMutation();

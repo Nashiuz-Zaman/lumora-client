@@ -5,7 +5,7 @@ import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
-import { useCancelOrdersCustomerMutation } from "../api/orderApi";
+import { useCancelOrdersCustomerMutation } from "../api/customerOrderApi";
 
 interface ICancelCustomerOrderButtonProps {
   orderId: string;

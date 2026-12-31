@@ -1,7 +1,6 @@
 import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
 import type {
   ICancelOrdersAdminArgs,
-  ICancelOrdersCustomerArgs,
   IMarkOrderShippedArgs,
   IOrder,
   IOrderQueriesParams,
@@ -16,19 +15,6 @@ export const orderApiSlice = baseApiSlice.injectEndpoints({
     >({
       query: (params) => ({
         url: "/orders/admin",
-        method: "GET",
-        params: {
-          ...params,
-        },
-      }),
-    }),
-
-    getOrdersForCustomer: builder.query<
-      IApiResponse<TQueryDataWithQueryMeta<{ orders: IOrder[] }>>,
-      Partial<IOrderQueriesParams>
-    >({
-      query: (params) => ({
-        url: "/orders/customers",
         method: "GET",
         params: {
           ...params,
@@ -60,17 +46,6 @@ export const orderApiSlice = baseApiSlice.injectEndpoints({
       }),
     }),
 
-    cancelOrdersCustomer: builder.mutation<
-      IApiResponse,
-      ICancelOrdersCustomerArgs
-    >({
-      query: (data) => ({
-        url: `/orders/customer/cancel`,
-        method: "PATCH",
-        data,
-      }),
-    }),
-
     archiveOrders: builder.mutation<IApiResponse, { _ids: string[] }>({
       query: (data) => ({
         url: "/orders/archive",
@@ -86,11 +61,9 @@ export const orderApiSlice = baseApiSlice.injectEndpoints({
 // Exports
 // ----------
 export const {
-  useGetOrdersForCustomerQuery,
   useGetOrdersPrivateQuery,
   useMarkOrderShippedMutation,
   useCancelOrdersAdminMutation,
-  useCancelOrdersCustomerMutation,
   useArchiveOrdersMutation,
   useMarkOrdersDeliveredMutation,
 } = orderApiSlice;

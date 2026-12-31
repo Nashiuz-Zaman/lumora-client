@@ -1,14 +1,17 @@
+import {
+  OrderStatus,
+  getOrderStatusLabel,
+  getOrderStatusTextColor,
+} from "@/entities/order";
 import type { IOrder } from "@/entities/order";
 import { formatDateTime } from "@/shared/lib/utils";
 import { formatPrice } from "@/shared/lib/utils";
-import { getOrderStatusLabel, getOrderStatusTextColor } from "@/entities/order/lib/status-utils";
 
 import { GoToIcon } from "@/shared/ui/icons/GoToIcon";
 import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
 import { LocationIcon } from "@/shared/ui/icons/LocationIcon";
-import { OrderStatus } from "@/entities/order";
 import { OrderItemCard } from "./OrderItemCard";
-import { CancelCustomerOrderButton } from "@/features/manage-orders";
+import { CancelCustomerOrderButton } from "@/features/order/customer-orders";
 
 interface IOrderCardProps {
   order: IOrder;

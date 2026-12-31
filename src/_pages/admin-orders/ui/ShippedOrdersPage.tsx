@@ -4,12 +4,12 @@ import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
 import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
 import { DeliverIcon } from "@/shared/ui/icons/DeliverIcon";
-import { OrdersTopParamsForm } from "@/features/manage-orders";
+import { OrdersTopParamsForm } from "@/features/order/manage-orders";
 import { ProtectedRouteProvider } from "@/_app";
 import { ShippedOrderRow } from "./ShippedOrderRow";
 import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
 
-import { useOrderQueries } from "@/features/manage-orders";
+import { useOrderQueries } from "@/features/order/manage-orders";
 import { useSelectable } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
@@ -24,7 +24,7 @@ import { useRef } from "react";
 import { useDynamicHeight } from "@/shared/lib";
 import { catchAsyncGeneral } from "@/shared/lib/utils";
 import { showToast } from "@/shared/lib/utils";
-import { useMarkOrdersDeliveredMutation } from "@/features/manage-orders";
+import { useMarkOrdersDeliveredMutation } from "@/features/order/manage-orders";
 
 const columns: TTableColumn[] = [
   { columnTitle: "checkbox", width: "auto" },
@@ -54,7 +54,7 @@ export const ShippedOrdersPage = () => {
     handleSubmit,
     changePage,
     refetch,
-  } = useOrderQueries({ orderStatus: OrderStatus.Shipped, isPrivate: true });
+  } = useOrderQueries({ orderStatus: OrderStatus.Shipped });
 
   const [markOrdersDelivered, { isLoading: isMarking }] =
     useMarkOrdersDeliveredMutation();

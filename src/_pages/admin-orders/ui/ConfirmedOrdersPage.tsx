@@ -9,14 +9,14 @@ import {
   ConfirmedOrderRow,
   OrdersTopParamsForm,
   ShippingModal,
-} from "@/features/manage-orders";
-import type { IShippingFormValues } from "@/features/manage-orders";
+} from "@/features/order/manage-orders";
+import type { IShippingFormValues } from "@/features/order/manage-orders";
 
 // Providers
 import { ProtectedRouteProvider } from "@/_app";
 
 // Hooks
-import { useOrderQueries } from "@/features/manage-orders";
+import { useOrderQueries } from "@/features/order/manage-orders";
 import { useModal } from "@/shared/lib/hooks/use-modal";
 import { useSelectable } from "@/shared/lib";
 import { useRefState } from "@/shared/lib/hooks/use-ref-state";
@@ -39,7 +39,7 @@ import type { ICancelOrdersAdminArgs, IMarkOrderShippedArgs, IOrder } from "@/en
 import {
   useCancelOrdersAdminMutation,
   useMarkOrderShippedMutation,
-} from "@/features/manage-orders";
+} from "@/features/order/manage-orders";
 
 // React Hook Form
 import { UseFormReset } from "react-hook-form";
@@ -71,7 +71,7 @@ export const ConfirmedOrdersPage = () => {
     handleSubmit,
     changePage,
     refetch,
-  } = useOrderQueries({ orderStatus: OrderStatus.Confirmed, isPrivate: true });
+  } = useOrderQueries({ orderStatus: OrderStatus.Confirmed });
 
   const {
     selected,

@@ -6,12 +6,15 @@ import { NoData } from "@/shared/ui/NoData";
 import { Pagination } from "@/shared/ui/Pagination";
 import { OrderCard } from "./OrderCard";
 import { PageSection } from "./PageSection";
-import { useOrderQueries } from "@/features/manage-orders";
-import type { IOrderQueriesParams, TStatusValue } from "@/entities/order";
-import { CustomerDashboardFilterForm } from "./CustomerDashboardFilterForm";
-import type { IOrder } from "@/entities/order";
-import type { TSortOptions } from "@/shared";
+import { useCustomerOrderQueries } from "@/features/order/customer-orders";
 import { OrderStatus } from "@/entities/order";
+import type {
+  IOrder,
+  IOrderQueriesParams,
+  TStatusValue,
+} from "@/entities/order";
+import { CustomerDashboardFilterForm } from "./CustomerDashboardFilterForm";
+import type { TSortOptions } from "@/shared";
 
 const STATUSES = [
   { label: "All", value: "all" },
@@ -39,10 +42,7 @@ export const CustomerOrdersPage = () => {
     handleSubmit,
     changePage,
     refetch,
-  } = useOrderQueries({
-    isPrivate: false,
-    limit: 5,
-  });
+  } = useCustomerOrderQueries({ limit: 5 });
 
   return (
     <InnerContainer className="py-10 grow">

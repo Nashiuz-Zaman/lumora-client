@@ -2,7 +2,7 @@
 
 import { Pagination } from "@/shared/ui/Pagination";
 import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
-import { OrdersTopParamsForm } from "@/features/manage-orders";
+import { OrdersTopParamsForm } from "@/features/order/manage-orders";
 import { ProtectedRouteProvider } from "@/_app";
 import { ArchivedOrderRow } from "./ArchivedOrderRow";
 
@@ -11,7 +11,7 @@ import { useRefState } from "@/shared/lib/hooks/use-ref-state";
 import { useSetElementText } from "@/shared/lib";
 import { UserRoles } from "@/entities/user";
 import { OrderSortOptions } from "@/entities/order";
-import { useOrderQueries } from "@/features/manage-orders";
+import { useOrderQueries } from "@/features/order/manage-orders";
 import type { IOrder } from "@/entities/order";
 
 const columns: TTableColumn[] = [
@@ -38,7 +38,7 @@ export const ArchivedOrdersPage = () => {
     setFormParams,
     handleSubmit,
     changePage,
-  } = useOrderQueries({ isArchived: true, isPrivate: true });
+  } = useOrderQueries({ isArchived: true });
 
   const height = useDynamicHeight({
     refElements: [refs.paramsFilterForm, refs.topPanelRef, refs.adminHeader],

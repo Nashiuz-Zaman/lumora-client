@@ -15,10 +15,7 @@ import isEqual from "lodash/isEqual";
 import { OrderSortOptions, OrderStatus } from "@/entities/order";
 
 // API Hooks
-import {
-  useGetOrdersForCustomerQuery,
-  useGetOrdersPrivateQuery,
-} from "@/features/manage-orders";
+import { useGetOrdersPrivateQuery } from "../api/orderApi";
 
 // Types
 import type { IOrderQueriesParams, TStatusValue } from "@/entities/order";
@@ -28,7 +25,6 @@ import type { IQueryMeta } from "@/shared";
 interface IUseOrderQueriesArgs {
   orderStatus?: TStatusValue;
   isArchived?: boolean;
-  isPrivate?: boolean;
   limit?: number;
   extraLimitFields?: (keyof IOrder)[];
   user?: string;
@@ -37,7 +33,6 @@ interface IUseOrderQueriesArgs {
 export const useOrderQueries = ({
   orderStatus,
   isArchived = false,
-  isPrivate = false,
   limit = 20,
   extraLimitFields = [],
   user,
@@ -139,17 +134,10 @@ export const useOrderQueries = ({
   }, [finalQueryParams, limit, extraLimitFields]);
 
   // Fetch orders
-  const adminQuery = useGetOrdersPrivateQuery(queryArgs, {
+  const query = useGetOrdersPrivateQuery(queryArgs, {
     refetchOnMountOrArgChange: true,
-    skip: !isClient || !isPrivate,
+    skip: !isClient,
   });
-
-  const customerQuery = useGetOrdersForCustomerQuery(queryArgs, {
-    refetchOnMountOrArgChange: true,
-    skip: !isClient || isPrivate,
-  });
-
-  const query = isPrivate ? adminQuery : customerQuery;
 
   return {
     formParams,
