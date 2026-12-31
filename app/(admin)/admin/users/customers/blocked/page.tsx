@@ -1,4 +1,4 @@
-import { BlockedCustomersPage } from "@/_pages/admin-customers";
+import { BlockedCustomersPage } from "@/_pages/admin/customers";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

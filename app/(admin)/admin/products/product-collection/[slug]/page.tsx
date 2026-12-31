@@ -1,4 +1,4 @@
-import { AdminProductCollectionPage as AdminProductCollectionPageView } from "@/_pages/admin-product-collection";
+import { AdminProductCollectionPage as AdminProductCollectionPageView } from "@/_pages/admin/product-collection";
 import { Metadata } from "next";
 import startCase from "lodash/startCase";
 

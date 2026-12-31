@@ -1,4 +1,4 @@
-import { AdminProductCreatePage } from "@/_pages/admin-product-create";
+import { AdminProductCreatePage } from "@/_pages/admin/product-create";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

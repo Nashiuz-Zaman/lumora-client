@@ -1,4 +1,4 @@
-import { AdminWelcomePageMain } from "@/_pages/admin-welcome";
+import { AdminWelcomePageMain } from "@/_pages/admin/welcome";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
