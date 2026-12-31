@@ -5,7 +5,7 @@ import { formatDateTime } from "@/shared/lib/utils";
 import { formatPrice } from "@/shared/lib/utils";
 
 // Types
-import type { IReturnRequest } from "@/entities/return-request";
+import type { IReturnRequest } from "@/entities/returns";
 
 interface IPendingRequestRowProps {
   requestData: IReturnRequest;

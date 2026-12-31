@@ -18,7 +18,7 @@ import {
   ReturnRequestSortOptions,
   ReturnRequestStatus,
   type IReturnRequest,
-} from "@/entities/return-request";
+} from "@/entities/returns";
 
 // Redux / API
 import { DeleteSelectedReturnRequestsAction } from "@/features/return/delete-return-requests";

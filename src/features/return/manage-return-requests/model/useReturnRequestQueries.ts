@@ -14,9 +14,9 @@ import { useGetReturnRequestsQuery } from "../api/returnRequestApi";
 
 // Types
 import type { IQueryMeta } from "@/shared";
-import type { IReturnRequest } from "@/entities/return-request";
-import { ReturnRequestSortOptions } from "@/entities/return-request";
-import type { TReturnRequestStatus } from "@/entities/return-request";
+import type { IReturnRequest } from "@/entities/returns";
+import { ReturnRequestSortOptions } from "@/entities/returns";
+import type { TReturnRequestStatus } from "@/entities/returns";
 
 export interface IReturnRequestQueriesParams {
   page: number;

@@ -1,5 +1,5 @@
 import { baseApiSlice } from "@/shared/api/baseApi";
-import type { TPopulatedReturnRequest } from "@/entities/return-request";
+import type { TPopulatedReturnRequest } from "@/entities/returns";
 import type { IApiResponse } from "@/shared";
 
 export const processReturnRequestApiSlice = baseApiSlice.injectEndpoints({

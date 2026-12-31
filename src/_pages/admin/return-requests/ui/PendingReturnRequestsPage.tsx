@@ -17,7 +17,7 @@ import {
   ReturnRequestStatus,
   ReturnRequestSortOptions,
   type IReturnRequest,
-} from "@/entities/return-request";
+} from "@/entities/returns";
 import { MouseEvent, useState } from "react";
 import { ReturnRequestModal } from "@/features/return/process-return-request";
 
