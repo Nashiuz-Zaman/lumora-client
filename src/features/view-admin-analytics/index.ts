@@ -1,4 +1,3 @@
-export { TopPanel } from "./ui/shared/TopPanel";
 export {
   useGetCustomerGrowthQuery,
   useGetOrderStatsQuery,
@@ -17,5 +16,3 @@ export {
   useGetTotalProductsSoldQuery,
   useGetTotalRevenueQuery,
 } from "./api/analyticsApi";
-export { setMonth, setYear } from "./model/analyticsSlice";
-export { default as analyticsReducer } from "./model/analyticsSlice";
