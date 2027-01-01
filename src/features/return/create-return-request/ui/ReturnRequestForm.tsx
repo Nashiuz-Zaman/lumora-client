@@ -1,32 +1,20 @@
 "use client";
 
-import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { InputField } from "@/shared/ui/InputField";
-import { SelectField } from "@/shared/ui/SelectField";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { TextArea } from "@/shared/ui/TextArea";
-import { ErrorMessage } from "@/shared/ui/ErrorMessage";
-import { FileUploadField } from "@/shared/ui/FileUploadField";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
-import { uploadFileWithSignedUrl } from "@/shared/lib/utils/cloudinary/upload-file-with-signed-url";
 import { ReturnReasons } from "@/entities/returns";
-import { useLazyGetSignedUrlQuery } from "@/shared/api/cloudinary-api";
-import { useCreateReturnRequestMutation } from "../api/createReturnRequestApi";
-
-type TFormValues = {
-  orderId: string;
-  reason: string;
-  description: string;
-  invoiceFile: FileList;
-  proofFiles?: FileList;
-};
+import {
+  ButtonBtn,
+  ErrorMessage,
+  FileUploadField,
+  InputField,
+  SelectField,
+  TextArea,
+} from "@/shared/ui";
+import { useReturnRequestSubmission } from "../model/use-return-request-submission";
+import type { IReturnRequestFormValues } from "../model/return-request-form";
 
 export const ReturnRequestForm = () => {
-  const [submitReturnRequest] = useCreateReturnRequestMutation();
-  const [getSignedUrl] = useLazyGetSignedUrlQuery();
-  const [isUploading, setIsUploading] = useState(false);
+  const { submit, isUploading } = useReturnRequestSubmission();
 
   const {
     register,
@@ -35,70 +23,24 @@ export const ReturnRequestForm = () => {
     setError,
     watch,
     formState: { errors },
-  } = useForm<TFormValues>();
+  } = useForm<IReturnRequestFormValues>();
 
   const invoiceFile = watch("invoiceFile");
   const imageFiles = watch("proofFiles");
 
-  const onSubmit = catchAsyncGeneral(
-    async (args) => {
-      const data = args?.data as TFormValues;
-      setIsUploading(true);
+  const onSubmit = handleSubmit(async (values) => {
+    const result = await submit(values);
 
-      const { orderId, reason, description, invoiceFile, proofFiles } = data;
-      const invoice = invoiceFile?.[0];
+    if (result.success) {
+      reset();
+      return;
+    }
 
-      if (!invoice) {
-        setError("invoiceFile", { message: "Invoice file is required" });
-        return;
-      }
-
-      // Upload invoice first
-      const invoiceUrl = await uploadFileWithSignedUrl(invoice, getSignedUrl);
-
-      // Upload optional images (if any)
-      let proofFileUrls: string[] = [];
-
-      if (proofFiles && proofFiles?.length > 0) {
-        const uploads = await Promise.all(
-          Array.from(proofFiles).map(
-            async (f) => await uploadFileWithSignedUrl(f, getSignedUrl),
-          ),
-        );
-
-        proofFileUrls = uploads as string[];
-      }
-
-      const payload = {
-        orderId,
-        reason,
-        description,
-        invoice: invoiceUrl,
-        files: proofFileUrls,
-      };
-
-      const res = await submitReturnRequest(payload).unwrap();
-      if (res.success) {
-        showToast({ message: res.message });
-        reset();
-      }
-    },
-    {
-      handleError: "function",
-      onError(_error, _args, message) {
-        setError("root", { message });
-      },
-      onFinally() {
-        setIsUploading(false);
-      },
-    },
-  );
+    setError("root", { message: result.message });
+  });
 
   return (
-    <form
-      onSubmit={handleSubmit((data) => onSubmit({ data }))}
-      className="space-y-6"
-    >
+    <form onSubmit={onSubmit} className="space-y-6">
       {/* Global Error */}
       {errors.root?.message && <ErrorMessage text={errors.root.message} />}
 
