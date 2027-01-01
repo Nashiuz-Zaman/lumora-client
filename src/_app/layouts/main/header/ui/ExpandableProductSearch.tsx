@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { CloseIcon } from "@/shared/ui/icons/CloseIcon";
-import { SearchIcon } from "@/shared/ui/icons/SearchIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { CloseIcon } from "@/shared/ui";
+import { SearchIcon } from "@/shared/ui";
 import { ProductSearchbar } from "./ProductSearchbar";
-import { AccordionHorizontal } from "@/shared/ui/AccordionHorizontal";
-import { AccordionVertical } from "@/shared/ui/AccordionVertical";
+import { AccordionHorizontal } from "@/shared/ui";
+import { AccordionVertical } from "@/shared/ui";
 
 interface IExpandableProductSearchProps<T> {
   portalTargetId?: string;

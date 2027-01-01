@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AccordionVertical } from "@/shared/ui/AccordionVertical";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { AccordionVertical } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
 import type { ISearchFiltersProps } from "../model/product-search";
 import { BrandCheckboxList } from "./filters/BrandCheckboxList";
 import { CategoryFilter } from "./filters/CategoryFilter";

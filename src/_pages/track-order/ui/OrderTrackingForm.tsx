@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { IcfyIcon } from "@/shared/ui/IcfyIcon";
-import { InputField } from "@/shared/ui/InputField";
+import { ButtonBtn } from "@/shared/ui";
+import { IcfyIcon } from "@/shared/ui";
+import { InputField } from "@/shared/ui";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { IOrder } from "@/entities/order";
 

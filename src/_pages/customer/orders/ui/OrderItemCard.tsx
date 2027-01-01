@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatPrice } from "@/shared/lib";
 import type { TPopulatedCartItem } from "@/entities/cart";
 
 interface IOrderItemCardProps {

@@ -1,8 +1,8 @@
 "use client";
 
 // Components
-import { Pagination } from "@/shared/ui/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
+import { Pagination } from "@/shared/ui";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui";
 import {
   CancelSelectedOrdersButton,
   CancelOrderModalAdmin,
@@ -18,9 +18,9 @@ import type { IShippingFormValues } from "@/features/order/manage-orders";
 // Providers
 
 // Hooks
-import { useModal } from "@/shared/lib/hooks/useModal";
+import { useModal } from "@/shared/lib";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRef } from "react";
@@ -29,8 +29,8 @@ import { useRef } from "react";
 import { OrderSortOptions, OrderStatus } from "@/entities/order";
 
 // Utilities
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { showToast } from "@/shared/lib";
 
 // Types
 import type { ICancelOrdersAdminArgs, IMarkOrderShippedArgs, IOrder } from "@/entities/order";

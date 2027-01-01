@@ -1,6 +1,6 @@
-import { DashboardCollectionCard } from "@/shared/ui/DashboardCollectionCard";
-import { DashboardPageHeading } from "@/shared/ui/DashboardPageHeading";
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { DashboardCollectionCard } from "@/shared/ui";
+import { DashboardPageHeading } from "@/shared/ui";
+import { InnerContainer } from "@/shared/ui";
 
 export const AdminUsersPage = () => (
   <InnerContainer className="grow">

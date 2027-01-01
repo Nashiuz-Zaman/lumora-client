@@ -1,6 +1,6 @@
 "use client";
 
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui";
 import { useGetCustomerProfileDataQuery } from "@/entities/customer";
 import {
   AddressForm,

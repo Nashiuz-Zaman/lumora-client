@@ -1,8 +1,8 @@
 "use client";
 
-import { InputCheckbox } from "@/shared/ui/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui";
 import type { ICoupon } from "@/entities/coupon";
-import { formatDateTime } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
 
 interface IActiveCouponRowProps {
   couponData: ICoupon;

@@ -1,7 +1,7 @@
 "use client";
 
-import { NoData } from "@/shared/ui/NoData";
-import { sanitizeHtml } from "@/shared/lib/utils";
+import { NoData } from "@/shared/ui";
+import { sanitizeHtml } from "@/shared/lib";
 
 export const WarrantyDetails = ({ data }: { data?: string | null }) => {
   const sanitizedHtml = data ? sanitizeHtml(data) : "";

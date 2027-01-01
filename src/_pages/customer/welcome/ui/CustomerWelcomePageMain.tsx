@@ -3,7 +3,7 @@
 import { useGetCustomerProfileDataQuery } from "@/entities/customer";
 
 // Shared Components
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui";
 
 // Local Page Components
 import { LinkCard } from "./LinkCard";

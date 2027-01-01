@@ -1,10 +1,10 @@
 "use client";
 
-import { InputCheckbox } from "@/shared/ui/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui";
 import type { IOrder } from "@/entities/order";
 import { getOrderStatusLabel, getOrderStatusTextColor } from "@/entities/order";
-import { formatPrice } from "@/shared/lib/utils";
-import { formatDateTime } from "@/shared/lib/utils";
+import { formatPrice } from "@/shared/lib";
+import { formatDateTime } from "@/shared/lib";
 
 interface IReturnedOrderRowProps {
   orderData: IOrder;

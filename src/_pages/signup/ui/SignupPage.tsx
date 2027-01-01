@@ -1,6 +1,6 @@
 "use client";
 
-import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
+import { CompanyLogoBtn } from "@/shared/ui";
 import { SignupForm } from "./SignupForm";
 
 export const SignupPage = () => (

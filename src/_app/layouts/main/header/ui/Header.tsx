@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
+import { CompanyLogoBtn } from "@/shared/ui";
 import { HeaderSearchAvatarAuthOptions } from "./HeaderSearchAvatarAuthOptions";
 import MegaMenuServerWrapper from "./MegaMenuServerWrapper";
 import { Suspense } from "react";

@@ -1,8 +1,1 @@
-import type { Metadata } from "next";
-import { AdminProductEditPage } from "@/_pages/admin/product-edit/index.server";
-
-export const metadata: Metadata = {
-  title: "Edit Product | Admin Panel",
-};
-
-export default AdminProductEditPage;
+export { metadata, AdminProductEditPage as default } from "@/_pages/admin/product-edit/index.server";

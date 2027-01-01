@@ -4,7 +4,7 @@ import { useGetOrderStatsQuery } from "@/features/view-admin-analytics";
 import { StatsCard } from "./StatsCard";
 import type { IComparison } from "@/entities/analytics";
 import type { IAnalyticDateParams } from "@/entities/analytics";
-import { ErrorMessage } from "@/shared/ui/ErrorMessage";
+import { ErrorMessage } from "@/shared/ui";
 
 interface IOrderStatsProps {
   dateParams: IAnalyticDateParams;

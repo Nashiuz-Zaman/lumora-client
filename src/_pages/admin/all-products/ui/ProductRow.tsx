@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { InputCheckbox } from "@/shared/ui/InputCheckbox";
-import { IcfyIcon } from "@/shared/ui/IcfyIcon";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import ColorBadge from "@/shared/ui/ColorBadge";
+import { InputCheckbox } from "@/shared/ui";
+import { IcfyIcon } from "@/shared/ui";
+import { LinkBtn } from "@/shared/ui";
+import { ColorBadge } from "@/shared/ui";
 import {
   formatPrice,
   getStatusLabel,
   formatDateTime,
-} from "@/shared/lib/utils";
+} from "@/shared/lib";
 import { ProductStatus, getProductStatusTextColor } from "@/entities/product";
 import type { IProduct, TProductStatusValue } from "@/entities/product";
 import type { TUseSelectableReturn } from "@/shared/lib";

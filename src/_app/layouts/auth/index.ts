@@ -1,0 +1,1 @@
+export { AuthLayoutMain } from "./AuthLayoutMain";

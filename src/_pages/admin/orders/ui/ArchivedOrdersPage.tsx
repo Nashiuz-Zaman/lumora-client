@@ -1,12 +1,12 @@
 "use client";
 
-import { Pagination } from "@/shared/ui/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
+import { Pagination } from "@/shared/ui";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui";
 import { OrdersTopParamsForm, useOrderQueries } from "@/features/order/manage-orders";
 import { ArchivedOrderRow } from "./ArchivedOrderRow";
 
 import { useDynamicHeight } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
 import { OrderSortOptions } from "@/entities/order";
 import type { IOrder } from "@/entities/order";

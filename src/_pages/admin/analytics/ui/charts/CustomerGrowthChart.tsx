@@ -1,6 +1,6 @@
 "use client";
 
-import { LineChart } from "@/shared/ui/LineChart";
+import { LineChart } from "@/shared/ui";
 import { useGetCustomerGrowthQuery } from "@/features/view-admin-analytics";
 import type { IAnalyticDateParams } from "@/entities/analytics";
 

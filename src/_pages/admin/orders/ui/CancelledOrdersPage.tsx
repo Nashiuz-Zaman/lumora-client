@@ -1,25 +1,25 @@
 "use client";
 
 // Components
-import { Pagination } from "@/shared/ui/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ArchiveIcon } from "@/shared/ui/icons/ArchiveIcon";
+import { Pagination } from "@/shared/ui";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { ArchiveIcon } from "@/shared/ui";
 import {
   OrdersTopParamsForm,
   useArchiveOrdersMutation,
   useOrderQueries,
 } from "@/features/order/manage-orders";
 import { CancelledOrderRow } from "./CancelledOrderRow";
-import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/ui";
 
 // Providers
 
 // Hooks
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
-import { useModal } from "@/shared/lib/hooks/useModal";
+import { useModal } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { useRef } from "react";
 
@@ -27,8 +27,8 @@ import { useRef } from "react";
 import { OrderSortOptions, OrderStatus } from "@/entities/order";
 
 // Utilities
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { showToast } from "@/shared/lib";
 
 // Types
 import type { IOrder } from "@/entities/order";

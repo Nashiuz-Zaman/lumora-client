@@ -1,7 +1,7 @@
 import type { TMegaMenuItem } from "../model/types";
-import type { IApiResponse } from "@/shared";
-import { catchAsyncServer } from "@/shared/lib/utils";
-import { getBaseApiUrl } from "@/shared/api/getBaseApiUrl";
+import type { IApiResponse } from "@/shared/api";
+import { catchAsyncServer } from "@/shared/lib";
+import { getBaseApiUrl } from "@/shared/api";
 
 export const fetchMegaMenuData = catchAsyncServer(async () => {
   const apiUrl = getBaseApiUrl();

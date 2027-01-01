@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { ProductCollectionSkeleton } from "@/shared/ui/skeletons/ProductCollectionSkeleton";
+import { ProductCollectionSkeleton } from "@/shared/ui";
 import { homeProductCollections } from "../../model/home-product-collections";
 import { HomeCollectionSection } from "./HomeCollectionSection";
 

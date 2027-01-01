@@ -1,6 +1,6 @@
 // core
 
-import { LocationIcon } from "@/shared/ui/icons/LocationIcon";
+import { LocationIcon } from "@/shared/ui";
 
 const AddressHeading = ({ heading }: { heading: string }) => {
   return (

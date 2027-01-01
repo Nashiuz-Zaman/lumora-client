@@ -4,12 +4,12 @@ import {
   getOrderStatusTextColor,
 } from "@/entities/order";
 import type { IOrder } from "@/entities/order";
-import { formatDateTime } from "@/shared/lib/utils";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
+import { formatPrice } from "@/shared/lib";
 
-import { GoToIcon } from "@/shared/ui/icons/GoToIcon";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { LocationIcon } from "@/shared/ui/icons/LocationIcon";
+import { GoToIcon } from "@/shared/ui";
+import { LinkBtn } from "@/shared/ui";
+import { LocationIcon } from "@/shared/ui";
 import { OrderItemCard } from "./OrderItemCard";
 import { CancelCustomerOrderButton } from "@/features/order/customer-orders";
 

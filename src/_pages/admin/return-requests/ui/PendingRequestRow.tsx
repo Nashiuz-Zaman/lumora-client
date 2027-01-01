@@ -1,8 +1,8 @@
 "use client";
 
 // Utils
-import { formatDateTime } from "@/shared/lib/utils";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
+import { formatPrice } from "@/shared/lib";
 
 // Types
 import type { IReturnRequest } from "@/entities/returns";

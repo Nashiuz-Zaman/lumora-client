@@ -1,8 +1,8 @@
-import type { IApiResponse } from "@/shared";
+import type { IApiResponse } from "@/shared/api";
 import type { IProduct } from "@/entities/product";
 import type { IProductWithFullReviewsStats } from "@/entities/review";
-import { catchAsyncServer } from "@/shared/lib/utils";
-import { getBaseApiUrl } from "@/shared/api/getBaseApiUrl";
+import { catchAsyncServer } from "@/shared/lib";
+import { getBaseApiUrl } from "@/shared/api";
 
 interface IGetProductOptions {
   limitFields?: (keyof IProduct)[];

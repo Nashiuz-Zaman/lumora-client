@@ -1,6 +1,6 @@
 "use client";
 
-import { AccordionVertical } from "@/shared/ui/AccordionVertical";
+import { AccordionVertical } from "@/shared/ui";
 import type { ICategoryTreeItem } from "@/entities/category";
 import type { UseFormSetValue } from "react-hook-form";
 import type { ISearchProductQueriesForm } from "../../model/product-search";

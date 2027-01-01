@@ -1,8 +1,8 @@
 "use client";
 
 // Components
-import { Pagination } from "@/shared/ui/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
+import { Pagination } from "@/shared/ui";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui";
 import { CustomersTopParamsForm } from "./CustomersTopParamsForm";
 import {
   BlockedCustomerRow,
@@ -11,7 +11,7 @@ import {
 
 // Hooks
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { useCustomersQueries } from "@/features/manage-customers";

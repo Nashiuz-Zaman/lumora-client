@@ -1,6 +1,6 @@
 "use client";
 
-import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
+import { CompanyLogoBtn } from "@/shared/ui";
 // core
 import Image from "next/image";
 import Link from "next/link";

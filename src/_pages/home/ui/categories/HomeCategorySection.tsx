@@ -1,4 +1,4 @@
-import { CenterContainer } from "@/shared/ui/containers/CenterContainer";
+import { CenterContainer } from "@/shared/ui";
 import { ProductCategoryCard } from "./ProductCategoryCard";
 import { fetchCategoryTree } from "@/entities/category/index.server";
 

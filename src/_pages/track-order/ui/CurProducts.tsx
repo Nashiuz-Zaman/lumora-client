@@ -5,7 +5,7 @@ import {
   TabularData,
   TRenderTableRowProps,
   TTableColumn,
-} from "@/shared/ui/TabularData";
+} from "@/shared/ui";
 import { TrackOrderTableProductRow } from "./TrackOrderTableProductRow";
 import type { TPopulatedCartItem } from "@/entities/cart";
 

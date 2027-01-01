@@ -1,4 +1,4 @@
-import { DonutChart } from "@/shared/ui/DonutChart";
+import { DonutChart } from "@/shared/ui";
 import { useGetTopCategorySalesPercentageQuery } from "@/features/view-admin-analytics";
 import type { IAnalyticDateParams } from "@/entities/analytics";
 

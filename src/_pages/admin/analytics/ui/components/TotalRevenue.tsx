@@ -1,7 +1,7 @@
 "use client";
 
 import { MetricCard } from "./MetricCard";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatPrice } from "@/shared/lib";
 import { useGetTotalRevenueQuery } from "@/features/view-admin-analytics";
 
 export const TotalRevenue = () => {

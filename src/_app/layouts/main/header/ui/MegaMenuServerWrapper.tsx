@@ -1,6 +1,6 @@
 import { MegaMenu } from "./MegaMenu";
 import { TMegaMenuItem } from "../model/types";
-import { NoData } from "@/shared/ui/NoData";
+import { NoData } from "@/shared/ui";
 import { fetchMegaMenuData } from "../index.server";
 import { MobileMegaMenu } from "./MobileMegaMenu";
 

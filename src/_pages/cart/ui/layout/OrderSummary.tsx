@@ -1,9 +1,9 @@
 "use client";
 
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { LockIcon } from "@/shared/ui/icons/LockIcon";
+import { LinkBtn } from "@/shared/ui";
+import { LockIcon } from "@/shared/ui";
 import { ApplyCouponToCart } from "@/features/cart/apply-coupon";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatPrice } from "@/shared/lib";
 import { usePathname } from "next/navigation";
 import { useCartState } from "@/entities/cart";
 

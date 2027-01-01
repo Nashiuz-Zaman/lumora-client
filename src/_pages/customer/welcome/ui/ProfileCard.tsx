@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Icon } from "@iconify/react";
 import type { ICustomerProfile } from "@/entities/customer";
-import { formatDateTime } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
 
 interface IProfileCardProps {
   user: ICustomerProfile;

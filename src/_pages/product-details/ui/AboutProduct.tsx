@@ -1,6 +1,6 @@
 "use client";
 
-import { sanitizeHtml } from "@/shared/lib/utils";
+import { sanitizeHtml } from "@/shared/lib";
 
 type AboutProductProps = {
   data: string;

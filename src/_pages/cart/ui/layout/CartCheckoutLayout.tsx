@@ -1,8 +1,8 @@
 "use client";
 
 import { StepIndicator } from "./StepIndicator";
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
+import { InnerContainer } from "@/shared/ui";
+import { LoadingSpinner } from "@/shared/ui";
 import { OrderSummary } from "./OrderSummary";
 import { usePathname } from "next/navigation";
 import { ClearCartButton } from "@/features/cart/clear-cart";

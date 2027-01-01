@@ -1,5 +1,5 @@
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
+import { InnerContainer } from "@/shared/ui";
+import { LinkBtn } from "@/shared/ui";
 import { fetchProductForAdmin } from "@/features/manage-products/index.server";
 import type { IProduct } from "@/entities/product";
 import { stripIdsAndResetSku } from "../lib/strip-ids-and-reset-sku";

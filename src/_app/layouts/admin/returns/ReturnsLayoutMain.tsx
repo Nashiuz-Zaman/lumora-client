@@ -3,7 +3,7 @@
 import { ReactNode } from "react";
 
 // Shared components
-import { TopPanel } from "@/shared/ui/TopPanel";
+import { TopPanel } from "@/shared/ui";
 
 export const ReturnsLayoutMain = ({ children }: { children: ReactNode }) => {
   return (

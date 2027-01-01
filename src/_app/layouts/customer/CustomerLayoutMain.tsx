@@ -10,7 +10,7 @@ import {
   MobileCustomerSideNavbar,
 } from "./ui";
 import { useDynamicHeight } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 
 export const CustomerLayoutMain = ({ children }: { children: ReactNode }) => {
   const { refs } = useRefState();

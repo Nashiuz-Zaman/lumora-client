@@ -6,15 +6,15 @@ import { AddReviewModal } from "@/features/write-product-review";
 import { ReviewItem } from "./ReviewItem";
 import { ReviewBreakdown } from "./ReviewBreakdown";
 
-import { Pagination } from "@/shared/ui/Pagination";
-import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
-import { NoData } from "@/shared/ui/NoData";
-import { ErrorMessage } from "@/shared/ui/ErrorMessage";
+import { Pagination } from "@/shared/ui";
+import { LoadingSpinner } from "@/shared/ui";
+import { NoData } from "@/shared/ui";
+import { ErrorMessage } from "@/shared/ui";
 
-import { useGetProductReviewsAndStatsQuery } from "@/entities/review/client";
+import { useGetProductReviewsAndStatsQuery } from "@/entities/review";
 import type { IReview, IReviewStats } from "@/entities/review";
 import type { IProductWithFullReviewsStats } from "@/entities/review";
-import type { IQueryMeta } from "@/shared";
+import type { IQueryMeta } from "@/shared/api";
 
 export const Reviews = ({
   productId,

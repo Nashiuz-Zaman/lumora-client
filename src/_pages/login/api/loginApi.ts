@@ -1,6 +1,6 @@
 import type { TCurrentUserResponse } from "@/entities/user";
 import { syncCurrentUserCache } from "@/entities/user";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import { baseApiSlice } from "@/shared/api";
 import type { ILocalLoginRequest } from "./loginApi.types";
 
 // ----------

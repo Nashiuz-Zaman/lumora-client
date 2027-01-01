@@ -4,8 +4,8 @@
 import type { IPayment } from "@/entities/payment";
 
 // utils
-import { formatDateTime } from "@/shared/lib/utils";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
+import { formatPrice } from "@/shared/lib";
 
 interface IRefundRowProps {
   paymentData: IPayment;

@@ -1,12 +1,12 @@
 "use client";
 
 // components
-import { InputCheckbox } from "@/shared/ui/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui";
 import type { IOrder } from "@/entities/order";
 
 // utils
-import { formatDateTime } from "@/shared/lib/utils";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
+import { formatPrice } from "@/shared/lib";
 
 interface IShippedOrderRowProps {
   orderData: IOrder;

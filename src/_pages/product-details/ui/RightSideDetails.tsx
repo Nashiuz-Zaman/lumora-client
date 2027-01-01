@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-import { AccordionVertical } from "@/shared/ui/AccordionVertical";
-import { RatingStars } from "@/shared/ui/RatingStars";
-import { PriceDisplay } from "@/shared/ui/PriceDisplay";
+import { AccordionVertical } from "@/shared/ui";
+import { RatingStars } from "@/shared/ui";
+import { PriceDisplay } from "@/shared/ui";
 import { AboutProduct } from "./AboutProduct";
 
 // types

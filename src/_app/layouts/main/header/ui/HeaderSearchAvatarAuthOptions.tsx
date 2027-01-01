@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CartBtn } from "@/shared/ui/buttons/CartBtn";
+import { CartBtn } from "@/shared/ui";
 import { ProductSearchSuggestionCard } from "./ProductSearchSuggestionCard";
 import { BREAKPOINTS, useMediaQuery } from "@/shared/lib";
 import { ExpandableProductSearch } from "./ExpandableProductSearch";

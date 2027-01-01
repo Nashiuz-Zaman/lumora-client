@@ -8,14 +8,14 @@ import {
   TabularData,
   TRenderTableRowProps,
   TTableColumn,
-} from "@/shared/ui/TabularData";
-import { Pagination } from "@/shared/ui/Pagination";
+} from "@/shared/ui";
+import { Pagination } from "@/shared/ui";
 import {
   DeleteSelectedProductsButton,
   useProductsQueries,
 } from "@/features/manage-products";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText, useDynamicHeight } from "@/shared/lib";
 import type { MouseEvent } from "react";
 import type { IProduct } from "@/entities/product";

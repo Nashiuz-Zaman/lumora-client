@@ -7,12 +7,12 @@ import {
   SetStateAction,
   useCallback,
 } from "react";
-import { InputField } from "@/shared/ui/InputField";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { SortDropdown } from "@/shared/ui/SortDropdown";
-import { SearchIcon } from "@/shared/ui/icons/SearchIcon";
+import { InputField } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { SortDropdown } from "@/shared/ui";
+import { SearchIcon } from "@/shared/ui";
 import { StatusTabs, TStatusOptions } from "./StatusTabs";
-import type { TSortOptions } from "@/shared";
+import type { TSortOptions } from "@/shared/lib";
 
 export interface ICustomerDashboardFilterFormProps<
   Params extends Record<string, any>,

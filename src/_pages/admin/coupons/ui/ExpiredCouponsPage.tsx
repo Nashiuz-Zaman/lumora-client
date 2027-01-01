@@ -1,20 +1,20 @@
 "use client";
 
 // Components
-import { Pagination } from "@/shared/ui/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
+import { Pagination } from "@/shared/ui";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { TrashcanIcon } from "@/shared/ui";
 import { CouponTopParamsForm } from "./CouponTopParamsForm";
 import { ExpiredCouponRow } from "./ExpiredCouponRow";
-import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/ui";
 
 // Providers
 
 // Hooks
-import { useModal } from "@/shared/lib/hooks/useModal";
+import { useModal } from "@/shared/lib";
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { useCouponQueries, useDeleteCouponsMutation } from "@/features/manage-coupons";
@@ -24,8 +24,8 @@ import { useRef } from "react";
 import { CouponStatus, CouponSortOptions } from "@/entities/coupon";
 
 // Utilities
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { showToast } from "@/shared/lib";
 
 // Types
 import type { ICoupon } from "@/entities/coupon";

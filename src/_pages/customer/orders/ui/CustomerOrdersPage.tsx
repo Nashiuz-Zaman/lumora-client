@@ -1,9 +1,9 @@
 "use client";
 
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
-import { NoData } from "@/shared/ui/NoData";
-import { Pagination } from "@/shared/ui/Pagination";
+import { InnerContainer } from "@/shared/ui";
+import { LoadingSpinner } from "@/shared/ui";
+import { NoData } from "@/shared/ui";
+import { Pagination } from "@/shared/ui";
 import { OrderCard } from "./OrderCard";
 import { PageSection } from "./PageSection";
 import { useCustomerOrderQueries } from "@/features/order/customer-orders";
@@ -14,7 +14,7 @@ import type {
   TStatusValue,
 } from "@/entities/order";
 import { CustomerDashboardFilterForm } from "./CustomerDashboardFilterForm";
-import type { TSortOptions } from "@/shared";
+import type { TSortOptions } from "@/shared/lib";
 
 const STATUSES = [
   { label: "All", value: "all" },

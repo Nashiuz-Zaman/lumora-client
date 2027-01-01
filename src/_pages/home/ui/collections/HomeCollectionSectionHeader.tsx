@@ -1,11 +1,11 @@
 "use client";
 
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { CaretLeftIcon } from "@/shared/ui/icons/CaretLeftIcon";
-import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
-import { SectionHeading } from "@/shared/ui/SectionHeading";
-import { SectionTagline } from "@/shared/ui/SectionTagline";
-import type { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
+import { ButtonBtn } from "@/shared/ui";
+import { CaretLeftIcon } from "@/shared/ui";
+import { CaretRightIcon } from "@/shared/ui";
+import { SectionHeading } from "@/shared/ui";
+import { SectionTagline } from "@/shared/ui";
+import type { TCustomSwiperProps } from "@/shared/ui";
 import { useProductSearchNavigation } from "@/entities/product";
 import type { ICategoryTreeItem } from "@/entities/category";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";

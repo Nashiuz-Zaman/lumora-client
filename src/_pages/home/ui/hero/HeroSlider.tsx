@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Slider } from "@/shared/ui/Slider";
+import { Slider } from "@/shared/ui";
 import { heroSlides } from "../../model/hero-slides";
 
 export const HeroSlider = () => {

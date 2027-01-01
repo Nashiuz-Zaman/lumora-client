@@ -1,11 +1,11 @@
 "use client";
 
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
+import { LinkBtn } from "@/shared/ui";
+import { CaretRightIcon } from "@/shared/ui";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatPrice } from "@/shared/lib";
 import Image from "next/image";
-import { RatingStars } from "@/shared/ui/RatingStars";
+import { RatingStars } from "@/shared/ui";
 
 // Featured product card
 export const FeaturedProductCard = ({
