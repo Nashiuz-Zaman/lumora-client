@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui";
 import { ReturnRequestForm } from "@/features/return/create-return-request";
-import { ReturnProcessSteps } from "@/entities/returns/ui/ReturnProcessSteps";
+import { ReturnProcessSteps } from "./ReturnProcessSteps";
 
 export const ReturnsPage = () => (
   <InnerContainer className="py-20 space-y-16">

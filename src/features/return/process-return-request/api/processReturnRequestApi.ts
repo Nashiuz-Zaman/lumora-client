@@ -1,6 +1,6 @@
-import { baseApiSlice } from "@/shared/api/baseApi";
-import type { TPopulatedReturnRequest } from "@/entities/returns";
-import type { IApiResponse } from "@/shared";
+import { baseApiSlice } from "@/shared/api";
+import type { TPopulatedReturnRequest } from "../model/populated-return-request";
+import type { IApiResponse } from "@/shared/api";
 
 export const processReturnRequestApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({

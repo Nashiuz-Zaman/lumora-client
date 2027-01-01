@@ -1,4 +1,4 @@
-import { useLazyGetSignedUrlQuery } from "@/shared/api/cloudinary-api";
+import { useLazyGetSignedUrlQuery } from "@/shared/api";
 import axios from "axios";
 
 type TGetSignedUrlFn = ReturnType<typeof useLazyGetSignedUrlQuery>[0];
@@ -6,7 +6,7 @@ type TGetSignedUrlFn = ReturnType<typeof useLazyGetSignedUrlQuery>[0];
 export const uploadFileWithSignedUrl = async (
   file: File,
   getSignedUrl: TGetSignedUrlFn,
-): Promise<string | void> => {
+): Promise<string> => {
   const response = await getSignedUrl();
 
   if (!response || !response?.data) {

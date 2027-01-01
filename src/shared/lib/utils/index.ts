@@ -7,6 +7,7 @@ export * from "./formatters/rgbToHex";
 export * from "./formatters/toLabel";
 export * from "./helpers/viewDetailedLog";
 export * from "./helpers/cleanStatusParam";
+export * from "./cloudinary/upload-file-with-signed-url";
 export * from "./helpers/getStatusLabel";
 export * from "./helpers/extractVideoId";
 export * from "./http/buildUrlWithParams";
