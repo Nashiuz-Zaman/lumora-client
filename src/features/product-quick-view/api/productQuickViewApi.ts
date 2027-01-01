@@ -1,5 +1,5 @@
-import { baseApiSlice } from "@/shared/api/baseApi";
-import type { IApiResponse } from "@/shared";
+import { baseApiSlice } from "@/shared/api";
+import type { IApiResponse } from "@/shared/api";
 import type { IProductWithFullReviewsStats } from "@/entities/review";
 
 export const productQuickViewApiSlice = baseApiSlice.injectEndpoints({

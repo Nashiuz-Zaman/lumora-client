@@ -5,11 +5,11 @@ import Image from "next/image";
 import { useForm } from "react-hook-form";
 
 // Components
-import { BaseModal } from "@/shared/ui/modals/BaseModal";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { InputField } from "@/shared/ui/InputField";
-import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
-import { ErrorMessage } from "@/shared/ui/ErrorMessage";
+import { BaseModal } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { InputField } from "@/shared/ui";
+import { LoadingSpinner } from "@/shared/ui";
+import { ErrorMessage } from "@/shared/ui";
 
 // Hooks
 import {
@@ -17,12 +17,12 @@ import {
   useGetReturnRequestQuery,
   useRejectReturnRequestMutation,
 } from "../api/processReturnRequestApi";
-import { useBackdrop } from "@/shared/lib/backdrop";
+import { useBackdrop } from "@/shared/lib";
 
 // Utils
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { formatPrice } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { formatPrice } from "@/shared/lib";
+import { showToast } from "@/shared/lib";
 import { ReturnRequestStatus } from "@/entities/returns";
 
 interface IRefundForm {

@@ -1,6 +1,6 @@
 import type { BaseQueryApi } from "@reduxjs/toolkit/query";
-import type { IApiResponse } from "@/shared";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import type { IApiResponse } from "@/shared/api";
+import { baseApiSlice } from "@/shared/api";
 import type { IUserPopulated } from "../model/user";
 
 export type TCurrentUserResponse = IApiResponse<{

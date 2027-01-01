@@ -1,14 +1,14 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { catchAsyncGeneral } from "@/shared/lib/utils/error/catchAsyncGeneral";
+import { catchAsyncGeneral } from "@/shared/lib";
 import { useCartState } from "@/entities/cart";
 import type { ICustomerInfoFormValues } from "@/entities/order";
 import { createOrderFromCart } from "@/entities/order";
-import { IcfyIcon } from "@/shared/ui/IcfyIcon";
-import { InputField } from "@/shared/ui/InputField";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ErrorMessage } from "@/shared/ui/ErrorMessage";
+import { IcfyIcon } from "@/shared/ui";
+import { InputField } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { ErrorMessage } from "@/shared/ui";
 import { usePlaceOrderMutation } from "../api/checkoutApi";
 
 export interface ICustomerInfoFormProps {

@@ -5,15 +5,15 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import isEqual from "lodash/isEqual";
 
 // Utils
-import { getQueryParamsFromSearchParams } from "@/shared/lib/utils";
-import { cleanObject } from "@/shared/lib/utils";
-import { buildUrlWithParams } from "@/shared/lib/utils";
+import { getQueryParamsFromSearchParams } from "@/shared/lib";
+import { cleanObject } from "@/shared/lib";
+import { buildUrlWithParams } from "@/shared/lib";
 
 // API Hook
 import { useGetReturnRequestsQuery } from "../api/returnRequestApi";
 
 // Types
-import type { IQueryMeta } from "@/shared";
+import type { IQueryMeta } from "@/shared/api";
 import type { IReturnRequest } from "@/entities/returns";
 import { ReturnRequestSortOptions } from "@/entities/returns";
 import type { TReturnRequestStatus } from "@/entities/returns";

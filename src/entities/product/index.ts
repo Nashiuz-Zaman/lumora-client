@@ -17,3 +17,4 @@ export { useProductSearchNavigation } from "./model/useProductSearchNavigation";
 export { getProductStatusTextColor } from "./lib/product-status-utils";
 export { useGetProductsAdminQuery } from "./api/productAdminApi";
 export { AdminProductCard } from "./ui/AdminProductCard";
+export { VariantSelector } from "./ui/VariantSelector";

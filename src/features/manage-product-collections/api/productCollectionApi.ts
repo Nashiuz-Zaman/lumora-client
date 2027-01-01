@@ -1,5 +1,5 @@
-import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared/api";
+import { baseApiSlice } from "@/shared/api";
 import type { TPopulatedProductInCollection } from "@/entities/product-collection";
 
 export const productCollectionApi = baseApiSlice.injectEndpoints({

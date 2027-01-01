@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { IVariant } from "../model/types";
 import {
-  IVariant,
+  buildVariantLabel,
+  findMatchedVariant,
   getVariantOptionKeys,
   getVariantOptionValues,
-  findMatchedVariant,
-  buildVariantLabel,
-} from "@/entities/product/lib/product-variant-utils";
+} from "../lib/product-variant-utils";
 
 interface IVariantSelectorProps {
   variants: IVariant[];

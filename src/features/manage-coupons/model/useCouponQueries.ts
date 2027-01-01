@@ -5,9 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 // Utils
-import { getQueryParamsFromSearchParams } from "@/shared/lib/utils";
-import { cleanObject } from "@/shared/lib/utils";
-import { buildUrlWithParams } from "@/shared/lib/utils";
+import { getQueryParamsFromSearchParams } from "@/shared/lib";
+import { cleanObject } from "@/shared/lib";
+import { buildUrlWithParams } from "@/shared/lib";
 import isEqual from "lodash/isEqual";
 
 // API Hooks
@@ -15,7 +15,7 @@ import { useGetCouponsQuery } from "../api/couponApi";
 
 // Types
 import type { ICoupon } from "@/entities/coupon";
-import type { IQueryMeta } from "@/shared";
+import type { IQueryMeta } from "@/shared/api";
 import { CouponSortOptions, TCouponStatus } from "@/entities/coupon";
 
 export interface ICouponQueriesParams {

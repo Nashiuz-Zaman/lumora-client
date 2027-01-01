@@ -1,10 +1,10 @@
 "use client";
 
 // components
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { InputCheckbox } from "@/shared/ui/InputCheckbox";
-import { TruckIcon } from "@/shared/ui/icons/TruckIcon";
-import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { InputCheckbox } from "@/shared/ui";
+import { TruckIcon } from "@/shared/ui";
+import { WarningIcon } from "@/shared/ui";
 
 // hooks
 import { TUseSelectableReturn } from "@/shared/lib";
@@ -13,8 +13,8 @@ import { TUseSelectableReturn } from "@/shared/lib";
 import type { IOrder } from "@/entities/order";
 
 // utils
-import { formatDateTime } from "@/shared/lib/utils";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
+import { formatPrice } from "@/shared/lib";
 
 interface IConfirmedOrderRowProps {
   orderData: IOrder;

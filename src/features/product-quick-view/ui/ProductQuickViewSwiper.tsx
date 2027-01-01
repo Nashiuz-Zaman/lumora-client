@@ -1,7 +1,7 @@
 "use client";
 
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
-import { CustomSwiper, type TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
+import { CustomSwiper, type TCustomSwiperProps } from "@/shared/ui";
 import { ProductCard } from "./ProductCard";
 
 interface IProductQuickViewSwiperProps {

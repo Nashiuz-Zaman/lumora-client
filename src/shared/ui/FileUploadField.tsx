@@ -2,7 +2,7 @@
 
 import React from "react";
 import { FieldError } from "react-hook-form";
-import { FileInputButton } from "@/shared/ui/buttons/FileInputBtn";
+import { FileInputButton } from "@/shared/ui";
 import { Icon } from "@iconify/react";
 
 interface IFileUploadFieldProps {

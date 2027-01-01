@@ -1,8 +1,8 @@
 "use client";
 
 
-import { RefsContext } from "@/shared/lib/refs";
-import type { IRefsContext } from "@/shared/lib/refs";
+import { RefsContext } from "@/shared/lib";
+import type { IRefsContext } from "@/shared/lib";
 import { useContext } from "react";
 
 export const useRefState = (): IRefsContext => {

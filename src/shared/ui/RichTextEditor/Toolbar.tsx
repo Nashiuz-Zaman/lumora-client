@@ -1,7 +1,7 @@
 "use client";
 
 import { Editor } from "@tiptap/react";
-import { rgbToHex } from "@/shared/lib/utils";
+import { rgbToHex } from "@/shared/lib";
 import { IcfyIcon } from "../IcfyIcon";
 
 interface IToolbarProps {

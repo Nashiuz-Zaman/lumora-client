@@ -2,9 +2,9 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { LockIcon } from "@/shared/ui/icons/LockIcon";
-import { formatPrice } from "@/shared/lib/utils";
+import { LinkBtn } from "@/shared/ui";
+import { LockIcon } from "@/shared/ui";
+import { formatPrice } from "@/shared/lib";
 import { useCartState } from "@/entities/cart";
 
 export interface IOrderSummaryProps {

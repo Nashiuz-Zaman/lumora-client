@@ -1,6 +1,6 @@
 import { TReviewStatus } from "../config/constants";
-import { IUser } from "@/entities/user";
-import { IProduct } from "@/entities/product";
+import type { IUser } from "@/entities/user/@x/review";
+import type { IProduct } from "@/entities/product/@x/review";
 
 // ---------------------------------------------------------
 // REVIEW MODEL

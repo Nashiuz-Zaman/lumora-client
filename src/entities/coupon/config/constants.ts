@@ -1,5 +1,5 @@
 import type { ICoupon } from "../model/types";
-import type { TSortOptions } from "@/shared";
+import type { TSortOptions } from "@/shared/lib";
 
 // Coupon status object (frozen for runtime immutability)
 export const CouponStatus = Object.freeze({

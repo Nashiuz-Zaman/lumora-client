@@ -1,5 +1,5 @@
 import type { IUser } from "../model/user";
-import type { TSortOptions } from "@/shared";
+import type { TSortOptions } from "@/shared/lib";
 
 // User roles (frozen)
 export const UserRoles = Object.freeze({

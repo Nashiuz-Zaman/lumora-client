@@ -1,10 +1,10 @@
 "use client";
 
 import { Icon } from "@iconify/react";
-import { formatDateTime } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
 import { statusDesignMap } from "../config/constants";
 import type { IOrderActivity } from "../model/types";
-import { NoData } from "@/shared/ui/NoData";
+import { NoData } from "@/shared/ui";
 
 interface IOrderActivityProps {
   activities?: IOrderActivity[];

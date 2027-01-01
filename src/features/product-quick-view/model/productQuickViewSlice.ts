@@ -1,7 +1,7 @@
 import type { IProduct } from "@/entities/product";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-interface IProductQuickViewState {
+export interface IProductQuickViewState {
   quickViewModalData: Partial<IProduct> | null;
   isModalOpen: boolean;
 }

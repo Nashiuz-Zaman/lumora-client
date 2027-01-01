@@ -1,10 +1,10 @@
 "use client";
 
-import { useModal } from "@/shared/lib/hooks/useModal";
-import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
-import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
+import { useModal } from "@/shared/lib";
+import { catchAsyncGeneral, showToast } from "@/shared/lib";
+import { ButtonBtn } from "@/shared/ui";
+import { ConfirmationModal } from "@/shared/ui";
+import { TrashcanIcon } from "@/shared/ui";
 import { useRemoveProductsFromProductCollectionMutation } from "../api/productCollectionApi";
 
 interface IRemoveSelectedProductsButtonProps {

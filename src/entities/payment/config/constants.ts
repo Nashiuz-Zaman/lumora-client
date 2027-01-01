@@ -1,4 +1,4 @@
-import type { TSortOptions } from "@/shared";
+import type { TSortOptions } from "@/shared/lib";
 import type { IPayment } from "../model/types";
 
 export const PaymentType = Object.freeze({

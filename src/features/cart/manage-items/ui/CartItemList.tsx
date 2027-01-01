@@ -1,9 +1,9 @@
 "use client";
 
 import { CartItemCard } from "./CartItemCard";
-import { CartIcon } from "@/shared/ui/icons/CartIcon";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { NoData } from "@/shared/ui/NoData";
+import { CartIcon } from "@/shared/ui";
+import { LinkBtn } from "@/shared/ui";
+import { NoData } from "@/shared/ui";
 import { useCartState } from "@/entities/cart";
 
 export const CartItemList = () => {

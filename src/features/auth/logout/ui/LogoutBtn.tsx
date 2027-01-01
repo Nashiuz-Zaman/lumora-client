@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ButtonBtn } from "@/shared/ui";
 import { useLogout } from "../model/useLogout";
 
 interface ILogoutBtnProps {

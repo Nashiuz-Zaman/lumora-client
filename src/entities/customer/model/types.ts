@@ -1,4 +1,4 @@
-import { IUserBasic, IUser } from "@/entities/user";
+import type { IUserBasic, IUser } from "@/entities/user/@x/customer";
 
 // ---------------------------------------------------------
 // CUSTOMER ADDRESS

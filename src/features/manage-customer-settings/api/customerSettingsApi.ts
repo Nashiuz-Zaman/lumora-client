@@ -1,6 +1,6 @@
-import type { IApiResponse } from "@/shared";
+import type { IApiResponse } from "@/shared/api";
 import type { ICustomerAddress } from "@/entities/customer";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import { baseApiSlice } from "@/shared/api";
 import type { TBasicInfoFormValues } from "./customer-settings.types";
 
 export const customerSettingsApiSlice = baseApiSlice.injectEndpoints({

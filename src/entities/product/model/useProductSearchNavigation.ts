@@ -1,7 +1,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
-import type { ICategoryTreeItem } from "@/entities/category";
-import { buildUrlWithParams } from "@/shared/lib/utils";
+import type { ICategoryTreeItem } from "@/entities/category/@x/product";
+import { buildUrlWithParams } from "@/shared/lib";
 import { buildProductSearchQueryParams } from "../lib/build-product-search-query-params";
 
 export type TProductSearchCategoryInput =

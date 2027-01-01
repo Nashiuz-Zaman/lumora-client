@@ -1,9 +1,9 @@
 import { ProductSortOptions } from "../config/constants";
 import type { IDecompressedParams } from "../api/product-search-filter-params";
-import { cleanObject } from "@/shared/lib/utils";
-import { compressObjectToBase64Url } from "@/shared/lib/utils";
-import { booleanRecordToCsv } from "@/shared/lib/utils";
-import type { IMultipleResourceQueryParams } from "@/shared";
+import { cleanObject } from "@/shared/lib";
+import { compressObjectToBase64Url } from "@/shared/lib";
+import { booleanRecordToCsv } from "@/shared/lib";
+import type { IMultipleResourceQueryParams } from "@/shared/lib";
 
 export interface IProductSearchQueryValues {
   subCategory?: Record<string, boolean>;

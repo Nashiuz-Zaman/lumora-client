@@ -1,6 +1,6 @@
 import type { IUseCouponQueriesArgs } from "../model/useCouponQueries";
-import { baseApiSlice } from "@/shared/api/baseApi";
-import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
+import { baseApiSlice } from "@/shared/api";
+import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared/api";
 import type { ICoupon } from "@/entities/coupon";
 
 export const couponApiSlice = baseApiSlice.injectEndpoints({

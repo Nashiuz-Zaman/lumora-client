@@ -4,7 +4,7 @@
 import Image from "next/image";
 
 // components
-import { InputCheckbox } from "@/shared/ui/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui";
 
 // hooks
 import { TUseSelectableReturn } from "@/shared/lib";
@@ -13,7 +13,7 @@ import { TUseSelectableReturn } from "@/shared/lib";
 import type { IPaginatedCustomer } from "@/entities/customer";
 
 // utils
-import { formatDateTime } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
 
 interface IActiveCustomerRowProps {
   customer: IPaginatedCustomer;

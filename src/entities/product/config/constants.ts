@@ -1,5 +1,5 @@
 import type { IProduct } from "../model/types";
-import type { TSortOptions } from "@/shared";
+import type { TSortOptions } from "@/shared/lib";
 
 // Product status object (frozen for runtime immutability)
 export const ProductStatus = Object.freeze({

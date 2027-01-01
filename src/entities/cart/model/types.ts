@@ -1,5 +1,5 @@
-import { IProduct, IVariant } from "@/entities/product";
-import { ICoupon } from "@/entities/coupon";
+import type { IProduct, IVariant } from "@/entities/product/@x/cart";
+import type { ICoupon } from "@/entities/coupon/@x/cart";
 export type TCartTotalsShape = {
   subtotal: number;
   total: number;

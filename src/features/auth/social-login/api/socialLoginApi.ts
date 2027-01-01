@@ -1,6 +1,6 @@
 import type { IGoogleUser, TCurrentUserResponse } from "@/entities/user";
 import { syncCurrentUserCache } from "@/entities/user";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import { baseApiSlice } from "@/shared/api";
 
 export const socialLoginApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({

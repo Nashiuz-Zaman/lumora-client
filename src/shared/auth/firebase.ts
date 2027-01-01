@@ -4,7 +4,7 @@ import {
   signInWithPopup,
   type UserCredential,
 } from "firebase/auth";
-import app from "@/shared/config/firebase-config";
+import { firebaseApp as app } from "@/shared/config";
 
 export const auth = getAuth(app);
 export const googleAuthProvider = new GoogleAuthProvider();

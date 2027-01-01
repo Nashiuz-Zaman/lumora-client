@@ -1,8 +1,8 @@
 "use client";
 
-import { BaseModal } from "@/shared/ui/modals/BaseModal";
-import { InputField } from "@/shared/ui/InputField";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { BaseModal } from "@/shared/ui";
+import { InputField } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
 import { useForm, SubmitHandler, UseFormReset } from "react-hook-form";
 
 export interface IRefundFormValues {

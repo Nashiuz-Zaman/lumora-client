@@ -1,5 +1,5 @@
 import { OrderStatus } from "../config/constants";
-import type { ICart, TPopulatedCartItem } from "@/entities/cart";
+import type { ICart, TPopulatedCartItem } from "@/entities/cart/@x/order";
 import type { ICustomerInfoFormValues, IOrder } from "./types";
 
 export const createOrderFromCart = (

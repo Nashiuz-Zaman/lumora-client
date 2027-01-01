@@ -1,6 +1,6 @@
-import { baseApiSlice } from "@/shared/api/baseApi";
+import { baseApiSlice } from "@/shared/api";
 import type { IAnalyticDateParams, IGetPaymentStatsReturn } from "@/entities/analytics";
-import type { IApiResponse } from "@/shared";
+import type { IApiResponse } from "@/shared/api";
 
 export const analyticsApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({

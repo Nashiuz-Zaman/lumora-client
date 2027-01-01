@@ -1,6 +1,6 @@
 import { TPaymentType } from "../config/constants";
-import { IOrder } from "@/entities/order";
-import { IUserBasic } from "@/entities/user";
+import type { IOrder } from "@/entities/order/@x/payment";
+import type { IUserBasic } from "@/entities/user/@x/payment";
 
 // ---------------------------------------------------------
 // PAYMENT MODEL

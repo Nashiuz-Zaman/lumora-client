@@ -1,12 +1,11 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import type { IAddItemToCartRequest } from "../api/add-product-to-cart.types";
-import type { IVariant } from "@/entities/product";
-import { CartIcon } from "@/shared/ui/icons/CartIcon";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { QuantitySelector } from "@/shared/ui/QuantitySelector";
-import { VariantSelector } from "@/shared/ui/VariantSelector";
+import { VariantSelector, type IVariant } from "@/entities/product";
+import type { IAddItemToCartRequest } from "@/entities/cart";
+import { CartIcon } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { QuantitySelector } from "@/shared/ui";
 
 interface IAddProductToCartProps {
   productId: string;

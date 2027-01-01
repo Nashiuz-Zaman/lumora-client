@@ -3,3 +3,7 @@ export interface IAddItemToCartRequest {
   variantId: string;
   quantity: number;
 }
+
+export interface IAddCouponRequest {
+  couponCode: string;
+}

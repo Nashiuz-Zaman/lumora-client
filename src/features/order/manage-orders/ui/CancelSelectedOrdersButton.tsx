@@ -1,7 +1,7 @@
 "use client";
 
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { WarningIcon } from "@/shared/ui";
 import type { Ref } from "react";
 
 interface ICancelSelectedOrdersButtonProps {
