@@ -1,13 +1,13 @@
 "use client";
 
 // Components
-import { Pagination } from "@/shared/ui/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
+import { Pagination } from "@/shared/ui";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui";
 import { ReturnsTopParamsForm } from "./ReturnsTopParamsForm";
 import { PendingRequestRow } from "./PendingRequestRow";
 
 // Hooks
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
 import { useDynamicHeight } from "@/shared/lib";
 import { useReturnRequestQueries } from "@/features/return/manage-return-requests";

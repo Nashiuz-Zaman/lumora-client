@@ -1,8 +1,8 @@
-import { GridCard, IGridCardImage } from "@/shared/ui/GridCard";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { SlideInOutWrapperX } from "@/shared/ui/SlideInOutWrapperX";
+import { GridCard, IGridCardImage } from "@/shared/ui";
+import { LinkBtn } from "@/shared/ui";
+import { SlideInOutWrapperX } from "@/shared/ui";
 import { HTMLAttributes } from "react";
-import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
+import { CaretRightIcon } from "@/shared/ui";
 
 export interface ICategoryCardProps extends HTMLAttributes<HTMLDivElement> {
   heading: string;

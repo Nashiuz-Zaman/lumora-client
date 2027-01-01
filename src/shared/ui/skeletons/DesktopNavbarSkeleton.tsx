@@ -1,4 +1,4 @@
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui";
 
 export const DesktopNavbarSkeleton = () => {
   return (

@@ -3,10 +3,10 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { ProductSortOptions } from "@/entities/product";
-import { buildUrlWithParams } from "@/shared/lib/utils";
-import { csvToBooleanRecord } from "@/shared/lib/utils";
-import { getQueryParamsFromSearchParams } from "@/shared/lib/utils";
-import { decompressBase64UrlToObject } from "@/shared/lib/utils";
+import { buildUrlWithParams } from "@/shared/lib";
+import { csvToBooleanRecord } from "@/shared/lib";
+import { getQueryParamsFromSearchParams } from "@/shared/lib";
+import { decompressBase64UrlToObject } from "@/shared/lib";
 import { useEffect, useMemo, useRef } from "react";
 import { useSearchProductsQuery } from "@/entities/product";
 import { isEqual } from "lodash";

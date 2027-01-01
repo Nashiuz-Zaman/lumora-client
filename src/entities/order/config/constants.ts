@@ -1,5 +1,5 @@
 import type { IOrder } from "../model/types";
-import type { TSortOptions } from "@/shared";
+import type { TSortOptions } from "@/shared/lib";
 
 export const OrderStatus = Object.freeze({
   Pending: 0,

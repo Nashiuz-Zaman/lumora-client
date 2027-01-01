@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { IcfyIcon } from "@/shared/ui/IcfyIcon";
+import { IcfyIcon } from "@/shared/ui";
 import { useActiveLink } from "@/shared/lib";
 
 // Types

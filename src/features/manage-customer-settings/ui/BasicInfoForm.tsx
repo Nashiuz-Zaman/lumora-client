@@ -1,17 +1,17 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { InputField } from "@/shared/ui/InputField";
-import { ProfilePhotoChanger } from "@/shared/ui/ProfilePhotoChanger";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
-import { uploadFileWithSignedUrl } from "@/shared/lib/utils/cloudinary/upload-file-with-signed-url";
+import { ButtonBtn } from "@/shared/ui";
+import { InputField } from "@/shared/ui";
+import { ProfilePhotoChanger } from "@/shared/ui";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { showToast } from "@/shared/lib";
+import { uploadFileWithSignedUrl } from "@/shared/lib";
 import { Heading } from "./Heading";
 import type { ICustomerProfile } from "@/entities/customer";
 import type { TBasicInfoFormValues } from "../api/customer-settings.types";
 import { useUpdateCustomerBasicInfoMutation } from "../api/customerSettingsApi";
-import { useLazyGetSignedUrlQuery } from "@/shared/api/cloudinary-api";
+import { useLazyGetSignedUrlQuery } from "@/shared/api";
 import { useState } from "react";
 
 interface IBasicInfoFormProps {

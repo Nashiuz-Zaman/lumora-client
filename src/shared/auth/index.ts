@@ -1,1 +1,1 @@
-export { loginGoogle } from "./firebase";
+export * from "./firebase";

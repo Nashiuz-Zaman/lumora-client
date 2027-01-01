@@ -1,7 +1,7 @@
 // ---------------------------------------------------------
 // IMPORTS
 // ---------------------------------------------------------
-import { IProduct } from "@/entities/product";
+import type { IProduct } from "@/entities/product/@x/product-collection";
 
 // ---------------------------------------------------------
 // PRODUCT IN COLLECTION

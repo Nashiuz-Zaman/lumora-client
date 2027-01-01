@@ -1,8 +1,1 @@
-import type { Metadata } from "next";
-import { AdminProductClonePage } from "@/_pages/admin/product-clone/index.server";
-
-export const metadata: Metadata = {
-  title: "Clone A Product | Admin Panel",
-};
-
-export default AdminProductClonePage;
+export { metadata, AdminProductClonePage as default } from "@/_pages/admin/product-clone/index.server";

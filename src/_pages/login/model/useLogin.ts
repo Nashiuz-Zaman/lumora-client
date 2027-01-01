@@ -1,7 +1,7 @@
 "use client";
 
 import { UserRoles } from "@/entities/user";
-import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
+import { catchAsyncGeneral, showToast } from "@/shared/lib";
 import { useRouter } from "next/navigation";
 import type { UseFormSetError } from "react-hook-form";
 import { useLocalLoginMutation } from "../api/loginApi";

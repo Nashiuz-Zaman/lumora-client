@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useLogoutMutation } from "../api/logoutApi";
-import { showToast } from "@/shared/lib/utils";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
+import { showToast } from "@/shared/lib";
+import { catchAsyncGeneral } from "@/shared/lib";
 
 export const useLogout = () => {
   const [logoutTrigger, { isLoading: isLogoutLoading }] = useLogoutMutation();

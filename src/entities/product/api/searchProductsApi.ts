@@ -1,9 +1,6 @@
-import { baseApiSlice } from "@/shared/api/baseApi";
-import type {
-  IApiResponse,
-  IMultipleResourceQueryParams,
-  TQueryDataWithQueryMeta,
-} from "@/shared";
+import { baseApiSlice } from "@/shared/api";
+import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared/api";
+import type { IMultipleResourceQueryParams } from "@/shared/lib";
 import type { TProductWithMinimalReviewStats } from "./product-with-review-stats-response";
 
 const searchProductsApi = baseApiSlice.injectEndpoints({

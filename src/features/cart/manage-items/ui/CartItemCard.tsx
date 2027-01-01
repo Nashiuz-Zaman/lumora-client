@@ -7,7 +7,7 @@ import type {
   IRemoveCartItemRequest,
   IUpdateCartQtyRequest,
 } from "../api/manage-cart.types";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatPrice } from "@/shared/lib";
 
 interface ICartItemCardProps {
   item: TPopulatedCartItem;

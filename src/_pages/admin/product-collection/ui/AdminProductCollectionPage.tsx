@@ -1,6 +1,6 @@
 "use client";
-import { Pagination } from "@/shared/ui/Pagination";
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { Pagination } from "@/shared/ui";
+import { InnerContainer } from "@/shared/ui";
 import { AdminProductCard } from "@/entities/product";
 import { useSelectable } from "@/shared/lib";
 import {
@@ -8,8 +8,8 @@ import {
   ToggleCollectionProductSelectionButton,
   useCollectionProductsQueries,
 } from "@/features/manage-product-collections";
-import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
-import { NoData } from "@/shared/ui/NoData";
+import { LoadingSpinner } from "@/shared/ui";
+import { NoData } from "@/shared/ui";
 import startCase from "lodash/startCase";
 
 interface IAdminProductCollectionPageProps {

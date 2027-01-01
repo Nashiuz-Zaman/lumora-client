@@ -6,8 +6,8 @@ import { usePortalTarget } from "@/shared/lib";
 import { AddToProductCollectionModal } from "@/features/manage-product-collections";
 
 // Shared components
-import { TopPanel } from "@/shared/ui/TopPanel";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
+import { TopPanel } from "@/shared/ui";
+import { LinkBtn } from "@/shared/ui";
 
 export const AdminProductsLayoutMain = ({
   children,

@@ -12,10 +12,10 @@ import {
 import { InputField } from "./InputField";
 
 import { SortDropdown } from "./SortDropdown";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
-import type { TSortOptions } from "@/shared";
+import { useRefState } from "@/shared/lib";
+import type { TSortOptions } from "@/shared/lib";
 import { SearchIcon } from "./icons/SearchIcon";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ButtonBtn } from "@/shared/ui";
 
 export type TStatusOptions<K extends Record<string, any>> = {
   label: string;

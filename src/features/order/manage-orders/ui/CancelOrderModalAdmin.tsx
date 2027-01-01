@@ -1,8 +1,8 @@
 "use client";
 
-import { BaseModal } from "@/shared/ui/modals/BaseModal";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { TextArea } from "@/shared/ui/TextArea";
+import { BaseModal } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { TextArea } from "@/shared/ui";
 
 interface ICancelOrderModalAdminProps {
   isOpen: boolean;

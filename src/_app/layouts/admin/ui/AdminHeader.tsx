@@ -1,10 +1,10 @@
 "use client";
 
 // Components
-import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { CompanyLogoBtn } from "@/shared/ui";
+import { InnerContainer } from "@/shared/ui";
 import { UserMenuWithoutAvatar } from "@/_app/layouts/main/header";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useEffect, useRef } from "react";
 
 export const AdminHeader = () => {

@@ -1,7 +1,7 @@
-import type { IApiResponse } from "@/shared";
+import type { IApiResponse } from "@/shared/api";
 import type { IProductCollectionsByPage } from "../model/types";
-import { catchAsyncServer } from "@/shared/lib/utils";
-import { getBaseApiUrl } from "@/shared/api/getBaseApiUrl";
+import { catchAsyncServer } from "@/shared/lib";
+import { getBaseApiUrl } from "@/shared/api";
 
 export const fetchAllProductCollections = catchAsyncServer(async () => {
   const apiUrl = getBaseApiUrl();

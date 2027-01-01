@@ -1,6 +1,6 @@
 "use client";
 
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui";
 import LogoSocials from "./LogoSocials";
 import NavAddress from "./NavAddress";
 import Link from "next/link";

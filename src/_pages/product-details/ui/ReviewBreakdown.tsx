@@ -1,8 +1,8 @@
 "use client";
 
-import { NoData } from "@/shared/ui/NoData";
-import { RatingStars } from "@/shared/ui/RatingStars";
-import { StarFullIcon } from "@/shared/ui/icons/StarFullIcon";
+import { NoData } from "@/shared/ui";
+import { RatingStars } from "@/shared/ui";
+import { StarFullIcon } from "@/shared/ui";
 import type { IReviewStats } from "@/entities/review";
 
 interface IReviewBreakdownProps {

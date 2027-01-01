@@ -1,12 +1,12 @@
 "use client";
 
 import type { Ref } from "react";
-import { useModal } from "@/shared/lib/hooks/useModal";
-import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
-import { SuccessIcon } from "@/shared/ui/icons/SuccessIcon";
-import { WarningIcon } from "@/shared/ui/icons/WarningIcon";
+import { useModal } from "@/shared/lib";
+import { catchAsyncGeneral, showToast } from "@/shared/lib";
+import { ButtonBtn } from "@/shared/ui";
+import { ConfirmationModal } from "@/shared/ui";
+import { SuccessIcon } from "@/shared/ui";
+import { WarningIcon } from "@/shared/ui";
 import {
   useBlockCustomersMutation,
   useUnblockCustomersMutation,

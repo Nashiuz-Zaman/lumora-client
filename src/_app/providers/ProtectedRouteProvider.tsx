@@ -6,7 +6,7 @@ import { useCurrentUrlPath } from "@/shared/lib";
 import type { IRole } from "@/entities/user";
 import { useAuthUserState } from "@/entities/user";
 import { UserRoles } from "@/entities/user";
-import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
+import { LoadingSpinner } from "@/shared/ui";
 
 interface IProtectedRouteProviderProps {
   children: ReactNode;

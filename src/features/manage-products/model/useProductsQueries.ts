@@ -5,10 +5,10 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 // Utils
-import { getQueryParamsFromSearchParams } from "@/shared/lib/utils";
-import { cleanObject } from "@/shared/lib/utils";
-import { buildUrlWithParams } from "@/shared/lib/utils";
-import { cleanStatusParam } from "@/shared/lib/utils";
+import { getQueryParamsFromSearchParams } from "@/shared/lib";
+import { cleanObject } from "@/shared/lib";
+import { buildUrlWithParams } from "@/shared/lib";
+import { cleanStatusParam } from "@/shared/lib";
 import isEqual from "lodash/isEqual";
 
 // Constants
@@ -16,7 +16,7 @@ import { ProductSortOptions } from "@/entities/product";
 
 // API Hooks
 import { useGetProductsAdminQuery } from "@/entities/product";
-import type { IQueryMeta } from "@/shared";
+import type { IQueryMeta } from "@/shared/api";
 
 // Types
 export interface IProductQueriesParams {

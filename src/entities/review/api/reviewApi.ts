@@ -1,5 +1,5 @@
-import type { IApiResponse } from "@/shared";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import type { IApiResponse } from "@/shared/api";
+import { baseApiSlice } from "@/shared/api";
 import type { IProductReviewsWithStats } from "./get-product-reviews-response";
 import type { IReview } from "../model/types";
 import type { IWriteReviewInput } from "./create-review-request";

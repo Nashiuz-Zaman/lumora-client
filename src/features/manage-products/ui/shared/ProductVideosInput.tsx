@@ -1,10 +1,10 @@
 "use client";
 
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { InputField } from "@/shared/ui/InputField";
-import { NoData } from "@/shared/ui/NoData";
-import { PlusIcon } from "@/shared/ui/icons/PlusIcon";
-import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { InputField } from "@/shared/ui";
+import { NoData } from "@/shared/ui";
+import { PlusIcon } from "@/shared/ui";
+import { TrashcanIcon } from "@/shared/ui";
 
 import { useFormContext, useFieldArray } from "react-hook-form";
 import type { IProduct } from "@/entities/product";

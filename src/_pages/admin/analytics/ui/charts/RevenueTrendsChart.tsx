@@ -1,6 +1,6 @@
 "use client";
 
-import { AreaChart } from "@/shared/ui/AreaChart";
+import { AreaChart } from "@/shared/ui";
 import { useGetRevenueTrendsQuery } from "@/features/view-admin-analytics";
 import type { IAnalyticDateParams } from "@/entities/analytics";
 

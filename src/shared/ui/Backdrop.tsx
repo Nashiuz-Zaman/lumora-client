@@ -1,6 +1,6 @@
 "use client";
 
-import { useBackdrop } from "@/shared/lib/backdrop";
+import { useBackdrop } from "@/shared/lib";
 import { Transition } from "react-transition-group";
 import { useRef } from "react";
 import gsap from "gsap";

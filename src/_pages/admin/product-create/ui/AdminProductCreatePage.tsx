@@ -1,7 +1,7 @@
 "use client";
 
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { InnerContainer } from "@/shared/ui";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
 import { ProductForm } from "@/features/manage-products";
 

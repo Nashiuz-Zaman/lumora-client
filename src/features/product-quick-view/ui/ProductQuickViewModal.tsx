@@ -2,33 +2,32 @@
 
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { BaseModal } from "@/shared/ui/modals/BaseModal";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { CartIcon } from "@/shared/ui/icons/CartIcon";
-import { ErrorMessage } from "@/shared/ui/ErrorMessage";
-import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
-import { PriceDisplay } from "@/shared/ui/PriceDisplay";
-import { VariantSelector } from "@/shared/ui/VariantSelector";
-import { QuantitySelector } from "@/shared/ui/QuantitySelector";
+import { BaseModal } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { CartIcon } from "@/shared/ui";
+import { ErrorMessage } from "@/shared/ui";
+import { LoadingSpinner } from "@/shared/ui";
+import { PriceDisplay } from "@/shared/ui";
+import { QuantitySelector } from "@/shared/ui";
 import { useLazyGetProductForCustomerQuery } from "../api/productQuickViewApi";
 import { useSelector, useDispatch } from "react-redux";
 import {
   setIsModalOpen,
   setQuickViewModalData,
+  type IProductQuickViewState,
 } from "../model/productQuickViewSlice";
-import { TRootState } from "@/_app";
-import { useBackdrop } from "@/shared/lib/backdrop";
+import { useBackdrop } from "@/shared/lib";
 import { useEffect, useRef, useState } from "react";
-import { IVariant } from "@/entities/product/lib/product-variant-utils";
-import type { IAddItemToCartRequest } from "@/features/cart/add-product-to-cart";
-import { useCartState } from "@/entities/cart";
+import { VariantSelector, type IVariant } from "@/entities/product";
+import { useCartState, type IAddItemToCartRequest } from "@/entities/cart";
 
 export const ProductQuickViewModal = () => {
   const router = useRouter();
   const dispatch = useDispatch();
   const { closeBackdrop } = useBackdrop();
   const { quickViewModalData, isModalOpen } = useSelector(
-    (state: TRootState) => state.productQuickView,
+    (state: { productQuickView: IProductQuickViewState }) =>
+      state.productQuickView,
   );
 
   const slugRef = useRef<string>("");

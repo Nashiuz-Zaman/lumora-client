@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { OptionsDropdown } from "@/shared/ui/OptionsDropdown";
-import { DownCaretIcon } from "@/shared/ui/icons/DownCaretIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { OptionsDropdown } from "@/shared/ui";
+import { DownCaretIcon } from "@/shared/ui";
 import SortOptionsMenu from "./SortOptionsMenu";
 import { IRadioOption } from "./RadioBtnGroup";
 

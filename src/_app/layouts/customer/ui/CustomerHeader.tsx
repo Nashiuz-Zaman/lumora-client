@@ -1,12 +1,12 @@
 "use client";
 
 // Components
-import { CartBtn } from "@/shared/ui/buttons/CartBtn";
-import { CompanyLogoBtn } from "@/shared/ui/buttons/CompanyLogoBtn";
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { CartBtn } from "@/shared/ui";
+import { CompanyLogoBtn } from "@/shared/ui";
+import { InnerContainer } from "@/shared/ui";
 import { UserMenuWithAvatar } from "@/_app/layouts/main/header";
 import { useAuthUserState } from "@/entities/user";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useCartState } from "@/entities/cart";
 import { useEffect, useRef } from "react";
 

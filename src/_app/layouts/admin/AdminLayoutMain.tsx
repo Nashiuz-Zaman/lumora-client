@@ -10,7 +10,7 @@ import {
   MobileAdminSideNavbar,
 } from "./ui";
 import { useDynamicHeight } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 
 export const AdminLayoutMain = ({ children }: { children: ReactNode }) => {
   const { refs } = useRefState();

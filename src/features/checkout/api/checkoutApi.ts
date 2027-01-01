@@ -1,5 +1,5 @@
-import { baseApiSlice } from "@/shared/api/baseApi";
-import type { IApiResponse } from "@/shared";
+import { baseApiSlice } from "@/shared/api";
+import type { IApiResponse } from "@/shared/api";
 import type { IOrder } from "@/entities/order";
 
 export const checkoutApiSlice = baseApiSlice.injectEndpoints({

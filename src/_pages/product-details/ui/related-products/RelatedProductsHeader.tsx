@@ -1,8 +1,8 @@
 "use client";
 
-import { CaretLeftIcon } from "@/shared/ui/icons/CaretLeftIcon";
-import { CaretRightIcon } from "@/shared/ui/icons/CaretRightIcon";
-import type { TCustomSwiperProps } from "@/shared/ui/CustomSwiper";
+import { CaretLeftIcon } from "@/shared/ui";
+import { CaretRightIcon } from "@/shared/ui";
+import type { TCustomSwiperProps } from "@/shared/ui";
 
 interface IRelatedProductsHeaderProps {
   navigation: TCustomSwiperProps<never>["navigation"];

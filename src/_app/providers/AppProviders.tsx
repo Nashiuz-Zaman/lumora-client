@@ -1,15 +1,15 @@
 import React from "react";
 import { ToastContainer, Zoom } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Backdrop } from "@/shared/ui/Backdrop";
-import { BackdropProvider } from "@/shared/lib/backdrop";
-import { DemoNoticeModal } from "@/shared/ui/modals/DemoNoticeModal";
+import { Backdrop } from "@/shared/ui";
+import { BackdropProvider } from "@/shared/lib";
+import { DemoNoticeModal } from "@/shared/ui";
 import { ProductQuickViewModal } from "@/features/product-quick-view";
 import type { ICategoryTreeItem } from "@/entities/category";
 import { ReduxProvider } from "./ReduxProvider";
 import { AuthUserProvider } from "./authUserProvider";
 import { CartStateProvider } from "./CartStateProvider";
-import { RefsProvider } from "@/shared/lib/refs";
+import { RefsProvider } from "@/shared/lib";
 
 interface AppProvidersProps {
   children: React.ReactNode;

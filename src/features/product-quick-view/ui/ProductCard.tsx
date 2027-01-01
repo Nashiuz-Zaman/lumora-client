@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
-import { formatPrice } from "@/shared/lib/utils";
-import { RatingStars } from "@/shared/ui/RatingStars";
+import { formatPrice } from "@/shared/lib";
+import { RatingStars } from "@/shared/ui";
 import { ProductQuickViewButton } from "./ProductQuickViewButton";
 
 type TProductCardData = TProductWithMinimalReviewStats;

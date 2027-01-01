@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import Drawer from "@/shared/ui/Drawer";
+import { Drawer } from "@/shared/ui";
 import { AdminSideNavbar } from "./AdminSideNavbar";
-import { MenuBtn } from "@/shared/ui/buttons/MenuBtn";
+import { MenuBtn } from "@/shared/ui";
 import { useClickOutside } from "@/shared/lib";
 import { useDrawer } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
-import { CloseBtn } from "@/shared/ui/buttons/CloseBtn";
+import { useRefState } from "@/shared/lib";
+import { CloseBtn } from "@/shared/ui";
 
 export const MobileAdminSideNavbar = () => {
   const { openDrawer, closeDrawer, showDrawer } = useDrawer();

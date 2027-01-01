@@ -3,7 +3,7 @@
 import { UserRoles } from "@/entities/user";
 import type { IGoogleUser } from "@/entities/user";
 import { loginGoogle } from "@/shared/auth";
-import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
+import { catchAsyncGeneral, showToast } from "@/shared/lib";
 import { useRouter } from "next/navigation";
 import { useSocialLoginMutation } from "../api/socialLoginApi";
 

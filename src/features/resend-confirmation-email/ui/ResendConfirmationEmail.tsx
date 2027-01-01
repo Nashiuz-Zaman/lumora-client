@@ -1,9 +1,9 @@
 "use client";
 
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { IcfyIcon } from "@/shared/ui/IcfyIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { IcfyIcon } from "@/shared/ui";
 import { useResendConfirmationEmailMutation } from "../api/resendConfirmationEmailApi";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
+import { catchAsyncGeneral } from "@/shared/lib";
 import { useState, useEffect, useRef } from "react";
 import {
   defaultCooldownTime,

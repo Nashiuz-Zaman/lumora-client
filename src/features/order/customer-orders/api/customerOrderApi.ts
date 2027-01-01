@@ -1,10 +1,10 @@
-import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
+import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared/api";
 import type {
   ICancelOrdersCustomerArgs,
   IOrder,
   IOrderQueriesParams,
 } from "@/entities/order";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import { baseApiSlice } from "@/shared/api";
 
 export const customerOrderApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({

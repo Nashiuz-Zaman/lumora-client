@@ -4,13 +4,13 @@ import { useForm } from "react-hook-form";
 import { Icon } from "@iconify/react";
 
 // Components
-import { InputField } from "@/shared/ui/InputField";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { InputField } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
 import { Heading } from "./Heading";
 
 // Utils
-import { showToast } from "@/shared/lib/utils";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
+import { showToast } from "@/shared/lib";
+import { catchAsyncGeneral } from "@/shared/lib";
 
 // Redux
 import { useUpdateCustomerPasswordFromSettingsMutation } from "../api/customerSettingsApi";

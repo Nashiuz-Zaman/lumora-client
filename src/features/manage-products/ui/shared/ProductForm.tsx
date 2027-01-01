@@ -1,7 +1,7 @@
 "use client";
 
 import { useForm, FormProvider } from "react-hook-form";
-import type { IApiResponse } from "@/shared";
+import type { IApiResponse } from "@/shared/api";
 import type { IProduct } from "@/entities/product";
 import type { IProductFormProps } from "@/entities/product";
 import { ProductBasicInfo } from "./ProductBasicInfo";
@@ -12,15 +12,15 @@ import SpecsCreator from "./SpecsCreator";
 import SEOManager from "./SEOManager";
 import { ProductStatus } from "@/entities/product";
 import { ProductOptionsAndBrandVendor } from "./ProductOptionsAndBrandVendor";
-import { useLazyGetSignedUrlQuery } from "@/shared/api/cloudinary-api";
-import { uploadFileWithSignedUrl } from "@/shared/lib/utils/cloudinary/upload-file-with-signed-url";
+import { useLazyGetSignedUrlQuery } from "@/shared/api";
+import { uploadFileWithSignedUrl } from "@/shared/lib";
 import {
   useCreateProductMutation,
   useUpdateProductMutation,
 } from "../../api/productApi";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { showToast } from "@/shared/lib";
+import { ButtonBtn } from "@/shared/ui";
 import cloneDeep from "lodash/cloneDeep";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

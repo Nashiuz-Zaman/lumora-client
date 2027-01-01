@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
+import { ButtonBtn } from "@/shared/ui";
 
 interface IAccountMenuToggleButtonProps {
   children: ReactNode;

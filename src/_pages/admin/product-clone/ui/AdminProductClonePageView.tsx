@@ -1,9 +1,9 @@
 "use client";
 
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
+import { InnerContainer } from "@/shared/ui";
 import { ProductForm } from "@/features/manage-products";
 import type { IProduct } from "@/entities/product";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
 
 interface IAdminProductClonePageViewProps {

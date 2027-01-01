@@ -1,8 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { InputField } from "@/shared/ui/InputField";
-import { showToast } from "@/shared/lib/utils";
+import { InputField } from "@/shared/ui";
+import { showToast } from "@/shared/lib";
 
 export const NewsletterSubscription = () => {
   const [email, setEmail] = useState("");

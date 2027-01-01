@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import { baseApiSlice } from "@/shared/api";
 import { categoryReducer, type ICategoryTreeItem } from "@/entities/category";
 import { productQuickViewReducer } from "@/features/product-quick-view";
 

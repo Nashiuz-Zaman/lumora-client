@@ -1,5 +1,5 @@
-import { baseApiSlice } from "@/shared/api/baseApi";
-import type { IApiResponse } from "@/shared/api/types";
+import { baseApiSlice } from "@/shared/api";
+import type { IApiResponse } from "@/shared/api";
 import type { TTrackOrderData } from "./track-order-response";
 
 const trackOrderApi = baseApiSlice.injectEndpoints({

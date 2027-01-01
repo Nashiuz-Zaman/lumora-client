@@ -1,17 +1,17 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useModal } from "@/shared/lib/hooks/useModal";
+import { useModal } from "@/shared/lib";
 import { useProductCollectionModalQueries } from "../model/useProductCollectionModalQueries";
 import { useSelectable } from "@/shared/lib";
-import { BaseModal } from "@/shared/ui/modals/BaseModal";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { LoadingSpinner } from "@/shared/ui/LoadingSpinner";
-import { InputField } from "@/shared/ui/InputField";
-import { NoData } from "@/shared/ui/NoData";
-import { Pagination } from "@/shared/ui/Pagination";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
+import { BaseModal } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { LoadingSpinner } from "@/shared/ui";
+import { InputField } from "@/shared/ui";
+import { NoData } from "@/shared/ui";
+import { Pagination } from "@/shared/ui";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { showToast } from "@/shared/lib";
 import type { IProduct } from "@/entities/product";
 import { AdminProductCard } from "@/entities/product";
 import { useAddProductsToProductCollectionMutation } from "../api/productCollectionApi";

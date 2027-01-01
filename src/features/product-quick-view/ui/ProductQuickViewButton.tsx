@@ -1,14 +1,14 @@
 "use client";
 
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { CartIcon } from "@/shared/ui/icons/CartIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { CartIcon } from "@/shared/ui";
 import { useDispatch } from "react-redux";
 import {
   setIsModalOpen,
   setQuickViewModalData,
 } from "../model/productQuickViewSlice";
-import { useBackdrop } from "@/shared/lib/backdrop";
+import { useBackdrop } from "@/shared/lib";
 
 interface IProductQuickViewButtonProps {
   product: TProductWithMinimalReviewStats;

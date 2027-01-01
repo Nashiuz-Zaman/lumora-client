@@ -1,6 +1,6 @@
-import { baseApiSlice } from "@/shared/api/baseApi";
+import { baseApiSlice } from "@/shared/api";
 import type { IReturnRequest } from "@/entities/returns";
-import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared";
+import type { IApiResponse, TQueryDataWithQueryMeta } from "@/shared/api";
 
 export const returnRequestApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({

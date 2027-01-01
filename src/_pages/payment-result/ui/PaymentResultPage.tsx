@@ -1,10 +1,10 @@
 "use client";
 
-import { IcfyIcon } from "@/shared/ui/IcfyIcon";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
-import { RedirectCountdown } from "@/shared/ui/RedirectCountdown";
+import { IcfyIcon } from "@/shared/ui";
+import { LinkBtn } from "@/shared/ui";
+import { RedirectCountdown } from "@/shared/ui";
 
-import { getQueryParamsFromSearchParams } from "@/shared/lib/utils";
+import { getQueryParamsFromSearchParams } from "@/shared/lib";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 

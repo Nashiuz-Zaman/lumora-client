@@ -1,17 +1,17 @@
 "use client";
 
-import { Pagination } from "@/shared/ui/Pagination";
-import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui/TabularData";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { DeliverIcon } from "@/shared/ui/icons/DeliverIcon";
+import { Pagination } from "@/shared/ui";
+import { TabularData, TRenderTableRowProps, TTableColumn } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { DeliverIcon } from "@/shared/ui";
 import { OrdersTopParamsForm, useMarkOrdersDeliveredMutation, useOrderQueries } from "@/features/order/manage-orders";
 import { ShippedOrderRow } from "./ShippedOrderRow";
-import { ConfirmationModal } from "@/shared/ui/modals/ConfirmationModal";
+import { ConfirmationModal } from "@/shared/ui";
 
 import { useSelectable } from "@/shared/lib";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
-import { useModal } from "@/shared/lib/hooks/useModal";
+import { useModal } from "@/shared/lib";
 import { OrderSortOptions, OrderStatus } from "@/entities/order";
 
 // Types
@@ -19,8 +19,8 @@ import type { IOrder } from "@/entities/order";
 
 import { useRef } from "react";
 import { useDynamicHeight } from "@/shared/lib";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { showToast } from "@/shared/lib";
 
 const columns: TTableColumn[] = [
   { columnTitle: "checkbox", width: "auto" },

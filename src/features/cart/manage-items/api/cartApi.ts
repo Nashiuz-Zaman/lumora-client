@@ -1,17 +1,19 @@
-import { baseApiSlice } from "@/shared/api/baseApi";
+import type { BaseQueryApi } from "@reduxjs/toolkit/query";
+import { baseApiSlice } from "@/shared/api";
 import type {
+  IAddCouponRequest,
+  IAddItemToCartRequest,
   TCartResponse,
   TPopulatedCart,
 } from "@/entities/cart";
-import type { IAddItemToCartRequest } from "@/features/cart/add-product-to-cart";
-import type { IAddCouponRequest } from "@/features/cart/apply-coupon";
 import type {
   IRemoveCartItemRequest,
   IUpdateCartQtyRequest,
 } from "./manage-cart.types";
-import { TAppDispatch } from "@/_app";
 
-const seedCart = (dispatch: TAppDispatch, cart: TPopulatedCart) => {
+type TCartDispatch = BaseQueryApi["dispatch"];
+
+const seedCart = (dispatch: TCartDispatch, cart: TPopulatedCart) => {
   dispatch(
     cartApiSlice.util.upsertQueryData("getCart", undefined, {
       success: true,
@@ -27,7 +29,7 @@ const handleCartSuccess = async (
     dispatch,
     queryFulfilled,
   }: {
-    dispatch: TAppDispatch;
+    dispatch: TCartDispatch;
     queryFulfilled: Promise<{ data: TCartResponse }>;
   },
 ) => {

@@ -4,9 +4,9 @@ import { useFieldArray, useFormContext } from "react-hook-form";
 import type { IProduct, IVariant } from "@/entities/product";
 import { useState } from "react";
 import { VariantInformationBlock } from "./VariantInformationBlock";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { PlusIcon } from "@/shared/ui/icons/PlusIcon";
-import { TrashcanIcon } from "@/shared/ui/icons/TrashcanIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { PlusIcon } from "@/shared/ui";
+import { TrashcanIcon } from "@/shared/ui";
 
 const defaultVariantKeys: string[] = [
   "sku",

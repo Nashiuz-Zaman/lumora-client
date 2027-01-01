@@ -1,6 +1,6 @@
 "use client";
 
-import { catchAsyncGeneral, showToast } from "@/shared/lib/utils";
+import { catchAsyncGeneral, showToast } from "@/shared/lib";
 import { useRouter } from "next/navigation";
 import type { UseFormSetError } from "react-hook-form";
 import { useSignupCustomerMutation } from "../api/signupApi";

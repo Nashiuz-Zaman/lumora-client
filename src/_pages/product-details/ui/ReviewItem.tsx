@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { RatingStars } from "@/shared/ui/RatingStars";
-import { ThumbIconFilledIcon } from "@/shared/ui/icons/ThumbIconFilledIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { RatingStars } from "@/shared/ui";
+import { ThumbIconFilledIcon } from "@/shared/ui";
 
 import { useAuthUserState } from "@/entities/user";
-import { useMarkReviewHelpfulMutation } from "@/entities/review/client";
+import { useMarkReviewHelpfulMutation } from "@/entities/review";
 
-import { showToast } from "@/shared/lib/utils";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { generateAvatar } from "@/shared/lib/utils";
-import { formatDateTime } from "@/shared/lib/utils";
+import { showToast } from "@/shared/lib";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { generateAvatar } from "@/shared/lib";
+import { formatDateTime } from "@/shared/lib";
 import { useRouter } from "next/navigation";
 import type { IReview } from "@/entities/review";
 import type { IUser } from "@/entities/user";

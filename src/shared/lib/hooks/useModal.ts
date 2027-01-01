@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useBackdrop } from "@/shared/lib/backdrop";
+import { useBackdrop } from "@/shared/lib";
 
 export const useModal = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);

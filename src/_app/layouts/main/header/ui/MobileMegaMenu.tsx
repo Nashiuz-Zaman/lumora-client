@@ -3,11 +3,11 @@
 import { useState, useEffect } from "react";
 import type { TProductWithMinimalReviewStats } from "@/entities/product";
 import { FeaturedProductCard } from "./FeaturedProductCard";
-import { AccordionVertical } from "@/shared/ui/AccordionVertical";
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { CloseBtn } from "@/shared/ui/buttons/CloseBtn";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { MenuBtn } from "@/shared/ui/buttons/MenuBtn";
+import { AccordionVertical } from "@/shared/ui";
+import { InnerContainer } from "@/shared/ui";
+import { CloseBtn } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { MenuBtn } from "@/shared/ui";
 
 import { useProductSearchNavigation } from "@/entities/product";
 import { IMegaMenuProps } from "../model/types";

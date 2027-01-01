@@ -1,9 +1,9 @@
 "use client";
 
 import { ProductCard } from "@/features/product-quick-view";
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { Pagination } from "@/shared/ui/Pagination";
-import { SortDropdown } from "@/shared/ui/SortDropdown";
+import { InnerContainer } from "@/shared/ui";
+import { Pagination } from "@/shared/ui";
+import { SortDropdown } from "@/shared/ui";
 import { useGetCategoryTreeQuery } from "@/entities/category";
 import { ProductSortOptions } from "@/entities/product";
 import { useRef } from "react";

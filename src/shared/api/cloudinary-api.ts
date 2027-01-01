@@ -1,4 +1,4 @@
-import { baseApiSlice } from "@/shared/api/baseApi";
+import { baseApiSlice } from "./baseApi";
 
 export const cloudinaryApiSlice = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({

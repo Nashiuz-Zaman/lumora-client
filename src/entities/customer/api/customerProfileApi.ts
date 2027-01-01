@@ -1,5 +1,5 @@
-import type { IApiResponse } from "@/shared";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import type { IApiResponse } from "@/shared/api";
+import { baseApiSlice } from "@/shared/api";
 import type { ICustomerProfile } from "../model/types";
 
 export const customerProfileApiSlice = baseApiSlice.injectEndpoints({

@@ -1,7 +1,7 @@
 import { TOrderStatusValue } from "../config/constants";
-import { ICart, TPopulatedCartItem } from "@/entities/cart";
-import { ICustomer } from "@/entities/customer";
-import { IUserBasic } from "@/entities/user";
+import type { ICart, TPopulatedCartItem } from "@/entities/cart/@x/order";
+import type { ICustomer } from "@/entities/customer/@x/order";
+import type { IUserBasic } from "@/entities/user/@x/order";
 
 export interface IOrderActivity {
   time: string;

@@ -14,16 +14,18 @@ import { emptyCart } from "@/entities/cart";
 import type {
   TCartResponse,
 } from "@/entities/cart";
-import type { IAddItemToCartRequest } from "@/features/cart/add-product-to-cart";
-import type { IAddCouponRequest } from "@/features/cart/apply-coupon";
+import type {
+  IAddCouponRequest,
+  IAddItemToCartRequest,
+} from "@/entities/cart";
 import type {
   IRemoveCartItemRequest,
   IUpdateCartQtyRequest,
 } from "@/features/cart/manage-items";
 import { CartStateContext } from "@/entities/cart";
 import type { ICartStateContext } from "@/entities/cart";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
-import { showToast } from "@/shared/lib/utils";
+import { catchAsyncGeneral } from "@/shared/lib";
+import { showToast } from "@/shared/lib";
 
 export interface ICartStateProviderProps {
   children: ReactNode;

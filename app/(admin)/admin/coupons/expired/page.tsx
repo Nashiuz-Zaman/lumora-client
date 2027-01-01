@@ -1,10 +1,1 @@
-import { ExpiredCouponsPage } from "@/_pages/admin/coupons";
-import { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Expired Coupons | Admin Panel",
-};
-
-const ExpiredCouponsRoute = () => <ExpiredCouponsPage />;
-
-export default ExpiredCouponsRoute;
+export { expiredCouponsMetadata as metadata, ExpiredCouponsPage as default } from "@/_pages/admin/coupons";

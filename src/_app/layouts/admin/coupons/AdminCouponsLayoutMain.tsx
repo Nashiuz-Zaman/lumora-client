@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { usePortalTarget } from "@/shared/lib";
 
 // Shared components
-import { TopPanel } from "@/shared/ui/TopPanel";
+import { TopPanel } from "@/shared/ui";
 import { CreateCouponModal } from "@/features/manage-coupons";
 
 export const AdminCouponsLayoutMain = ({

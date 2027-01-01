@@ -1,17 +1,1 @@
-import { CustomerLayoutMain } from "@/_app/layouts/customer";
-import { UserRoles } from "@/entities/user";
-import {ProtectedRouteProvider} from "@/_app";
-import { Suspense } from "react";
-
-const Layout = ({ children }: { children: React.ReactNode }) => {
-  const { customer } = UserRoles;
-  return (
-    <Suspense>
-      <ProtectedRouteProvider allowedRoles={[customer]}>
-        <CustomerLayoutMain>{children}</CustomerLayoutMain>
-      </ProtectedRouteProvider>
-    </Suspense>
-  );
-};
-
-export default Layout;
+export { CustomerRootLayout as default } from "@/_app/layouts/customer";

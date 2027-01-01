@@ -1,8 +1,8 @@
 "use client";
 
 import { ReactNode, useEffect, useRef } from "react";
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { InnerContainer } from "@/shared/ui";
+import { useRefState } from "@/shared/lib";
 
 interface ITopPanelProps {
   /** Buttons / actions to show on the right */

@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { ErrorMessage } from "@/shared/ui/ErrorMessage";
-import { InputField } from "@/shared/ui/InputField";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
+import { ButtonBtn } from "@/shared/ui";
+import { ErrorMessage } from "@/shared/ui";
+import { InputField } from "@/shared/ui";
+import { catchAsyncGeneral } from "@/shared/lib";
 import { useCartState } from "@/entities/cart";
 
 interface IApplyCouponToCartProps {

@@ -1,6 +1,6 @@
 "use client";
 
-import { CustomMarquee } from "@/shared/ui/CustomMarquee";
+import { CustomMarquee } from "@/shared/ui";
 import Image from "next/image";
 
 const renderFunc = ({ data, index }: { data: string; index: number }) => {

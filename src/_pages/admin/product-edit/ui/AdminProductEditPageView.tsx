@@ -1,12 +1,12 @@
 "use client";
 
-import { InnerContainer } from "@/shared/ui/containers/InnerContainer";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
+import { InnerContainer } from "@/shared/ui";
+import { LinkBtn } from "@/shared/ui";
 import { ProductForm } from "@/features/manage-products";
 import type { IProduct } from "@/entities/product";
-import ColorBadge from "@/shared/ui/ColorBadge";
+import { ColorBadge } from "@/shared/ui";
 import { ProductStatus } from "@/entities/product";
-import { useRefState } from "@/shared/lib/hooks/useRefState";
+import { useRefState } from "@/shared/lib";
 import { useSetElementText } from "@/shared/lib";
 
 interface IAdminProductEditPageViewProps {

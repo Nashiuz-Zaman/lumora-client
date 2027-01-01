@@ -1,6 +1,6 @@
 "use client";
 
-import { NoData } from "@/shared/ui/NoData";
+import { NoData } from "@/shared/ui";
 
 interface ISpecification {
   key: string;

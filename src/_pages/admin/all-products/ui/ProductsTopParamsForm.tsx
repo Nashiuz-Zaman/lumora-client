@@ -4,7 +4,7 @@ import {
   IParamsFilterFormProps,
   ParamsFilterForm,
   TStatusOptions,
-} from "@/shared/ui/ParamsFilterForm";
+} from "@/shared/ui";
 import type { IProduct } from "@/entities/product";
 import type { IProductQueriesParams } from "@/features/manage-products";
 

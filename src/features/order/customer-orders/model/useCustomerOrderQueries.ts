@@ -5,10 +5,10 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 // Utils
-import { getQueryParamsFromSearchParams } from "@/shared/lib/utils";
-import { cleanObject } from "@/shared/lib/utils";
-import { buildUrlWithParams } from "@/shared/lib/utils";
-import { cleanStatusParam } from "@/shared/lib/utils";
+import { getQueryParamsFromSearchParams } from "@/shared/lib";
+import { cleanObject } from "@/shared/lib";
+import { buildUrlWithParams } from "@/shared/lib";
+import { cleanStatusParam } from "@/shared/lib";
 import isEqual from "lodash/isEqual";
 
 // Constants
@@ -20,7 +20,7 @@ import { useGetOrdersForCustomerQuery } from "../api/customerOrderApi";
 // Types
 import type { IOrderQueriesParams, TStatusValue } from "@/entities/order";
 import type { IOrder } from "@/entities/order";
-import type { IQueryMeta } from "@/shared";
+import type { IQueryMeta } from "@/shared/api";
 
 interface IUseCustomerOrderQueriesArgs {
   orderStatus?: TStatusValue;

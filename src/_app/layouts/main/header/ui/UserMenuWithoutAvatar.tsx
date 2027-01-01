@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AccountMenuToggleButton } from "./AccountMenuToggleButton";
 import { LogoutBtn } from "@/features/auth/logout";
-import { ThreeDotIcon } from "@/shared/ui/icons/ThreeDotIcon";
+import { ThreeDotIcon } from "@/shared/ui";
 import { useClickOutside } from "@/shared/lib";
 
 type TUserMenuWithoutAvatarProps = {

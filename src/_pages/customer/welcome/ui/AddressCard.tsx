@@ -1,4 +1,4 @@
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
+import { LinkBtn } from "@/shared/ui";
 import type { ICustomerAddress } from "@/entities/customer";
 import { isEmpty } from "lodash";
 

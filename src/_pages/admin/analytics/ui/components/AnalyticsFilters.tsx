@@ -1,6 +1,6 @@
 "use client";
 
-import { SelectField } from "@/shared/ui/SelectField";
+import { SelectField } from "@/shared/ui";
 
 interface ISelectOption {
   text: string;

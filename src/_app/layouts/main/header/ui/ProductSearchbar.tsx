@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef, FormEvent } from "react";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { SearchIcon } from "@/shared/ui/icons/SearchIcon";
+import { ButtonBtn } from "@/shared/ui";
+import { SearchIcon } from "@/shared/ui";
 import { useDebouncedCallback } from "@/shared/lib";
 import { useClickOutside } from "@/shared/lib";
 import { useRouter } from "next/navigation";

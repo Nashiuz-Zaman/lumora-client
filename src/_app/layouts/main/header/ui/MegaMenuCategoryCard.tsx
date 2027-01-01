@@ -1,7 +1,7 @@
 "use client";
 
-import { GridCard, IGridCardImage } from "@/shared/ui/GridCard";
-import { LinkBtn } from "@/shared/ui/buttons/LinkBtn";
+import { GridCard, IGridCardImage } from "@/shared/ui";
+import { LinkBtn } from "@/shared/ui";
 
 export interface IMegaMenuCategoryCard {
   heading: string;

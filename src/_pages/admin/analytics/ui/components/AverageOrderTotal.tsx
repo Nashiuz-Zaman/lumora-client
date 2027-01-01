@@ -1,6 +1,6 @@
 "use client";
 
-import { formatPrice } from "@/shared/lib/utils";
+import { formatPrice } from "@/shared/lib";
 import { MetricCard } from "./MetricCard";
 import { useGetAverageOrderTotalQuery } from "@/features/view-admin-analytics";
 

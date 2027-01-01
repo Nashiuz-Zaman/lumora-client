@@ -1,5 +1,5 @@
 import { TProductStatusValue } from "../config/constants";
-import { TImage } from "@/shared";
+import { TImage } from "@/shared/lib";
 
 // ---------------------------------------------------------
 // VARIANT MODEL

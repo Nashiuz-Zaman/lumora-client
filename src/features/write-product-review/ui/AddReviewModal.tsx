@@ -5,22 +5,22 @@ import { createPortal } from "react-dom";
 import { useForm, Controller } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
-import { useModal } from "@/shared/lib/hooks/useModal";
+import { useModal } from "@/shared/lib";
 import { useAuthUserState } from "@/entities/user";
-import { usePostReviewMutation } from "@/entities/review/client";
+import { usePostReviewMutation } from "@/entities/review";
 // utils
-import { showToast } from "@/shared/lib/utils";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
+import { showToast } from "@/shared/lib";
+import { catchAsyncGeneral } from "@/shared/lib";
 
 // shared
-import { StarRatingInput } from "@/shared/ui/StarRatingInput";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { TextArea } from "@/shared/ui/TextArea";
-import { InputField } from "@/shared/ui/InputField";
-import { ErrorMessage } from "@/shared/ui/ErrorMessage";
+import { StarRatingInput } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { TextArea } from "@/shared/ui";
+import { InputField } from "@/shared/ui";
+import { ErrorMessage } from "@/shared/ui";
 
-import { ReviewIcon } from "@/shared/ui/icons/ReviewIcon";
-import { BaseModal } from "@/shared/ui/modals/BaseModal";
+import { ReviewIcon } from "@/shared/ui";
+import { BaseModal } from "@/shared/ui";
 import type { IWriteReviewInput } from "@/entities/review";
 
 const defaultRating: number = 4;

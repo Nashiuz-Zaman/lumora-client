@@ -1,9 +1,9 @@
 "use client";
 
-import { InputCheckbox } from "@/shared/ui/InputCheckbox";
+import { InputCheckbox } from "@/shared/ui";
 import type { IReturnRequest } from "@/entities/returns";
-import { formatDateTime } from "@/shared/lib/utils";
-import { formatPrice } from "@/shared/lib/utils";
+import { formatDateTime } from "@/shared/lib";
+import { formatPrice } from "@/shared/lib";
 
 interface IProcessedRequestRowProps {
   requestData: IReturnRequest;

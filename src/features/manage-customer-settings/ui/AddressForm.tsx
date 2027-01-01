@@ -4,14 +4,14 @@ import { useForm } from "react-hook-form";
 import { Icon } from "@iconify/react";
 
 // components
-import { InputField } from "@/shared/ui/InputField";
-import { ButtonBtn } from "@/shared/ui/buttons/ButtonBtn";
-import { SelectField } from "@/shared/ui/SelectField";
+import { InputField } from "@/shared/ui";
+import { ButtonBtn } from "@/shared/ui";
+import { SelectField } from "@/shared/ui";
 import { Heading } from "./Heading";
 
 // utils
-import { showToast } from "@/shared/lib/utils";
-import { catchAsyncGeneral } from "@/shared/lib/utils";
+import { showToast } from "@/shared/lib";
+import { catchAsyncGeneral } from "@/shared/lib";
 
 // redux
 import { useUpdateCustomerAddressMutation } from "../api/customerSettingsApi";

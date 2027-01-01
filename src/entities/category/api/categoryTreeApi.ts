@@ -1,5 +1,5 @@
 import type { ICategoryTreeItem } from "../model/types";
-import { baseApiSlice } from "@/shared/api/baseApi";
+import { baseApiSlice } from "@/shared/api";
 
 const categoryTreeApi = baseApiSlice.injectEndpoints({
   endpoints: (builder) => ({

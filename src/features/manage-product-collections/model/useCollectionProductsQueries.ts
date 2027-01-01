@@ -2,10 +2,10 @@
 
 import { useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { buildUrlWithParams } from "@/shared/lib/utils";
-import { cleanObject } from "@/shared/lib/utils";
+import { buildUrlWithParams } from "@/shared/lib";
+import { cleanObject } from "@/shared/lib";
 import { useGetProductsFromProductCollectionQuery } from "../api/productCollectionApi";
-import type { IQueryMeta } from "@/shared";
+import type { IQueryMeta } from "@/shared/api";
 
 export const useCollectionProductsQueries = (
   collectionSlug: string,
